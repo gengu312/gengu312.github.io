@@ -483,11 +483,7 @@ export const FEATURED_WORKS: ProjectItem[] = [
       { label: 'health-helper', url: 'https://github.com/gengu312/health-helper' },
       { label: 'shed-pet-care', url: 'https://github.com/gengu312/shed-pet-care' },
       { label: 'idea-plugin-chencontrast', url: 'https://github.com/gengu312/idea-plugin-chencontrast' },
-      {
-        label: 'personal-tools-web',
-        url: 'https://github.com/gengu312/personal-tools-web',
-        demoUrl: 'https://gengu312.github.io/personal-tools-web/',
-      },
+      { label: 'personal-tools-web', url: 'https://github.com/gengu312/personal-tools-web' },
     ],
   },
 ];
