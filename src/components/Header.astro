@@ -1,0 +1,194 @@
+---
+import { PROFILE } from '../data/portfolio';
+---
+
+<header
+  class="sticky top-0 z-50 h-14 border-b border-[var(--border-hairline)] bg-[var(--bg-glass)] backdrop-blur-md"
+>
+  <div class="mx-auto flex h-full max-w-[1320px] items-center justify-between gap-2 px-4 sm:px-6">
+    <!-- Brand & Coordinate Telemetry -->
+    <div class="flex shrink-0 items-center gap-2.5">
+      <a
+        href="/"
+        data-action="go-bento-top"
+        class="group flex items-center gap-2 focus:outline-none sm:gap-2.5"
+        aria-label="郭子恒 Gengu 首页"
+      >
+        <span
+          class="font-mono-tech relative flex h-7 w-7 shrink-0 items-center justify-center rounded border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-xs font-semibold text-[var(--fg-primary)] transition-colors group-hover:border-[var(--accent)]"
+        >
+          G
+          <span
+            class="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[var(--accent)]"
+            aria-hidden="true"></span>
+        </span>
+        <div class="flex flex-col leading-none whitespace-nowrap">
+          <span class="font-display text-sm font-semibold tracking-tight text-[var(--fg-primary)]">
+            {PROFILE.name}
+            <span class="font-mono-tech ml-1 hidden text-xs font-normal text-[var(--fg-muted)] sm:inline">
+              /{PROFILE.alias}
+            </span>
+          </span>
+          <span
+            class="font-mono-tech mt-0.5 hidden text-[10px] tracking-wider text-[var(--fg-muted)] md:inline"
+          >
+            {PROFILE.location} · {PROFILE.coordinates}
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Center: Dual-Modality Switcher (Editorial Bento vs Keynote Deck) -->
+    <div
+      class="flex shrink-0 items-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] p-0.5"
+      role="tablist"
+      aria-label="浏览视图模式切换"
+    >
+      <button
+        type="button"
+        id="btn-mode-bento"
+        data-set-mode="bento"
+        role="tab"
+        aria-selected="true"
+        class="mode-switch-btn font-mono-tech flex cursor-pointer items-center gap-1.5 rounded-[5px] px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition-all sm:px-3 sm:text-xs"
+      >
+        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-current opacity-80"></span>
+        <span>极简视图</span>
+        <span class="hidden text-[10px] opacity-65 lg:inline">BENTO</span>
+      </button>
+
+      <button
+        type="button"
+        id="btn-mode-deck"
+        data-set-mode="deck"
+        role="tab"
+        aria-selected="false"
+        class="mode-switch-btn font-mono-tech flex cursor-pointer items-center gap-1.5 rounded-[5px] px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition-all sm:px-3 sm:text-xs"
+        title="切换至全屏幻灯片演示模式 (快捷键 D)"
+      >
+        <svg
+          class="h-3.5 w-3.5 shrink-0 text-[var(--accent)]"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+          <path d="M8 21h8M12 17v4"></path>
+        </svg>
+        <span>演示模式</span>
+        <kbd
+          class="hidden rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-1 py-0.2 text-[10px] opacity-75 md:inline"
+        >
+          D
+        </kbd>
+      </button>
+    </div>
+
+    <!-- Right: Quick Nav + Theme Switcher + GitHub -->
+    <div class="flex items-center gap-1.5 sm:gap-2.5">
+      <nav
+        id="bento-quick-nav"
+        aria-label="页面章节导航"
+        class="font-mono-tech mr-1 hidden items-center gap-4 text-xs text-[var(--fg-secondary)] xl:flex"
+      >
+        <a href="#works" class="transition-colors hover:text-[var(--accent)]">WORKS[06]</a>
+        <a href="#stack" class="transition-colors hover:text-[var(--accent)]">STACK</a>
+        <a href="#journey" class="transition-colors hover:text-[var(--accent)]">TIMELINE</a>
+      </nav>
+
+      <!-- Theme Switcher -->
+      <button
+        type="button"
+        id="theme-toggle"
+        aria-label="切换深色与浅色主题 (快捷键 T)"
+        title="切换深色/浅色主题 (快捷键 T)"
+        class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg-primary)]"
+      >
+        <!-- Sun (visible in dark mode) -->
+        <svg
+          id="icon-sun"
+          class="hidden h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+          ></path>
+        </svg>
+        <!-- Moon (visible in light mode) -->
+        <svg
+          id="icon-moon"
+          class="hidden h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+
+      <!-- GitHub Link -->
+      <a
+        href={PROFILE.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="访问 GitHub @gengu312"
+        class="font-mono-tech flex h-8 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 text-xs text-[var(--fg-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+          ></path>
+        </svg>
+        <span class="hidden sm:inline">@gengu312</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  :global(html[data-mode="bento"]) #btn-mode-bento {
+    background-color: var(--fg-primary);
+    color: var(--bg-canvas);
+  }
+  :global(html[data-mode="bento"]) #btn-mode-deck {
+    color: var(--fg-secondary);
+  }
+  :global(html[data-mode="bento"]) #btn-mode-deck:hover {
+    color: var(--fg-primary);
+  }
+
+  :global(html[data-mode="deck"]) #btn-mode-deck {
+    background-color: var(--accent);
+    color: #ffffff;
+  }
+  :global(html[data-mode="deck"]) #btn-mode-deck svg {
+    color: #ffffff;
+  }
+  :global(html[data-mode="deck"]) #btn-mode-deck kbd {
+    border-color: rgba(255, 255, 255, 0.3);
+    background-color: rgba(0, 0, 0, 0.2);
+    color: #ffffff;
+  }
+  :global(html[data-mode="deck"]) #btn-mode-bento {
+    color: var(--fg-secondary);
+  }
+  :global(html[data-mode="deck"]) #bento-quick-nav {
+    display: none;
+  }
+
+  :global(html[data-theme="dark"]) #icon-sun {
+    display: block;
+  }
+  :global(html[data-theme="light"]) #icon-moon {
+    display: block;
+  }
+</style>

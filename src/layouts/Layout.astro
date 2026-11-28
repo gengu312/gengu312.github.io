@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import { PROFILE } from '../data/portfolio';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${PROFILE.name} (${PROFILE.alias}) — ${PROFILE.role}`,
+  description = PROFILE.bio,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-mode="bento">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={`${PROFILE.name} (${PROFILE.alias})`} />
+    <link rel="canonical" href={PROFILE.siteUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={PROFILE.siteUrl} />
+    <meta property="og:site_name" content={`${PROFILE.name} · ${PROFILE.alias}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Distinctive Typography: Bricolage Grotesque + Instrument Serif + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Zero-FOUC Theme & Dual-Mode Bootstrap -->
+    <script is:inline>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('gengu-theme');
+          var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+
+          var params = new URLSearchParams(window.location.search);
+          var urlMode = params.get('mode');
+          var mode = urlMode === 'deck' ? 'deck' : 'bento';
+          document.documentElement.setAttribute('data-mode', mode);
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-architectural-grid antialiased selection:bg-[var(--accent)] selection:text-white">
+    <div class="grain-overlay" aria-hidden="true"></div>
+    <slot />
+
+    <!-- Global Toast Notification -->
+    <div
+      id="global-toast"
+      role="status"
+      aria-live="polite"
+      class="pointer-events-none fixed bottom-6 left-1/2 z-[100] -translate-x-1/2 translate-y-4 opacity-0 transition-all duration-250"
+    >
+      <div
+        class="font-mono-tech flex items-center gap-2.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-4 py-2 text-xs text-[var(--fg-primary)] shadow-xl"
+      >
+        <span class="h-2 w-2 rounded-full bg-[var(--signal)]"></span>
+        <span id="global-toast-text">已复制到剪贴板</span>
+      </div>
+    </div>
+  </body>
+</html>
