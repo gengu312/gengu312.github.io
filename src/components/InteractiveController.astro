@@ -3,7 +3,7 @@ import { TERMINAL_PRESETS, PROFILE } from '../data/portfolio';
 
 const serializedPresets = JSON.stringify(TERMINAL_PRESETS);
 const slideTitles = JSON.stringify([
-  'Hello · 关于 Gengu',
+  'Hello · 关于 GenGu',
   'Focus · 折腾方向',
   'Agent · 协同与工作流',
   'Labs · 视觉、3D 与应用',
@@ -48,7 +48,7 @@ const slideTitles = JSON.stringify([
       try {
         localStorage.setItem('gengu-theme', next);
       } catch (_) {}
-      showToast(next === 'dark' ? '已切换至深色主题' : '已切换至浅色纸感主题');
+      showToast(next === 'dark' ? '已切换至深色曜石主题' : '已切换至浅色纸感主题');
     }
 
     document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
@@ -183,13 +183,13 @@ const slideTitles = JSON.stringify([
       if (lower === 'help' || lower === '?') {
         renderTerminalOutput(raw, [
           'COMMANDS:',
-          '  whoami    -> 查看个人简介与联系方式',
+          '  whoami    -> 查看 GenGu 简介与联系方式',
           '  ls        -> 查看近期原创开源项目列表',
           '  notes     -> 查看日常造物习惯',
-          '  projects  -> 滚动至下方项目卡片区',
-          '  deck      -> 切换全屏卡片演示模式',
+          '  ping      -> 呼叫小煤球状态检查',
+          '  deck      -> 切换全屏卡片演示视图',
           '  theme     -> 切换深色 / 浅色主题',
-          '  contact   -> 复制邮箱 ' + userEmail,
+          '  clear     -> 清空当前终端输出',
         ]);
       } else if (lower.includes('whoami') || lower.includes('about')) {
         renderTerminalOutput(raw, presets[0].lines);
@@ -200,6 +200,10 @@ const slideTitles = JSON.stringify([
         }
       } else if (lower.includes('note')) {
         renderTerminalOutput(raw, presets[2].lines);
+      } else if (lower === 'ping') {
+        renderTerminalOutput(raw, ['PONG · ( 👀 ) GenGu soot-sprite is awake and online.']);
+      } else if (lower === 'clear') {
+        renderTerminalOutput('', ['Terminal cleared. Type `help` for available commands.']);
       } else if (lower === 'deck' || lower === 'slides') {
         applyMode('deck', false);
       } else if (lower === 'theme') {
@@ -210,12 +214,12 @@ const slideTitles = JSON.stringify([
       } else {
         renderTerminalOutput(raw, [
           `zsh: command '${raw}' not found.`,
-          `Try 'help', 'whoami', 'ls', 'notes', 'deck', or 'theme'.`,
+          `Try 'help', 'whoami', 'ls', 'ping', 'deck', or 'theme'.`,
         ]);
       }
     });
 
-    /* ---------------- 6. Category Filter & Cursor Spotlight ---------------- */
+    /* ---------------- 6. Smooth Category Filter & Balanced Spans ---------------- */
     const filterBtns = document.querySelectorAll('[data-work-filter]');
     const workCards = document.querySelectorAll('[data-work-card]');
 
@@ -229,13 +233,38 @@ const slideTitles = JSON.stringify([
             : 'work-filter-btn font-mono-tech cursor-pointer rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs text-[var(--fg-secondary)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--fg-primary)]';
         });
 
+        const matching = Array.from(workCards).filter(
+          (c) => filter === 'all' || c.getAttribute('data-category') === filter
+        );
+
         workCards.forEach((card) => {
-          const cat = card.getAttribute('data-category');
-          if (filter === 'all' || cat === filter) {
-            card.style.display = '';
-          } else {
+          const defaultSpan = card.getAttribute('data-default-span') || 'lg:col-span-6';
+          card.classList.remove('lg:col-span-4', 'lg:col-span-5', 'lg:col-span-6', 'lg:col-span-7', 'lg:col-span-12');
+
+          const isMatch = matching.includes(card);
+          if (!isMatch) {
             card.style.display = 'none';
+            return;
           }
+
+          if (filter === 'all') {
+            card.classList.add(defaultSpan);
+          } else if (matching.length === 1) {
+            card.classList.add('lg:col-span-12');
+          } else if (matching.length === 2) {
+            card.classList.add('lg:col-span-6');
+          } else {
+            card.classList.add('lg:col-span-4');
+          }
+
+          card.style.display = '';
+          card.animate(
+            [
+              { opacity: 0.35, transform: 'translateY(8px)' },
+              { opacity: 1, transform: 'translateY(0)' },
+            ],
+            { duration: 240, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+          );
         });
       });
     });
@@ -370,6 +399,12 @@ const slideTitles = JSON.stringify([
 
       const mode = html.getAttribute('data-mode');
       const key = e.key;
+
+      if (key === '/' && mode === 'bento') {
+        e.preventDefault();
+        termInput?.focus();
+        return;
+      }
 
       if (key === 't' || key === 'T') {
         e.preventDefault();

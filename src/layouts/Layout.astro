@@ -22,17 +22,20 @@ const {
     <meta name="description" content={description} />
     <meta name="author" content={PROFILE.name} />
     <link rel="canonical" href={PROFILE.siteUrl} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/jpeg" href={PROFILE.avatar} />
+    <link rel="apple-touch-icon" href={PROFILE.avatar} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={PROFILE.siteUrl} />
+    <meta property="og:image" content={`${PROFILE.siteUrl}${PROFILE.avatar}`} />
     <meta property="og:site_name" content={`${PROFILE.name} (@${PROFILE.handle})`} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${PROFILE.siteUrl}${PROFILE.avatar}`} />
 
     <!-- Distinctive Typography: Bricolage Grotesque + Instrument Serif + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

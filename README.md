@@ -1,6 +1,6 @@
 # gengu312.github.io
 
-Personal space & open-source project showcase of **Gengu (`@gengu312`)**.
+Personal space & open-source project showcase of **GenGu (`@gengu312`)**.
 
 - **Live Site**: [https://gengu312.github.io](https://gengu312.github.io)
 - **Slide Deck View**: [https://gengu312.github.io/?mode=deck](https://gengu312.github.io/?mode=deck)

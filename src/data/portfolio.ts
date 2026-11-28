@@ -25,12 +25,12 @@ export interface StackCategory {
 }
 
 export const PROFILE = {
-  name: 'Gengu',
+  name: 'GenGu',
   handle: 'gengu312',
+  avatar: '/avatar.jpg',
   tagline: 'Developer · AI Agent & Full-Stack Tinkerer',
   headline: '喜欢把工作流里的痛点，亲手写成趁手的小工具。',
   bio: '日常写 Python、TypeScript 与 Java，折腾 AI Agent 协同工具、MCP 桥接器、全栈 Web 应用，偶尔也玩玩多摄视觉、嵌入式开发板和原生小应用。这里记录我公开在 GitHub 上的个人实验与造物。',
-  location: 'China',
   email: 'gzh31266@gmail.com',
   github: 'https://github.com/gengu312',
   siteUrl: 'https://gengu312.github.io',
@@ -238,12 +238,45 @@ export const FEATURED_WORKS: ProjectItem[] = [
   },
 ];
 
+export const MORE_EXPERIMENTS = [
+  {
+    label: 'lottery-draw',
+    desc: 'Spring Boot + Vue 多商户抽奖系统',
+    url: 'https://github.com/gengu312/lottery-draw',
+  },
+  {
+    label: 'doudian-merchant-web',
+    desc: 'Vue 3 + TS 商户管理后台前端',
+    url: 'https://github.com/gengu312/doudian-merchant-web',
+  },
+  {
+    label: 'win-desktop-tools',
+    desc: 'C# Windows 屏幕旋转与桌面小工具',
+    url: 'https://github.com/gengu312/win-desktop-tools',
+  },
+  {
+    label: 'excel-tools',
+    desc: 'Python Excel 空格检测与模板填充',
+    url: 'https://github.com/gengu312/excel-tools',
+  },
+  {
+    label: 'mcu51-pulse-meter',
+    desc: '51 单片机脉搏心率计仿真与 PCB',
+    url: 'https://github.com/gengu312/mcu51-pulse-meter',
+  },
+  {
+    label: 'community-ai-class',
+    desc: '少儿计算机与 AI 启蒙离线互动课件',
+    url: 'https://github.com/gengu312/community-ai-class',
+  },
+] as const;
+
 export const TERMINAL_PRESETS = [
   {
     cmd: 'whoami',
     label: '01 · 关于我',
     lines: [
-      'HANDLE     Gengu (@gengu312)',
+      'NAME       GenGu (@gengu312)',
       'FOCUS      AI Agent Tooling · MCP Bridges · Full-Stack Web',
       'HOBBIES    Edge Vision · WebGL Experiments · Everyday Utilities',
       'GITHUB     https://github.com/gengu312',
@@ -267,7 +300,7 @@ export const TERMINAL_PRESETS = [
     lines: [
       '· 遇到顺手能修的小痛点，就写个脚本、插件或小服务解决它',
       '· 偏爱本地优先（Local-First）、结构简单、容易自托管的方案',
-      '· 输入 help 查看终端指令，或按 D 键切换全屏卡片演示视图',
+      '· 按 / 可聚焦此终端输入 help，按 D 键切换全屏卡片演示视图',
     ],
   },
 ] as const;
