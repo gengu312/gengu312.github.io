@@ -509,7 +509,6 @@ export const MORE_EXPERIMENTS: ExperimentItem[] = [
     label: 'doudian-merchant-web',
     desc: 'Vue 3 + TS 商户管理后台前端',
     url: 'https://github.com/gengu312/doudian-merchant-web',
-    demoUrl: 'https://gengu312.github.io/doudian-merchant-web/',
   },
   {
     label: 'community-ai-class',
@@ -521,7 +520,6 @@ export const MORE_EXPERIMENTS: ExperimentItem[] = [
     label: 'snake-game',
     desc: '原生 HTML/JS 网页版贪吃蛇小游戏',
     url: 'https://github.com/gengu312/snake-game',
-    demoUrl: 'https://gengu312.github.io/snake-game/',
   },
   {
     label: 'win-desktop-tools',
