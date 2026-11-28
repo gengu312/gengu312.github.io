@@ -1,0 +1,533 @@
+---
+import type { PreviewVariant } from '../data/portfolio';
+
+interface Props {
+  variant: PreviewVariant;
+  compact?: boolean;
+}
+
+const { variant, compact = false } = Astro.props;
+---
+
+<div
+  class:list={[
+    'preview-stage relative overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 transition-colors duration-300 group-hover/card:border-[var(--border-strong)]',
+    compact ? 'p-3' : 'p-3.5 sm:p-4',
+  ]}
+  aria-hidden="true"
+>
+  <!-- Subtle architectural dot matrix backdrop -->
+  <div class="preview-dot-bg pointer-events-none absolute inset-0 opacity-55"></div>
+
+  {
+    variant === 'uu-remote-suite' && (
+      <div class="relative z-10 space-y-2.5">
+        <div class="font-mono-tech flex items-center justify-between text-[10px] text-[var(--fg-muted)]">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--signal)]" />
+            <span>LOCALHOST // MCP SESSION BRIDGE</span>
+          </span>
+          <span class="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[9.5px] text-[var(--fg-secondary)]">
+            HUMAN-IN-LOOP
+          </span>
+        </div>
+
+        {/* 3-Node Flow Schematic */}
+        <div class="grid grid-cols-[1fr_auto_1.15fr_auto_1fr] items-center gap-1.5 sm:gap-2">
+          {/* Agent Node */}
+          <div class="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-2 transition-transform duration-300 group-hover/card:-translate-y-0.5">
+            <div class="font-mono-tech text-[9.5px] text-[var(--fg-muted)]">CALLER</div>
+            <div class="font-mono-tech mt-0.5 text-[11px] font-semibold text-[var(--fg-primary)]">
+              AI Agent
+            </div>
+            <div class="font-mono-tech mt-0.5 truncate text-[9.5px] text-[var(--accent)]">
+              uu_action()
+            </div>
+          </div>
+
+          {/* Animated Flow Link 1 */}
+          <div class="flex flex-col items-center justify-center px-0.5">
+            <svg class="h-3.5 w-6 text-[var(--accent)] sm:w-8" viewBox="0 0 36 14" fill="none">
+              <line
+                x1="1"
+                y1="7"
+                x2="31"
+                y2="7"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-dasharray="3 3"
+                class="preview-dash-flow"
+              />
+              <path d="M28 3.5L33 7L28 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          {/* Center Bridge Node */}
+          <div class="rounded-md border border-[var(--accent)]/45 bg-[var(--accent-soft)] px-2.5 py-2 transition-all duration-300 group-hover/card:border-[var(--accent)]">
+            <div class="font-mono-tech flex items-center justify-between text-[9.5px]">
+              <span class="font-semibold text-[var(--accent)]">UU-BRIDGE</span>
+              <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--signal)]" />
+            </div>
+            <div class="font-mono-tech mt-0.5 text-[10.5px] font-medium text-[var(--fg-primary)]">
+              MCP ↔ CDP
+            </div>
+            <div class="font-mono-tech mt-0.5 text-[9px] text-[var(--fg-secondary)]">
+              接管 / 释放自如
+            </div>
+          </div>
+
+          {/* Animated Flow Link 2 */}
+          <div class="flex flex-col items-center justify-center px-0.5">
+            <svg class="h-3.5 w-6 text-[var(--signal)] sm:w-8" viewBox="0 0 36 14" fill="none">
+              <line
+                x1="1"
+                y1="7"
+                x2="31"
+                y2="7"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-dasharray="3 3"
+                class="preview-dash-flow"
+              />
+              <path d="M28 3.5L33 7L28 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          {/* Remote Desktop Node */}
+          <div class="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-2 transition-transform duration-300 group-hover/card:-translate-y-0.5">
+            <div class="font-mono-tech text-[9.5px] text-[var(--fg-muted)]">REMOTE</div>
+            <div class="font-mono-tech mt-0.5 text-[11px] font-semibold text-[var(--fg-primary)]">
+              Win ⇄ Mac
+            </div>
+            <div class="font-mono-tech mt-0.5 truncate text-[9.5px] text-[var(--signal)]">
+              60fps Stream
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Keymap Strip */}
+        <div class="font-mono-tech flex flex-wrap items-center justify-between gap-2 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-2.5 py-1.5 text-[10px]">
+          <div class="flex items-center gap-1.5 text-[var(--fg-secondary)]">
+            <span class="rounded border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-1.5 py-0.5 text-[var(--fg-primary)]">
+              Ctrl + V
+            </span>
+            <span class="text-[var(--fg-muted)]">→</span>
+            <span class="text-[var(--accent)]">AHK v2</span>
+            <span class="text-[var(--fg-muted)]">→</span>
+            <span class="preview-key-target rounded border border-[var(--signal)]/50 bg-[var(--signal-soft)] px-1.5 py-0.5 font-medium text-[var(--signal)] transition-transform duration-300 group-hover/card:translate-x-0.5">
+              ⌘ + V Paste
+            </span>
+          </div>
+          <span class="hidden text-[9.5px] text-[var(--fg-muted)] sm:inline">uu-mac-paste</span>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    variant === 'agent-config-panels' && (
+      <div class="relative z-10 grid grid-cols-1 gap-2.5 sm:grid-cols-12">
+        {/* Left: Quota Gauge Mini Card */}
+        <div class="flex flex-col justify-between rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5 sm:col-span-6">
+          <div>
+            <div class="font-mono-tech flex items-center justify-between text-[9.5px]">
+              <span class="text-[var(--fg-muted)]">CPA QUOTA</span>
+              <span class="font-semibold text-[var(--signal)]">78.4% LEFT</span>
+            </div>
+            {/* Segmented Waterlevel Bar */}
+            <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-[var(--bg-surface-elevated)] p-[1px]">
+              <div class="preview-quota-bar h-full w-[78%] rounded-full bg-gradient-to-r from-[var(--signal)] to-[var(--accent)] transition-all duration-500 group-hover/card:w-[84%]" />
+            </div>
+            <div class="font-mono-tech mt-1.5 flex justify-between text-[9px] text-[var(--fg-muted)]">
+              <span>WIN: 5H</span>
+              <span>RESET 02:14</span>
+            </div>
+          </div>
+
+          <div class="mt-2.5 flex items-center justify-between border-t border-[var(--border-hairline)] pt-2">
+            <span class="font-mono-tech text-[9px] text-[var(--fg-secondary)]">Guarded Reset</span>
+            <span class="font-mono-tech rounded border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-1.5 py-0.5 text-[9px] font-medium text-[var(--accent)]">
+              CONFIRM ↺
+            </span>
+          </div>
+        </div>
+
+        {/* Right: Local Model Router Toggles */}
+        <div class="flex flex-col justify-between rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5 sm:col-span-6">
+          <div class="font-mono-tech flex items-center justify-between text-[9.5px] text-[var(--fg-muted)]">
+            <span>OPENCLAW ROUTER</span>
+            <span class="text-[var(--fg-secondary)]">LOCAL</span>
+          </div>
+
+          <div class="mt-2 space-y-1.5">
+            <div class="flex items-center justify-between rounded bg-[var(--bg-surface-elevated)]/80 px-2 py-1">
+              <span class="font-mono-tech truncate text-[10px] font-medium text-[var(--fg-primary)]">
+                claude-sonnet
+              </span>
+              <span class="flex h-3.5 w-6 items-center rounded-full bg-[var(--accent)] p-0.5 justify-end">
+                <span class="h-2.5 w-2.5 rounded-full bg-white shadow-xs" />
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between rounded bg-[var(--bg-surface-elevated)]/50 px-2 py-1">
+              <span class="font-mono-tech truncate text-[10px] text-[var(--fg-secondary)]">
+                codex-agent
+              </span>
+              <span class="flex h-3.5 w-6 items-center rounded-full bg-[var(--signal)] p-0.5 justify-end">
+                <span class="h-2.5 w-2.5 rounded-full bg-white shadow-xs" />
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between rounded border border-dashed border-[var(--border-hairline)] px-2 py-0.5">
+              <span class="font-mono-tech truncate text-[9.5px] text-[var(--fg-muted)]">
+                fallback-local
+              </span>
+              <span class="font-mono-tech text-[9px] text-[var(--signal)]">STBY ●</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    variant === 'buy-research-wheel' && (
+      <div class="relative z-10 grid grid-cols-12 items-center gap-2.5">
+        {/* Left: Buy-Research Spec & Price Diff */}
+        <div class="col-span-7 space-y-2 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">
+          <div class="font-mono-tech flex items-center justify-between text-[9.5px]">
+            <span class="text-[var(--fg-muted)]">SPEC / PRICE</span>
+            <span class="rounded bg-[var(--signal-soft)] px-1.5 py-0.2 font-semibold text-[var(--signal)]">
+              BUY ✓
+            </span>
+          </div>
+
+          <div class="space-y-1.5">
+            <div>
+              <div class="font-mono-tech flex justify-between text-[9.5px]">
+                <span class="text-[var(--fg-secondary)]">核心规格匹配</span>
+                <span class="text-[var(--fg-primary)]">94%</span>
+              </div>
+              <div class="mt-0.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface-elevated)]">
+                <div class="h-full w-[94%] rounded-full bg-[var(--signal)] transition-all duration-300 group-hover/card:brightness-110" />
+              </div>
+            </div>
+
+            <div>
+              <div class="font-mono-tech flex justify-between text-[9.5px]">
+                <span class="text-[var(--fg-secondary)]">历史到手低位</span>
+                <span class="text-[var(--accent)]">-14.2%</span>
+              </div>
+              <div class="mt-0.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface-elevated)]">
+                <div class="h-full w-[76%] rounded-full bg-[var(--accent)]" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Wheel-Radar Sweep Dial */}
+        <div class="col-span-5 flex flex-col items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2">
+          <svg class="h-[68px] w-[68px]" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="42" stroke="var(--border-strong)" stroke-width="1" />
+            <circle cx="50" cy="50" r="27" stroke="var(--border-hairline)" stroke-width="1" stroke-dasharray="2 2" />
+            <circle cx="50" cy="50" r="12" stroke="var(--border-hairline)" stroke-width="1" />
+            <line x1="8" y1="50" x2="92" y2="50" stroke="var(--border-hairline)" stroke-width="1" />
+            <line x1="50" y1="8" x2="50" y2="92" stroke="var(--border-hairline)" stroke-width="1" />
+
+            {/* Rotating Sweep Sector */}
+            <g class="preview-radar-sweep origin-center">
+              <path
+                d="M50 50 L50 8 A42 42 0 0 1 84 26 Z"
+                fill="var(--accent-soft)"
+              />
+              <line x1="50" y1="50" x2="50" y2="8" stroke="var(--accent)" stroke-width="1.4" />
+            </g>
+
+            {/* Plotted Candidate Tool Blips */}
+            <circle cx="67" cy="31" r="3.2" fill="var(--accent)" />
+            <circle cx="34" cy="38" r="2.6" fill="var(--signal)" />
+            <circle cx="63" cy="66" r="2.4" fill="var(--fg-secondary)" />
+          </svg>
+          <span class="font-mono-tech mt-1 text-[9px] tracking-wider text-[var(--fg-muted)]">
+            WHEEL-RADAR
+          </span>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    variant === 'reid-rv1126b' && (
+      <div class="relative z-10 space-y-2">
+        {/* Dual Camera ReID Viewports */}
+        <div class="relative grid grid-cols-2 gap-2.5">
+          {/* CAM 01 */}
+          <div class="relative rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2">
+            <div class="font-mono-tech flex justify-between text-[9px] text-[var(--fg-muted)]">
+              <span>CAM_01</span>
+              <span class="text-[var(--accent)]">YOLO</span>
+            </div>
+            <div class="relative mt-1 flex h-12 items-center justify-center rounded bg-[var(--bg-surface-elevated)]/65">
+              {/* Target Bounding Box */}
+              <div class="relative flex h-9 w-7 items-center justify-center border border-[var(--accent)] bg-[var(--accent-soft)] transition-transform duration-300 group-hover/card:scale-105">
+                <span class="h-4 w-2.5 rounded-xs bg-[var(--fg-secondary)]/55" />
+                <span class="font-mono-tech absolute -top-2 left-0 bg-[var(--accent)] px-1 text-[7.5px] leading-tight text-white">
+                  #07
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* CAM 02 */}
+          <div class="relative rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2">
+            <div class="font-mono-tech flex justify-between text-[9px] text-[var(--fg-muted)]">
+              <span>CAM_02</span>
+              <span class="text-[var(--signal)]">MATCH</span>
+            </div>
+            <div class="relative mt-1 flex h-12 items-center justify-center rounded bg-[var(--bg-surface-elevated)]/65">
+              {/* Matched Target Bounding Box */}
+              <div class="relative flex h-9 w-7 items-center justify-center border border-[var(--signal)] bg-[var(--signal-soft)] transition-transform duration-300 group-hover/card:scale-105">
+                <span class="h-4 w-2.5 rounded-xs bg-[var(--fg-secondary)]/55" />
+                <span class="font-mono-tech absolute -top-2 right-0 bg-[var(--signal)] px-1 text-[7.5px] leading-tight text-white">
+                  0.94
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Cross-Camera Feature Match Overlay Line */}
+          <svg
+            class="pointer-events-none absolute inset-0 h-full w-full"
+            viewBox="0 0 240 76"
+            fill="none"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M 68 46 Q 120 20 172 46"
+              stroke="var(--accent)"
+              stroke-width="1.4"
+              stroke-dasharray="3 2.5"
+              class="preview-dash-flow"
+            />
+          </svg>
+        </div>
+
+        {/* RV1126B NPU Status Strip */}
+        <div class="font-mono-tech flex items-center justify-between rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-[9.5px]">
+          <span class="inline-flex items-center gap-1.5 text-[var(--fg-primary)]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--signal)]" />
+            <span>RV1126B NPU</span>
+          </span>
+          <span class="text-[var(--fg-muted)]">INT8 · 14.2ms</span>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    variant === '3d-vision-demos' && (
+      <div class="relative z-10 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">
+        {/* HUD Top Compass Bar */}
+        <div class="font-mono-tech flex items-center justify-between text-[9px] text-[var(--fg-muted)]">
+          <span class="text-[var(--signal)]">HUD // 042° NE</span>
+          <span>3D RAG GRAPH</span>
+        </div>
+
+        {/* Combined 3D Topology + Smart Glasses HUD Reticle */}
+        <div class="relative mt-1 h-[74px] w-full overflow-hidden rounded bg-[var(--bg-surface-elevated)]/55">
+          <svg class="h-full w-full" viewBox="0 0 260 76" fill="none">
+            {/* HUD Corner Brackets */}
+            <path d="M10 18 V10 H18" stroke="var(--signal)" stroke-width="1.3" opacity="0.8" />
+            <path d="M250 18 V10 H242" stroke="var(--signal)" stroke-width="1.3" opacity="0.8" />
+            <path d="M10 58 V66 H18" stroke="var(--signal)" stroke-width="1.3" opacity="0.8" />
+            <path d="M250 58 V66 H242" stroke="var(--signal)" stroke-width="1.3" opacity="0.8" />
+
+            {/* 3D Knowledge Cloud Edges */}
+            <line x1="48" y1="50" x2="92" y2="24" stroke="var(--border-strong)" stroke-width="1" />
+            <line x1="92" y1="24" x2="130" y2="38" stroke="var(--accent)" stroke-width="1.4" />
+            <line x1="130" y1="38" x2="178" y2="22" stroke="var(--accent)" stroke-width="1.4" />
+            <line x1="130" y1="38" x2="168" y2="56" stroke="var(--border-strong)" stroke-width="1" />
+            <line x1="92" y1="24" x2="78" y2="58" stroke="var(--border-hairline)" stroke-width="1" />
+            <line x1="178" y1="22" x2="214" y2="44" stroke="var(--signal)" stroke-width="1.2" stroke-dasharray="2.5 2.5" />
+
+            {/* Knowledge Nodes */}
+            <circle cx="48" cy="50" r="2.8" fill="var(--fg-muted)" />
+            <circle cx="78" cy="58" r="2.3" fill="var(--fg-muted)" />
+            <circle cx="92" cy="24" r="3.5" fill="var(--accent)" />
+            <circle cx="168" cy="56" r="2.8" fill="var(--fg-secondary)" />
+            <circle cx="178" cy="22" r="3.5" fill="var(--signal)" />
+            <circle cx="214" cy="44" r="2.8" fill="var(--signal)" />
+
+            {/* Center HUD Reticle locked on primary node (130, 38) */}
+            <g class="preview-hud-reticle" style="transform-origin: 130px 38px;">
+              <circle cx="130" cy="38" r="13" stroke="var(--signal)" stroke-width="1.1" stroke-dasharray="4 3" />
+              <line x1="113" y1="38" x2="119" y2="38" stroke="var(--signal)" stroke-width="1.2" />
+              <line x1="141" y1="38" x2="147" y2="38" stroke="var(--signal)" stroke-width="1.2" />
+              <line x1="130" y1="21" x2="130" y2="27" stroke="var(--signal)" stroke-width="1.2" />
+              <line x1="130" y1="49" x2="130" y2="55" stroke="var(--signal)" stroke-width="1.2" />
+            </g>
+            <circle cx="130" cy="38" r="4" fill="var(--accent)" />
+          </svg>
+
+          <span class="font-mono-tech absolute right-2 bottom-1.5 rounded bg-[var(--bg-surface)]/90 px-1.5 py-0.5 text-[8.5px] text-[var(--fg-secondary)]">
+            REF #12 · LOCKED
+          </span>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    variant === 'apps-everyday-craft' && (
+      <div
+        class:list={[
+          'relative z-10 grid gap-2.5',
+          compact ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-3',
+        ]}
+      >
+        {/* 1. HeartStars Journal (HarmonyOS Next) */}
+        <div class="flex flex-col justify-between rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5 transition-transform duration-300 group-hover/card:-translate-y-0.5">
+          <div class="font-mono-tech flex items-center justify-between text-[9.5px]">
+            <span class="text-[var(--accent)]">心辰手记 · HarmonyOS</span>
+            <span class="text-[var(--fg-muted)]">ArkTS</span>
+          </div>
+
+          <div class:list={['flex items-center justify-center', compact ? 'my-1' : 'my-2']}>
+            <svg class:list={['w-full max-w-[130px]', compact ? 'h-9' : 'h-14']} viewBox="0 0 130 56" fill="none">
+              <path
+                d="M12 46 A56 36 0 0 1 118 46"
+                stroke="var(--border-strong)"
+                stroke-width="1.1"
+                stroke-dasharray="3 3"
+              />
+              <path
+                d="M26 48 A40 25 0 0 1 104 48"
+                stroke="var(--accent)"
+                stroke-width="1.3"
+                opacity="0.75"
+              />
+              <circle cx="65" cy="23" r="4" fill="var(--accent)" />
+              <circle cx="39" cy="31" r="2.3" fill="var(--signal)" />
+              <circle cx="93" cy="33" r="2.5" fill="var(--fg-secondary)" />
+              <text x="74" y="21" fill="var(--fg-muted)" font-size="8" font-family="monospace">✦ CALM</text>
+            </svg>
+          </div>
+
+          {!compact && (
+            <div class="font-mono-tech flex items-center justify-between border-t border-[var(--border-hairline)] pt-1.5 text-[9px] text-[var(--fg-secondary)]">
+              <span>HarmonyOS Next</span>
+              <span class="text-[var(--signal)]">星轨情绪卡</span>
+            </div>
+          )}
+        </div>
+
+        {!compact && (
+          <>
+            {/* 2. Health OCR & Shed Pet Care */}
+            <div class="flex flex-col justify-between gap-2 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5 transition-transform duration-300 group-hover/card:-translate-y-0.5">
+              <div>
+                <div class="font-mono-tech flex items-center justify-between text-[9.5px]">
+                  <span class="text-[var(--fg-primary)]">Health OCR</span>
+                  <span class="rounded bg-[var(--signal-soft)] px-1 text-[8.5px] text-[var(--signal)]">
+                    PARSED ✓
+                  </span>
+                </div>
+                <div class="font-mono-tech mt-1.5 rounded bg-[var(--bg-surface-elevated)] px-2 py-1 text-[9.5px] text-[var(--fg-secondary)]">
+                  GLU 4.9 · HDL 1.42
+                </div>
+              </div>
+
+              <div class="border-t border-[var(--border-hairline)] pt-2">
+                <div class="font-mono-tech flex items-center justify-between text-[9.5px]">
+                  <span class="text-[var(--fg-secondary)]">Pet Weight</span>
+                  <span class="font-semibold text-[var(--accent)]">4.25 kg ↗</span>
+                </div>
+                <svg class="mt-1 h-6 w-full" viewBox="0 0 120 24" fill="none">
+                  <polyline
+                    points="4,19 28,16 54,17 80,11 114,6"
+                    stroke="var(--signal)"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="114" cy="6" r="2.6" fill="var(--signal)" />
+                </svg>
+              </div>
+            </div>
+
+            {/* 3. IDEA ChenContrast Bilingual Plugin & Tools */}
+            <div class="flex flex-col justify-between rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5 transition-transform duration-300 group-hover/card:-translate-y-0.5">
+              <div class="font-mono-tech flex items-center justify-between text-[9.5px]">
+                <span class="text-[var(--fg-primary)]">ChenContrast</span>
+                <span class="text-[var(--fg-muted)]">IDEA</span>
+              </div>
+
+              <div class="my-2 grid grid-cols-2 gap-1.5 rounded bg-[var(--bg-surface-elevated)]/80 p-2">
+                <div class="space-y-1 border-r border-[var(--border-hairline)] pr-1.5">
+                  <div class="font-mono-tech text-[8px] text-[var(--fg-muted)]">EN // SRC</div>
+                  <div class="h-1.5 w-full rounded-xs bg-[var(--fg-muted)]/40" />
+                  <div class="h-1.5 w-4/5 rounded-xs bg-[var(--accent)]/65" />
+                  <div class="h-1.5 w-3/5 rounded-xs bg-[var(--fg-muted)]/30" />
+                </div>
+                <div class="space-y-1 pl-0.5">
+                  <div class="font-mono-tech text-[8px] text-[var(--signal)]">ZH // 对照</div>
+                  <div class="h-1.5 w-11/12 rounded-xs bg-[var(--fg-muted)]/40" />
+                  <div class="h-1.5 w-full rounded-xs bg-[var(--signal)]/70" />
+                  <div class="h-1.5 w-2/3 rounded-xs bg-[var(--fg-muted)]/30" />
+                </div>
+              </div>
+
+              <div class="font-mono-tech flex items-center justify-between border-t border-[var(--border-hairline)] pt-1.5 text-[9px] text-[var(--fg-muted)]">
+                <span>中英对照视图</span>
+                <span class="text-[var(--fg-secondary)]">+ Web Tools</span>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .preview-dot-bg {
+    background-image: radial-gradient(var(--border-strong) 0.75px, transparent 0.75px);
+    background-size: 12px 12px;
+  }
+
+  @keyframes dashFlow {
+    to {
+      stroke-dashoffset: -12;
+    }
+  }
+
+  :global(.group\/card:hover) .preview-dash-flow {
+    animation: dashFlow 0.9s linear infinite;
+  }
+
+  .preview-radar-sweep {
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :global(.group\/card:hover) .preview-radar-sweep {
+    transform: rotate(55deg);
+  }
+
+  .preview-hud-reticle {
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :global(.group\/card:hover) .preview-hud-reticle {
+    transform: rotate(45deg) scale(0.92);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.group\/card:hover) .preview-dash-flow {
+      animation: none !important;
+    }
+    :global(.group\/card:hover) .preview-radar-sweep,
+    :global(.group\/card:hover) .preview-hud-reticle {
+      transform: none !important;
+    }
+  }
+</style>

@@ -1,7 +1,93 @@
 ---
-import { TERMINAL_PRESETS, PROFILE } from '../data/portfolio';
+import {
+  TERMINAL_PRESETS,
+  PROFILE,
+  FEATURED_WORKS,
+  MORE_EXPERIMENTS,
+} from '../data/portfolio';
+import type { GitHubSnapshot } from '../lib/github';
 
-const serializedPresets = JSON.stringify(TERMINAL_PRESETS);
+interface Props {
+  snapshot: GitHubSnapshot;
+}
+
+const { snapshot } = Astro.props;
+
+// Build live lines for preset index 2 (`gh stats --live`)
+const recentNames = snapshot.recentPulseRepos
+  .slice(0, 4)
+  .map((r) => `${r.name} (${r.pushedAt.slice(5)})`)
+  .join(' · ');
+
+const liveStatsLines = [
+  `USER       @${snapshot.username} · ${snapshot.publicRepos} Public (${snapshot.originalRepos} Original)`,
+  `COMMITS    ${snapshot.totalContributionsLastYear.toLocaleString()} in last year · ${snapshot.activeDaysLastYear} active days`,
+  `STREAK     Peak ${snapshot.maxDailyContributions}/day · Current streak ${snapshot.currentStreak}d`,
+  `RECENT     ${recentNames}`,
+  `SYNCED     ${snapshot.syncedDate} · 输入 open <repo> 可直接打开对应仓库`,
+];
+
+const enrichedPresets = TERMINAL_PRESETS.map((p) =>
+  p.cmd === 'gh stats --live' ? { ...p, lines: liveStatsLines } : p
+);
+
+// Build repository directory for `open <repo>` and Command Palette
+const seenRepoNames = new Set<string>();
+const commandRepos: Array<{
+  name: string;
+  url: string;
+  desc: string;
+  language: string;
+  color: string;
+  pushedAt: string;
+}> = [];
+
+for (const work of FEATURED_WORKS) {
+  for (const r of work.repos) {
+    if (seenRepoNames.has(r.label)) continue;
+    seenRepoNames.add(r.label);
+    const meta = snapshot.reposByName[r.label];
+    commandRepos.push({
+      name: r.label,
+      url: r.url,
+      desc: meta?.description || `${work.title} — ${work.subtitle}`,
+      language: meta?.language || 'Code',
+      color: meta?.languageColor || '#8b93a6',
+      pushedAt: meta?.pushedAt || '',
+    });
+  }
+}
+
+for (const exp of MORE_EXPERIMENTS) {
+  if (seenRepoNames.has(exp.label)) continue;
+  seenRepoNames.add(exp.label);
+  const meta = snapshot.reposByName[exp.label];
+  commandRepos.push({
+    name: exp.label,
+    url: exp.url,
+    desc: exp.desc,
+    language: meta?.language || 'Code',
+    color: meta?.languageColor || '#8b93a6',
+    pushedAt: meta?.pushedAt || '',
+  });
+}
+
+for (const pulseRepo of snapshot.recentPulseRepos) {
+  if (seenRepoNames.has(pulseRepo.name)) continue;
+  seenRepoNames.add(pulseRepo.name);
+  commandRepos.push({
+    name: pulseRepo.name,
+    url: pulseRepo.url,
+    desc: pulseRepo.description || 'GitHub 公开仓库',
+    language: pulseRepo.language,
+    color: pulseRepo.languageColor,
+    pushedAt: pulseRepo.pushedAt,
+  });
+}
+
+const serializedPresets = JSON.stringify(enrichedPresets);
+const serializedStatsLines = JSON.stringify(liveStatsLines);
+const serializedRepos = JSON.stringify(commandRepos);
 const slideTitles = JSON.stringify([
   'Hello · 关于 GenGu',
   'Focus · 折腾方向',
@@ -15,14 +101,26 @@ const slideTitles = JSON.stringify([
   is:inline
   define:vars={{
     serializedPresets,
+    serializedStatsLines,
+    serializedRepos,
     slideTitles,
     userEmail: PROFILE.email,
+    githubUrl: PROFILE.github,
   }}
 >
   (function () {
     const presets = JSON.parse(serializedPresets);
+    const statsLines = JSON.parse(serializedStatsLines);
+    const repoCatalog = JSON.parse(serializedRepos);
     const titles = JSON.parse(slideTitles);
     const html = document.documentElement;
+
+    // Platform-aware shortcut hint
+    const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+    const kbdEl = document.getElementById('header-cmdk-kbd');
+    if (kbdEl && !isMac) {
+      kbdEl.textContent = 'Ctrl K';
+    }
 
     /* ---------------- 1. Toast Utility ---------------- */
     let toastTimer = null;
@@ -84,7 +182,10 @@ const slideTitles = JSON.stringify([
         }
       };
 
-      if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (
+        document.startViewTransition &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
         document.startViewTransition(updateDom);
       } else {
         updateDom();
@@ -92,9 +193,7 @@ const slideTitles = JSON.stringify([
 
       if (!silent) {
         showToast(
-          nextMode === 'deck'
-            ? '已开启演示视图 · 方向键翻页 / ESC 退出'
-            : '已返回极简视图'
+          nextMode === 'deck' ? '已开启演示视图 · 方向键翻页 / ESC 退出' : '已返回极简视图'
         );
       }
     }
@@ -130,10 +229,39 @@ const slideTitles = JSON.stringify([
       el.addEventListener('click', () => copyEmail(el.getAttribute('data-copy-email')));
     });
 
-    /* ---------------- 5. Interactive Terminal ---------------- */
+    /* ---------------- 5. Contribution Heatmap Hover Readout ---------------- */
+    const contribGrid = document.getElementById('contrib-heatmap-grid');
+    const contribReadout = document.getElementById('contrib-hover-readout');
+    const contribScrollWrap = document.getElementById('contrib-scroll-wrap');
+
+    if (contribScrollWrap && window.innerWidth < 640) {
+      // On narrow mobile screens, default scroll to most recent weeks
+      requestAnimationFrame(() => {
+        contribScrollWrap.scrollLeft = contribScrollWrap.scrollWidth;
+      });
+    }
+
+    if (contribGrid && contribReadout) {
+      const defaultText = contribGrid.getAttribute('data-default-readout') || '';
+      contribGrid.addEventListener('mouseover', (e) => {
+        const target = e.target.closest('[data-d]');
+        if (!target) return;
+        const d = target.getAttribute('data-d');
+        const c = Number(target.getAttribute('data-c') || '0');
+        contribReadout.textContent =
+          c > 0 ? `${d} · ${c} 次公开贡献` : `${d} · 当日无公开提交`;
+      });
+      contribGrid.addEventListener('mouseleave', () => {
+        contribReadout.textContent = defaultText;
+      });
+    }
+
+    /* ---------------- 6. Interactive Terminal (with stats & open <repo>) ---------------- */
     const cmdTitleEl = document.getElementById('term-active-cmd');
     const outLinesEl = document.getElementById('term-output-lines');
     const presetBtns = document.querySelectorAll('[data-term-preset]');
+    const termForm = document.getElementById('term-command-form');
+    const termInput = document.getElementById('term-input');
 
     function renderTerminalOutput(cmdText, lines) {
       if (!cmdTitleEl || !outLinesEl) return;
@@ -148,7 +276,7 @@ const slideTitles = JSON.stringify([
         setTimeout(() => {
           row.classList.remove('opacity-0');
           row.classList.add('opacity-100');
-        }, idx * 50);
+        }, idx * 45);
       });
     }
 
@@ -160,18 +288,26 @@ const slideTitles = JSON.stringify([
         presetBtns.forEach((b, i) => {
           if (i === idx) {
             b.className =
-              'term-preset-btn font-mono-tech cursor-pointer rounded px-2.5 py-1 text-[11px] transition-colors bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/40';
+              'term-preset-btn font-mono-tech cursor-pointer rounded px-2 py-1 text-[11px] transition-colors bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/40';
           } else {
             b.className =
-              'term-preset-btn font-mono-tech cursor-pointer rounded px-2.5 py-1 text-[11px] transition-colors text-[var(--fg-muted)] hover:text-[var(--fg-primary)] border border-transparent';
+              'term-preset-btn font-mono-tech cursor-pointer rounded px-2 py-1 text-[11px] transition-colors text-[var(--fg-muted)] hover:text-[var(--fg-primary)] border border-transparent';
           }
         });
         renderTerminalOutput(preset.cmd, preset.lines);
       });
     });
 
-    const termForm = document.getElementById('term-command-form');
-    const termInput = document.getElementById('term-input');
+    function findRepoByQuery(query) {
+      const q = query.toLowerCase().replace(/^@?gengu312\//, '').trim();
+      if (!q) return null;
+      return (
+        repoCatalog.find((r) => r.name.toLowerCase() === q) ||
+        repoCatalog.find((r) => r.name.toLowerCase().startsWith(q)) ||
+        repoCatalog.find((r) => r.name.toLowerCase().includes(q))
+      );
+    }
+
     termForm?.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!termInput) return;
@@ -183,43 +319,317 @@ const slideTitles = JSON.stringify([
       if (lower === 'help' || lower === '?') {
         renderTerminalOutput(raw, [
           'COMMANDS:',
-          '  whoami    -> 查看 GenGu 简介与联系方式',
-          '  ls        -> 查看近期原创开源项目列表',
-          '  notes     -> 查看日常造物习惯',
-          '  ping      -> 呼叫小煤球状态检查',
-          '  deck      -> 切换全屏卡片演示视图',
-          '  theme     -> 切换深色 / 浅色主题',
-          '  clear     -> 清空当前终端输出',
+          '  whoami         -> 查看 GenGu 简介与联系方式',
+          '  stats / gh     -> 查看 GitHub 贡献与仓库统计摘要',
+          '  ls / projects  -> 查看原创开源项目列表',
+          '  open <repo>    -> 直达指定 GitHub 仓库 (例: open uu-bridge)',
+          '  cmdk           -> 打开全局快捷命令面板 (⌘K)',
+          '  deck / theme   -> 切换全屏演示视图 / 切换深浅色主题',
+          '  ping / clear   -> 状态检查 / 清空当前终端',
         ]);
       } else if (lower.includes('whoami') || lower.includes('about')) {
         renderTerminalOutput(raw, presets[0].lines);
+      } else if (lower === 'stats' || lower === 'gh' || lower.startsWith('gh ') || lower === 'status') {
+        renderTerminalOutput(raw, statsLines);
       } else if (lower === 'ls' || lower === 'projects') {
         renderTerminalOutput(raw, presets[1].lines);
         if (lower === 'projects') {
           document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
         }
+      } else if (lower.startsWith('open')) {
+        const arg = raw.slice(4).trim();
+        if (!arg) {
+          renderTerminalOutput(raw, [
+            'USAGE: open <repo-name>',
+            'EXAMPLES:',
+            '  open uu-bridge          · open openchamber-cpa-quota',
+            '  open cross-cam-reid     · open knowledge-cloud-3d',
+            '  open heart-stars        · open github',
+          ]);
+        } else if (arg.toLowerCase() === 'github' || arg.toLowerCase() === 'profile') {
+          window.open(githubUrl, '_blank', 'noopener,noreferrer');
+          renderTerminalOutput(raw, [`[OPENED] ${githubUrl} ↗`]);
+        } else {
+          const matched = findRepoByQuery(arg);
+          if (matched) {
+            window.open(matched.url, '_blank', 'noopener,noreferrer');
+            renderTerminalOutput(raw, [
+              `[OPENED] ${matched.name} (${matched.language})`,
+              `URL      ${matched.url} ↗`,
+              `DESC     ${matched.desc}`,
+            ]);
+            showToast(`正在打开仓库：${matched.name}`);
+          } else {
+            renderTerminalOutput(raw, [
+              `open: repository matching '${arg}' not found.`,
+              `Tip: press ⌘K to fuzzy-search all repositories.`,
+            ]);
+          }
+        }
+      } else if (lower === 'cmdk' || lower === 'palette') {
+        openCmdPalette();
+        renderTerminalOutput(raw, ['[COMMAND PALETTE] Opened.']);
       } else if (lower.includes('note')) {
-        renderTerminalOutput(raw, presets[2].lines);
+        renderTerminalOutput(raw, presets[presets.length - 1].lines);
       } else if (lower === 'ping') {
         renderTerminalOutput(raw, ['PONG · ( 👀 ) GenGu soot-sprite is awake and online.']);
       } else if (lower === 'clear') {
-        renderTerminalOutput('', ['Terminal cleared. Type `help` for available commands.']);
+        renderTerminalOutput('', ['Terminal cleared. Type `help` or `stats` to explore.']);
       } else if (lower === 'deck' || lower === 'slides') {
         applyMode('deck', false);
       } else if (lower === 'theme') {
         toggleTheme();
       } else if (lower === 'contact' || lower === 'email') {
         copyEmail(userEmail);
-        renderTerminalOutput(raw, ['[COPIED] ' + userEmail + ' · GitHub: https://github.com/gengu312']);
+        renderTerminalOutput(raw, ['[COPIED] ' + userEmail + ' · GitHub: ' + githubUrl]);
       } else {
         renderTerminalOutput(raw, [
           `zsh: command '${raw}' not found.`,
-          `Try 'help', 'whoami', 'ls', 'ping', 'deck', or 'theme'.`,
+          `Try 'help', 'stats', 'open uu-bridge', 'ls', 'deck', or 'theme'.`,
         ]);
       }
     });
 
-    /* ---------------- 6. Smooth Category Filter & Balanced Spans ---------------- */
+    /* ---------------- 7. Cmd/Ctrl + K Command Palette ---------------- */
+    const cmdModal = document.getElementById('cmd-palette-modal');
+    const cmdInput = document.getElementById('cmd-palette-input');
+    const cmdList = document.getElementById('cmd-palette-list');
+    const cmdCloseBtn = document.getElementById('cmd-palette-close');
+
+    function scrollToSection(hash) {
+      if (html.getAttribute('data-mode') === 'deck') {
+        applyMode('bento', true);
+      }
+      setTimeout(() => {
+        if (hash === '#top') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 40);
+    }
+
+    const baseCommands = [
+      {
+        group: '快捷操作 // ACTIONS',
+        title: '切换视图：极简 Bento ⇄ 全屏演示模式',
+        subtitle: 'Toggle Editorial Bento / Keynote Slide Deck',
+        badge: 'D',
+        keywords: 'deck slides bento mode 演示 全屏 幻灯片 视图',
+        run: () => applyMode(html.getAttribute('data-mode') === 'deck' ? 'bento' : 'deck', false),
+      },
+      {
+        group: '快捷操作 // ACTIONS',
+        title: '切换深色曜石 / 浅色暖纸主题',
+        subtitle: 'Toggle Dark Obsidian / Warm Paper Theme',
+        badge: 'T',
+        keywords: 'theme dark light 深色 浅色 主题 夜间 亮色',
+        run: () => toggleTheme(),
+      },
+      {
+        group: '快捷操作 // ACTIONS',
+        title: `复制联系邮箱 (${userEmail})`,
+        subtitle: 'Copy email address to clipboard',
+        badge: 'COPY',
+        keywords: 'email mail contact 邮箱 联系 复制',
+        run: () => copyEmail(userEmail),
+      },
+      {
+        group: '快捷操作 // ACTIONS',
+        title: '聚焦首屏交互终端',
+        subtitle: 'Focus zsh interactive terminal input',
+        badge: '/',
+        keywords: 'terminal zsh shell cli 终端 命令',
+        run: () => {
+          scrollToSection('#top');
+          setTimeout(() => termInput?.focus(), 200);
+        },
+      },
+      {
+        group: '章节导航 // SECTIONS',
+        title: '跳转：3D 造物星云 & GitHub 贡献热力图',
+        subtitle: '3D Knowledge Nebula & Live GitHub Pulse',
+        badge: 'SEC',
+        keywords: 'nebula 3d github pulse contributions 星云 热力图 贡献',
+        run: () => scrollToSection('#pulse'),
+      },
+      {
+        group: '章节导航 // SECTIONS',
+        title: '跳转：个人开源作品与小实验',
+        subtitle: '01 // Selected Open-Source Projects & Labs',
+        badge: 'SEC',
+        keywords: 'projects works labs 作品 项目 开源 实验',
+        run: () => scrollToSection('#projects'),
+      },
+      {
+        group: '章节导航 // SECTIONS',
+        title: '跳转：常用技术栈与工具箱',
+        subtitle: '02 // Everyday Toolkit & Marquee',
+        badge: 'SEC',
+        keywords: 'stack toolkit skills 技术栈 工具 图标',
+        run: () => scrollToSection('#stack'),
+      },
+      ...repoCatalog.map((repo) => ({
+        group: '开源仓库直达 // REPOSITORIES',
+        title: repo.name,
+        subtitle: repo.desc,
+        badge: `${repo.language} ↗`,
+        dotColor: repo.color,
+        keywords: `${repo.name} ${repo.language} ${repo.desc} repo github 仓库`,
+        run: () => {
+          window.open(repo.url, '_blank', 'noopener,noreferrer');
+          showToast(`已打开仓库：${repo.name}`);
+        },
+      })),
+      {
+        group: '开源仓库直达 // REPOSITORIES',
+        title: 'GitHub 主页 (@gengu312)',
+        subtitle: '访问全部公开仓库与动态',
+        badge: 'GITHUB ↗',
+        keywords: 'github profile gengu312 主页 全部仓库',
+        run: () => window.open(githubUrl, '_blank', 'noopener,noreferrer'),
+      },
+    ];
+
+    let filteredCommands = [...baseCommands];
+    let activeCmdIndex = 0;
+
+    function isCmdPaletteOpen() {
+      return Boolean(cmdModal && !cmdModal.classList.contains('hidden'));
+    }
+
+    function renderCmdList() {
+      if (!cmdList) return;
+      cmdList.innerHTML = '';
+
+      if (filteredCommands.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'font-mono-tech py-10 text-center text-xs text-[var(--fg-muted)]';
+        empty.textContent = '未找到匹配的命令或仓库，换个关键词试试';
+        cmdList.appendChild(empty);
+        return;
+      }
+
+      let lastGroup = '';
+      filteredCommands.forEach((item, idx) => {
+        if (item.group !== lastGroup) {
+          lastGroup = item.group;
+          const header = document.createElement('div');
+          header.className =
+            'font-mono-tech px-3 pt-2.5 pb-1 text-[10px] font-semibold tracking-wider text-[var(--fg-muted)] uppercase';
+          header.textContent = item.group;
+          cmdList.appendChild(header);
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('data-cmd-idx', String(idx));
+        const isActive = idx === activeCmdIndex;
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.className = isActive
+          ? 'flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg bg-[var(--accent-soft)] border border-[var(--accent)]/45 px-3 py-2.5 text-left transition-colors'
+          : 'flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border border-transparent px-3 py-2.5 text-left transition-colors hover:bg-[var(--bg-surface-elevated)]';
+
+        const left = document.createElement('div');
+        left.className = 'min-w-0 flex-1';
+
+        const titleRow = document.createElement('div');
+        titleRow.className = 'flex items-center gap-2';
+
+        if (item.dotColor) {
+          const dot = document.createElement('span');
+          dot.className = 'h-2 w-2 shrink-0 rounded-full';
+          dot.style.backgroundColor = item.dotColor;
+          titleRow.appendChild(dot);
+        }
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = isActive
+          ? 'font-mono-tech truncate text-xs font-semibold text-[var(--accent)]'
+          : 'font-mono-tech truncate text-xs font-medium text-[var(--fg-primary)]';
+        titleSpan.textContent = item.title;
+        titleRow.appendChild(titleSpan);
+
+        const subDiv = document.createElement('div');
+        subDiv.className = 'mt-0.5 truncate text-[11px] text-[var(--fg-muted)]';
+        subDiv.textContent = item.subtitle;
+
+        left.appendChild(titleRow);
+        left.appendChild(subDiv);
+
+        const badgeSpan = document.createElement('span');
+        badgeSpan.className =
+          'font-mono-tech shrink-0 rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 px-2 py-0.5 text-[10px] text-[var(--fg-secondary)]';
+        badgeSpan.textContent = item.badge;
+
+        btn.appendChild(left);
+        btn.appendChild(badgeSpan);
+
+        btn.addEventListener('mouseenter', () => {
+          if (activeCmdIndex !== idx) {
+            activeCmdIndex = idx;
+            renderCmdList();
+          }
+        });
+
+        btn.addEventListener('click', () => {
+          const targetCmd = filteredCommands[idx];
+          closeCmdPalette();
+          targetCmd?.run();
+        });
+
+        cmdList.appendChild(btn);
+      });
+
+      const activeEl = cmdList.querySelector(`[data-cmd-idx="${activeCmdIndex}"]`);
+      activeEl?.scrollIntoView({ block: 'nearest' });
+    }
+
+    function filterCmdPalette(rawQuery) {
+      const q = (rawQuery || '').trim().toLowerCase();
+      if (!q) {
+        filteredCommands = [...baseCommands];
+      } else {
+        const tokens = q.split(/\s+/);
+        filteredCommands = baseCommands.filter((item) => {
+          const hay = `${item.title} ${item.subtitle} ${item.keywords}`.toLowerCase();
+          return tokens.every((t) => hay.includes(t));
+        });
+      }
+      activeCmdIndex = 0;
+      renderCmdList();
+    }
+
+    function openCmdPalette() {
+      if (!cmdModal) return;
+      cmdModal.classList.remove('hidden');
+      cmdModal.classList.add('flex');
+      if (cmdInput) {
+        cmdInput.value = '';
+        filterCmdPalette('');
+        requestAnimationFrame(() => cmdInput.focus());
+      }
+    }
+
+    function closeCmdPalette() {
+      if (!cmdModal) return;
+      cmdModal.classList.add('hidden');
+      cmdModal.classList.remove('flex');
+    }
+
+    document.querySelectorAll('[data-open-cmdk]').forEach((btn) => {
+      btn.addEventListener('click', openCmdPalette);
+    });
+    cmdCloseBtn?.addEventListener('click', closeCmdPalette);
+    cmdModal?.addEventListener('click', (e) => {
+      if (e.target === cmdModal) closeCmdPalette();
+    });
+    cmdInput?.addEventListener('input', () => {
+      filterCmdPalette(cmdInput.value);
+    });
+
+    /* ---------------- 8. Smooth Category Filter & Balanced Spans ---------------- */
     const filterBtns = document.querySelectorAll('[data-work-filter]');
     const workCards = document.querySelectorAll('[data-work-card]');
 
@@ -239,7 +649,13 @@ const slideTitles = JSON.stringify([
 
         workCards.forEach((card) => {
           const defaultSpan = card.getAttribute('data-default-span') || 'lg:col-span-6';
-          card.classList.remove('lg:col-span-4', 'lg:col-span-5', 'lg:col-span-6', 'lg:col-span-7', 'lg:col-span-12');
+          card.classList.remove(
+            'lg:col-span-4',
+            'lg:col-span-5',
+            'lg:col-span-6',
+            'lg:col-span-7',
+            'lg:col-span-12'
+          );
 
           const isMatch = matching.includes(card);
           if (!isMatch) {
@@ -277,7 +693,7 @@ const slideTitles = JSON.stringify([
       });
     });
 
-    /* ---------------- 7. Scroll Reveal Observer ---------------- */
+    /* ---------------- 9. Scroll Reveal Observer ---------------- */
     const revealEls = document.querySelectorAll('.reveal-on-scroll');
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(
@@ -296,7 +712,7 @@ const slideTitles = JSON.stringify([
       revealEls.forEach((el) => el.classList.add('is-visible'));
     }
 
-    /* ---------------- 8. Slide Deck Controller ---------------- */
+    /* ---------------- 10. Slide Deck Controller ---------------- */
     const deckScroller = document.getElementById('deck-scroller');
     const deckSlides = document.querySelectorAll('.deck-slide');
     const dotBars = document.querySelectorAll('.deck-dot-bar');
@@ -312,7 +728,8 @@ const slideTitles = JSON.stringify([
       });
       dotBars.forEach((bar, i) => {
         if (i === currentSlide) {
-          bar.className = 'deck-dot-bar block h-6 w-2 rounded-full bg-[var(--accent)] transition-all duration-300';
+          bar.className =
+            'deck-dot-bar block h-6 w-2 rounded-full bg-[var(--accent)] transition-all duration-300';
         } else {
           bar.className =
             'deck-dot-bar block h-2 w-2 rounded-full bg-[var(--fg-muted)]/40 hover:bg-[var(--fg-primary)] transition-all duration-300';
@@ -388,8 +805,45 @@ const slideTitles = JSON.stringify([
       if (e.target === overviewModal) closeOverview();
     });
 
-    /* ---------------- 9. Global Keyboard Shortcuts ---------------- */
+    /* ---------------- 11. Global Keyboard Shortcuts ---------------- */
     window.addEventListener('keydown', (e) => {
+      // Global Cmd/Ctrl + K toggle
+      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+        e.preventDefault();
+        if (isCmdPaletteOpen()) closeCmdPalette();
+        else openCmdPalette();
+        return;
+      }
+
+      // Inside Command Palette
+      if (isCmdPaletteOpen()) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeCmdPalette();
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (filteredCommands.length > 0) {
+            activeCmdIndex = (activeCmdIndex + 1) % filteredCommands.length;
+            renderCmdList();
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (filteredCommands.length > 0) {
+            activeCmdIndex =
+              (activeCmdIndex - 1 + filteredCommands.length) % filteredCommands.length;
+            renderCmdList();
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const chosen = filteredCommands[activeCmdIndex];
+          if (chosen) {
+            closeCmdPalette();
+            chosen.run();
+          }
+        }
+        return;
+      }
+
       const activeTag = document.activeElement?.tagName.toLowerCase();
       if (activeTag === 'input' || activeTag === 'textarea') {
         if (e.key === 'Escape') document.activeElement.blur();
@@ -428,7 +882,12 @@ const slideTitles = JSON.stringify([
           e.preventDefault();
           if (overviewOpen) closeOverview();
           else openOverview();
-        } else if (key === 'ArrowDown' || key === 'ArrowRight' || key === 'PageDown' || key === ' ') {
+        } else if (
+          key === 'ArrowDown' ||
+          key === 'ArrowRight' ||
+          key === 'PageDown' ||
+          key === ' '
+        ) {
           e.preventDefault();
           goToSlide(currentSlide + 1);
         } else if (key === 'ArrowUp' || key === 'ArrowLeft' || key === 'PageUp') {
@@ -442,7 +901,7 @@ const slideTitles = JSON.stringify([
       }
     });
 
-    /* ---------------- 10. Ambient Canvas (Deck Mode) ---------------- */
+    /* ---------------- 12. Ambient Canvas (Deck Mode) ---------------- */
     const canvas = document.getElementById('deck-canvas');
     const ctx = canvas ? canvas.getContext('2d') : null;
     let nodes = [];

@@ -3,12 +3,18 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import BentoView from '../components/BentoView.astro';
 import DeckView from '../components/DeckView.astro';
+import CommandPalette from '../components/CommandPalette.astro';
 import InteractiveController from '../components/InteractiveController.astro';
+import { PROFILE } from '../data/portfolio';
+import { getGitHubSnapshot } from '../lib/github';
+
+const githubSnapshot = await getGitHubSnapshot(PROFILE.handle);
 ---
 
 <Layout>
   <Header />
-  <BentoView />
-  <DeckView />
-  <InteractiveController />
+  <BentoView snapshot={githubSnapshot} />
+  <DeckView snapshot={githubSnapshot} />
+  <CommandPalette />
+  <InteractiveController snapshot={githubSnapshot} />
 </Layout>

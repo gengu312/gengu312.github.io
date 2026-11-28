@@ -3,21 +3,40 @@ import {
   PROFILE,
   FOCUS_AREAS,
   STACK_GROUPS,
+  MARQUEE_ITEMS,
   FEATURED_WORKS,
   MORE_EXPERIMENTS,
   TERMINAL_PRESETS,
 } from '../data/portfolio';
+import type { GitHubSnapshot } from '../lib/github';
+import ProjectPreview from './ProjectPreview.astro';
+import NebulaCard from './NebulaCard.astro';
+import GitHubPulseCard from './GitHubPulseCard.astro';
+import TechIcon from './TechIcon.astro';
+
+interface Props {
+  snapshot: GitHubSnapshot;
+}
+
+const { snapshot } = Astro.props;
+const marqueeDoubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
 ---
 
-<main id="bento-mode-root" class="mx-auto max-w-[1320px] px-4 pt-8 pb-20 sm:px-6 sm:pt-12">
+<main
+  id="bento-mode-root"
+  class="relative mx-auto max-w-[1320px] px-4 pt-8 pb-20 sm:px-6 sm:pt-12"
+>
+  <!-- Restrained Ambient First-Screen Glow -->
+  <div class="hero-ambient-aura" aria-hidden="true"></div>
+
   <!-- SECTION 01: PERSONAL INTRO + INTERACTIVE TERMINAL -->
-  <section class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+  <section class="relative z-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
     <!-- Left 7 Cols: Clean Editorial Intro with Soot-Sprite Avatar -->
     <div
       class="bento-surface corner-tick animate-rise flex flex-col justify-between rounded-xl p-6 sm:p-9 lg:col-span-7"
     >
       <div>
-        <!-- Top Row: Status Pill -->
+        <!-- Top Row: Status Pill + Live GitHub Telemetry Chip -->
         <div class="mb-6 flex flex-wrap items-center gap-2.5">
           <span
             class="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3 py-1 text-[10.5px] tracking-wider whitespace-nowrap text-[var(--fg-primary)] sm:text-[11px]"
@@ -30,9 +49,16 @@ import {
             </span>
             <span>{PROFILE.statusText}</span>
           </span>
-          <span class="font-mono-tech text-xs text-[var(--fg-muted)]">
-            @{PROFILE.handle}
-          </span>
+
+          <a
+            href="#pulse"
+            class="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)]/60 px-2.5 py-1 text-[10.5px] text-[var(--fg-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            <span class="font-semibold text-[var(--fg-primary)]">
+              {snapshot.totalContributionsLastYear.toLocaleString()}
+            </span>
+            <span>commits/yr · {snapshot.originalRepos} repos</span>
+          </a>
         </div>
 
         <!-- Avatar + Name Lockup -->
@@ -103,11 +129,24 @@ import {
             </kbd>
           </button>
 
+          <button
+            type="button"
+            data-open-cmdk
+            class="font-mono-tech inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3.5 py-2.5 text-xs font-medium text-[var(--fg-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            <span>快捷面板</span>
+            <kbd
+              class="rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-1.5 py-0.2 text-[10px] text-[var(--fg-muted)]"
+            >
+              ⌘K
+            </kbd>
+          </button>
+
           <a
             href={PROFILE.github}
             target="_blank"
             rel="noopener noreferrer"
-            class="font-mono-tech inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-4 py-2.5 text-xs font-medium text-[var(--fg-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            class="font-mono-tech inline-flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)]/65 px-3.5 py-2.5 text-xs font-medium text-[var(--fg-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
             <span>github.com/{PROFILE.handle}</span>
             <span aria-hidden="true">↗</span>
@@ -138,7 +177,7 @@ import {
     <!-- Right 5 Cols: Interactive Terminal -->
     <div
       class="bento-surface animate-rise flex flex-col justify-between overflow-hidden rounded-xl lg:col-span-5"
-      style="animation-delay: 90ms;"
+      style="animation-delay: 85ms;"
     >
       <div>
         <div
@@ -172,7 +211,7 @@ import {
                 type="button"
                 data-term-preset={idx}
                 class:list={[
-                  'term-preset-btn font-mono-tech cursor-pointer rounded px-2.5 py-1 text-[11px] transition-colors',
+                  'term-preset-btn font-mono-tech cursor-pointer rounded px-2 py-1 text-[11px] transition-colors',
                   idx === 0
                     ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/40'
                     : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] border border-transparent',
@@ -185,7 +224,7 @@ import {
         </div>
 
         <!-- Terminal Output Screen -->
-        <div class="font-mono-tech min-h-[205px] p-4 text-xs leading-6">
+        <div class="font-mono-tech min-h-[210px] p-4 text-xs leading-6">
           <div class="flex items-center gap-2 text-[var(--fg-secondary)]">
             <span class="text-[var(--signal)]">➜</span>
             <span class="text-[var(--accent)]">~</span>
@@ -195,7 +234,10 @@ import {
             <span class="terminal-cursor" aria-hidden="true"></span>
           </div>
 
-          <div id="term-output-lines" class="mt-3 space-y-1.5 text-[11.5px] text-[var(--fg-secondary)]">
+          <div
+            id="term-output-lines"
+            class="mt-3 space-y-1.5 text-[11.5px] text-[var(--fg-secondary)]"
+          >
             {
               TERMINAL_PRESETS[0].lines.map((line) => (
                 <div class="whitespace-pre-wrap break-words">{line}</div>
@@ -214,7 +256,7 @@ import {
             type="text"
             autocomplete="off"
             spellcheck="false"
-            placeholder="按 / 输入 help · ls · ping · clear · deck..."
+            placeholder="按 / 输入 help · stats · open uu-bridge · deck..."
             class="font-mono-tech w-full bg-transparent text-xs text-[var(--fg-primary)] placeholder:text-[var(--fg-muted)] focus:outline-none"
           />
           <button
@@ -228,19 +270,33 @@ import {
     </div>
   </section>
 
-  <!-- SECTION 02: WHAT I TINKER WITH -->
+  <!-- SECTION 02: INTERACTIVE 3D NEBULA (5 COLS) + GITHUB CONTRIBUTIONS PULSE (7 COLS) -->
+  <section
+    aria-label="三维技术星云与 GitHub 活跃脉搏"
+    class="relative z-10 mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch"
+  >
+    <NebulaCard />
+    <GitHubPulseCard snapshot={snapshot} />
+  </section>
+
+  <!-- SECTION 03: WHAT I TINKER WITH -->
   <section
     aria-label="日常探索方向"
-    class="animate-rise mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4"
-    style="animation-delay: 150ms;"
+    class="animate-rise relative z-10 mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4"
+    style="animation-delay: 175ms;"
   >
     {
       FOCUS_AREAS.map((area) => (
         <div class="bento-surface corner-tick rounded-xl p-5">
-          <span class="font-mono-tech text-[10.5px] tracking-wider text-[var(--accent)] uppercase">
-            {area.code}
-          </span>
-          <h2 class="font-display mt-2 text-base font-bold text-[var(--fg-primary)] sm:text-lg">
+          <div class="flex items-center gap-2">
+            <span class="flex h-6 w-6 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] text-[var(--accent)]">
+              <TechIcon name={area.icon} class="h-3.5 w-3.5" />
+            </span>
+            <span class="font-mono-tech text-[10.5px] tracking-wider text-[var(--accent)] uppercase">
+              {area.code}
+            </span>
+          </div>
+          <h2 class="font-display mt-2.5 text-base font-bold text-[var(--fg-primary)] sm:text-lg">
             {area.title}
           </h2>
           <p class="mt-1.5 text-xs leading-relaxed text-[var(--fg-secondary)]">{area.desc}</p>
@@ -249,8 +305,8 @@ import {
     }
   </section>
 
-  <!-- SECTION 03: ORIGINAL PROJECTS & EXPERIMENTS -->
-  <section id="projects" class="mt-16 scroll-mt-20">
+  <!-- SECTION 04: ORIGINAL PROJECTS & EXPERIMENTS -->
+  <section id="projects" class="relative z-10 mt-16 scroll-mt-20">
     <div class="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-5 md:flex-row md:items-end">
       <div>
         <p class="font-mono-tech text-xs tracking-[0.18em] text-[var(--accent)] uppercase">
@@ -297,83 +353,136 @@ import {
     <!-- Asymmetric 12-Col Bento Matrix -->
     <div id="works-grid" class="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
       {
-        FEATURED_WORKS.map((work) => (
-          <article
-            data-work-card
-            data-category={work.category}
-            data-default-span={work.spanClass}
-            class:list={[
-              'bento-surface bento-card-interactive reveal-on-scroll flex flex-col justify-between rounded-xl p-6 sm:p-7',
-              work.spanClass,
-            ]}
-          >
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-mono-tech text-xs font-semibold text-[var(--accent)]">
-                  /{work.index}
-                </span>
-                <span class="font-mono-tech rounded border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-2.5 py-0.5 text-[10.5px] text-[var(--fg-secondary)]">
-                  {work.badge}
-                </span>
-              </div>
-
-              <div class="mt-4">
-                <h3 class="font-display text-xl font-bold text-[var(--fg-primary)] sm:text-2xl">
-                  {work.title}
-                </h3>
-                <p class="mt-1 text-xs font-medium text-[var(--fg-muted)] sm:text-sm">
-                  {work.subtitle}
-                </p>
-                <p class="mt-3 text-sm leading-relaxed text-[var(--fg-secondary)]">
-                  {work.summary}
-                </p>
-              </div>
-
-              <ul class="mt-4 space-y-1.5 text-xs leading-relaxed text-[var(--fg-secondary)] sm:text-[13px]">
-                {work.notes.map((pt) => (
-                  <li class="flex items-start gap-2">
-                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <!-- Stack Tags & Direct Original Repo Links -->
-            <div class="mt-6 flex flex-col justify-between gap-3 border-t border-[var(--border-hairline)] pt-4 sm:flex-row sm:items-center">
-              <div class="flex flex-wrap gap-1.5">
-                {work.stack.map((tech) => (
-                  <span class="font-mono-tech rounded bg-[var(--bg-surface-elevated)] px-2 py-0.5 text-[11px] text-[var(--fg-muted)]">
-                    {tech}
+        FEATURED_WORKS.map((work) => {
+          const isWideShowcase = work.id === 'apps-everyday-craft';
+          return (
+            <article
+              data-work-card
+              data-category={work.category}
+              data-default-span={work.spanClass}
+              class:list={[
+                'group/card bento-surface bento-card-interactive reveal-on-scroll flex flex-col justify-between rounded-xl p-6 sm:p-7',
+                work.spanClass,
+              ]}
+            >
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono-tech text-xs font-semibold text-[var(--accent)]">
+                    /{work.index}
                   </span>
-                ))}
+                  <span class="font-mono-tech rounded border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-2.5 py-0.5 text-[10.5px] text-[var(--fg-secondary)]">
+                    {work.badge}
+                  </span>
+                </div>
+
+                {isWideShowcase ? (
+                  <div class="mt-4 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+                    <div class="lg:col-span-6">
+                      <h3 class="font-display text-xl font-bold text-[var(--fg-primary)] sm:text-2xl">
+                        {work.title}
+                      </h3>
+                      <p class="mt-1 text-xs font-medium text-[var(--fg-muted)] sm:text-sm">
+                        {work.subtitle}
+                      </p>
+                      <p class="mt-3 text-sm leading-relaxed text-[var(--fg-secondary)]">
+                        {work.summary}
+                      </p>
+
+                      <ul class="mt-4 space-y-1.5 text-xs leading-relaxed text-[var(--fg-secondary)] sm:text-[13px]">
+                        {work.notes.map((pt) => (
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                            <span>{pt}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div class="lg:col-span-6">
+                      <ProjectPreview variant={work.id} />
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <div class="mt-4">
+                      <ProjectPreview variant={work.id} />
+                    </div>
+
+                    <div class="mt-4">
+                      <h3 class="font-display text-xl font-bold text-[var(--fg-primary)] sm:text-2xl">
+                        {work.title}
+                      </h3>
+                      <p class="mt-1 text-xs font-medium text-[var(--fg-muted)] sm:text-sm">
+                        {work.subtitle}
+                      </p>
+                      <p class="mt-3 text-sm leading-relaxed text-[var(--fg-secondary)]">
+                        {work.summary}
+                      </p>
+                    </div>
+
+                    <ul class="mt-4 space-y-1.5 text-xs leading-relaxed text-[var(--fg-secondary)] sm:text-[13px]">
+                      {work.notes.map((pt) => (
+                        <li class="flex items-start gap-2">
+                          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </div>
 
-              <div class="flex flex-wrap items-center gap-2">
-                {work.repos.map((repo) => (
-                  <a
-                    href={repo.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="font-mono-tech inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--fg-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                  >
-                    <svg
-                      class="h-3 w-3 opacity-80"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                    >
-                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                    </svg>
-                    <span>{repo.label}</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                ))}
+              <!-- Stack Tags & Enriched Live Repo Links -->
+              <div class="mt-6 flex flex-col justify-between gap-3 border-t border-[var(--border-hairline)] pt-4 sm:flex-row sm:items-center">
+                <div class="flex flex-wrap gap-1.5">
+                  {work.stack.map((tech) => (
+                    <span class="font-mono-tech rounded bg-[var(--bg-surface-elevated)] px-2 py-0.5 text-[11px] text-[var(--fg-muted)]">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  {work.repos.map((repo) => {
+                    const meta = snapshot.reposByName[repo.label];
+                    const langColor = meta?.languageColor || '#8b93a6';
+                    const langName = meta?.language || 'Code';
+                    const updated = meta?.pushedAt || '';
+                    const stars = meta?.stars || 0;
+                    return (
+                      <a
+                        href={repo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={
+                          updated
+                            ? `${repo.label} · ${langName} · 最近更新 ${updated}`
+                            : `${repo.label} · ${langName}`
+                        }
+                        class="font-mono-tech group/repo inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--fg-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                      >
+                        <span
+                          class="h-2 w-2 shrink-0 rounded-full ring-1 ring-black/15 dark:ring-white/15"
+                          style={`background-color: ${langColor};`}
+                        />
+                        <span>{repo.label}</span>
+                        {stars > 0 && (
+                          <span class="text-[10px] text-[var(--accent)]">★{stars}</span>
+                        )}
+                        {meta?.updatedShort && work.repos.length <= 2 && (
+                          <span class="hidden text-[9.5px] font-normal text-[var(--fg-muted)] group-hover/repo:text-[var(--accent)]/80 sm:inline">
+                            · {meta.updatedShort}
+                          </span>
+                        )}
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          </article>
-        ))
+            </article>
+          );
+        })
       }
     </div>
 
@@ -392,61 +501,113 @@ import {
           rel="noopener noreferrer"
           class="font-mono-tech text-xs text-[var(--fg-muted)] transition-colors hover:text-[var(--accent)]"
         >
-          查看全部公开仓库 →
+          查看全部 {snapshot.publicRepos} 个公开仓库 →
         </a>
       </div>
 
       <div class="mt-3.5 flex flex-wrap gap-2">
         {
-          MORE_EXPERIMENTS.map((item) => (
-            <a
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group inline-flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)]/70 px-3 py-1.5 text-xs transition-colors hover:border-[var(--accent)]"
-            >
-              <span class="font-mono-tech font-medium text-[var(--fg-primary)] group-hover:text-[var(--accent)]">
-                {item.label}
-              </span>
-              <span class="text-[11px] text-[var(--fg-muted)]">· {item.desc}</span>
-              <span class="font-mono-tech text-[10px] text-[var(--fg-muted)] group-hover:text-[var(--accent)]">
-                ↗
-              </span>
-            </a>
-          ))
+          MORE_EXPERIMENTS.map((item) => {
+            const meta = snapshot.reposByName[item.label];
+            return (
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={meta ? `${item.label} · ${meta.language} · 更新于 ${meta.pushedAt}` : item.label}
+                class="group inline-flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)]/70 px-3 py-1.5 text-xs transition-colors hover:border-[var(--accent)]"
+              >
+                {meta && (
+                  <span
+                    class="h-2 w-2 shrink-0 rounded-full"
+                    style={`background-color: ${meta.languageColor};`}
+                  />
+                )}
+                <span class="font-mono-tech font-medium text-[var(--fg-primary)] group-hover:text-[var(--accent)]">
+                  {item.label}
+                </span>
+                <span class="text-[11px] text-[var(--fg-muted)]">· {item.desc}</span>
+                <span class="font-mono-tech text-[10px] text-[var(--fg-muted)] group-hover:text-[var(--accent)]">
+                  ↗
+                </span>
+              </a>
+            );
+          })
         }
       </div>
     </div>
   </section>
 
-  <!-- SECTION 04: TOOLKIT & TECH STACK -->
-  <section id="stack" class="mt-16 scroll-mt-20">
-    <div class="border-b border-[var(--border-hairline)] pb-5">
-      <p class="font-mono-tech text-xs tracking-[0.18em] text-[var(--accent)] uppercase">
-        02 // EVERYDAY TOOLKIT
-      </p>
-      <h2 class="font-display mt-1.5 text-2xl font-bold text-[var(--fg-primary)] sm:text-3xl">
-        常用技术栈与工具箱
-      </h2>
+  <!-- SECTION 05: TOOLKIT & TECH STACK + EDGE-MASKED MARQUEE -->
+  <section id="stack" class="relative z-10 mt-16 scroll-mt-20">
+    <div class="flex flex-col justify-between gap-2 border-b border-[var(--border-hairline)] pb-5 sm:flex-row sm:items-end">
+      <div>
+        <p class="font-mono-tech text-xs tracking-[0.18em] text-[var(--accent)] uppercase">
+          02 // EVERYDAY TOOLKIT
+        </p>
+        <h2 class="font-display mt-1.5 text-2xl font-bold text-[var(--fg-primary)] sm:text-3xl">
+          常用技术栈与工具箱
+        </h2>
+      </div>
+      <span class="font-mono-tech text-xs text-[var(--fg-muted)]">
+        HOVER TO PAUSE · LOCAL-FIRST & FULL-STACK
+      </span>
     </div>
 
-    <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+    <!-- Smooth Edge-Masked Tech Stack Marquee -->
+    <div
+      class="bento-surface reveal-on-scroll marquee-mask mt-6 rounded-xl py-3.5"
+      aria-label="常用技术栈滚动展示带"
+    >
+      <div class="marquee-track gap-3 px-3">
+        {
+          marqueeDoubled.map((item, idx) => (
+            <div
+              aria-hidden={idx >= MARQUEE_ITEMS.length ? 'true' : undefined}
+              class="group inline-flex shrink-0 items-center gap-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)]/80 px-3.5 py-2 transition-colors hover:border-[var(--accent)]"
+            >
+              <span class="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--bg-canvas)]/70 text-[var(--accent)] transition-transform duration-200 group-hover:scale-110">
+                <TechIcon name={item.icon} class="h-3.5 w-3.5" />
+              </span>
+              <span class="font-mono-tech text-xs font-medium text-[var(--fg-primary)]">
+                {item.name}
+              </span>
+              <span class="font-mono-tech rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/60 px-1.5 py-0.2 text-[9.5px] text-[var(--fg-muted)]">
+                {item.tag}
+              </span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- 4 Iconified Stack Category Cards -->
+    <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
       {
         STACK_GROUPS.map((group) => (
           <div class="bento-surface corner-tick reveal-on-scroll flex flex-col justify-between rounded-xl p-5 sm:p-6">
             <div>
-              <span class="font-mono-tech text-[11px] font-medium text-[var(--accent)]">
-                {group.code}
-              </span>
-              <h3 class="font-display mt-2 text-lg font-bold text-[var(--fg-primary)]">
-                {group.title}
-              </h3>
-              <p class="mt-1 text-xs leading-relaxed text-[var(--fg-muted)]">{group.subtitle}</p>
+              <div class="flex items-center gap-2.5">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-[var(--accent)]">
+                  <TechIcon name={group.icon} class="h-4 w-4" />
+                </span>
+                <div>
+                  <span class="font-mono-tech block text-[10.5px] font-medium text-[var(--accent)]">
+                    {group.code}
+                  </span>
+                  <h3 class="font-display text-base font-bold text-[var(--fg-primary)] sm:text-lg">
+                    {group.title}
+                  </h3>
+                </div>
+              </div>
+
+              <p class="mt-2.5 text-xs leading-relaxed text-[var(--fg-muted)]">{group.subtitle}</p>
 
               <div class="mt-4 flex flex-wrap gap-2">
                 {group.items.map((skill) => (
-                  <span class="font-mono-tech rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 text-xs text-[var(--fg-primary)] transition-colors hover:border-[var(--accent)]">
-                    {skill}
+                  <span class="font-mono-tech inline-flex items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 text-xs text-[var(--fg-primary)] transition-colors hover:border-[var(--accent)]">
+                    <TechIcon name={skill.icon} class="h-3.5 w-3.5 shrink-0 text-[var(--accent)]/85" />
+                    <span>{skill.name}</span>
                   </span>
                 ))}
               </div>
@@ -457,8 +618,8 @@ import {
     </div>
   </section>
 
-  <!-- SECTION 05: CLEAN FOOTER -->
-  <footer class="mt-16 border-t border-[var(--border-hairline)] pt-8">
+  <!-- SECTION 06: CLEAN FOOTER -->
+  <footer class="relative z-10 mt-16 border-t border-[var(--border-hairline)] pt-8">
     <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
       <div class="flex items-center gap-3.5">
         <img
@@ -473,12 +634,19 @@ import {
             {PROFILE.name} · <span class="text-[var(--accent)]">@{PROFILE.handle}</span>
           </div>
           <p class="font-mono-tech mt-0.5 text-xs text-[var(--fg-muted)]">
-            {PROFILE.email} · Shortcuts: [D] 演示 · [T] 主题 · [/] 终端
+            {PROFILE.email} · Shortcuts: [⌘K] 命令 · [D] 演示 · [T] 主题 · [/] 终端
           </p>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button
+          type="button"
+          data-open-cmdk
+          class="font-mono-tech cursor-pointer rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-xs text-[var(--fg-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        >
+          ⌘K 命令面板
+        </button>
         <button
           type="button"
           data-copy-email={PROFILE.email}

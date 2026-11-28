@@ -1,0 +1,67 @@
+---
+---
+
+<div
+  id="cmd-palette-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="全局快捷命令面板"
+  class="fixed inset-0 z-[90] hidden items-start justify-center bg-black/65 px-4 pt-[11vh] pb-8 backdrop-blur-md sm:pt-[14vh]"
+>
+  <div
+    class="bento-surface w-full max-w-[600px] overflow-hidden rounded-2xl border border-[var(--border-strong)] shadow-2xl"
+  >
+    <!-- Search Input Bar -->
+    <div class="flex items-center gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)]/65 px-4 py-3.5">
+      <svg
+        class="h-4 w-4 shrink-0 text-[var(--accent)]"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7.5"></circle>
+        <path d="M20 20l-3.8-3.8"></path>
+      </svg>
+
+      <input
+        id="cmd-palette-input"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="搜索项目仓库、章节跳转、切换演示视图或主题..."
+        class="font-mono-tech w-full bg-transparent text-xs text-[var(--fg-primary)] placeholder:text-[var(--fg-muted)] focus:outline-none sm:text-[13px]"
+      />
+
+      <button
+        type="button"
+        id="cmd-palette-close"
+        class="font-mono-tech shrink-0 cursor-pointer rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg-primary)]"
+      >
+        ESC
+      </button>
+    </div>
+
+    <!-- Filtered Results List -->
+    <div
+      id="cmd-palette-list"
+      role="listbox"
+      aria-label="命令结果列表"
+      class="max-h-[370px] overflow-y-auto p-2"
+    >
+    </div>
+
+    <!-- Keyboard Hints Footer -->
+    <div
+      class="font-mono-tech flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)]/50 px-4 py-2 text-[10.5px] text-[var(--fg-muted)]"
+    >
+      <div class="flex items-center gap-3">
+        <span><kbd class="rounded border border-[var(--border-hairline)] px-1">↑↓</kbd> 选择</span>
+        <span><kbd class="rounded border border-[var(--border-hairline)] px-1">↵</kbd> 执行</span>
+        <span><kbd class="rounded border border-[var(--border-hairline)] px-1">ESC</kbd> 关闭</span>
+      </div>
+      <span>@gengu312 · Command Palette</span>
+    </div>
+  </div>
+</div>

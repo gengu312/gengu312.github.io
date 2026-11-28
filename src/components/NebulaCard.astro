@@ -1,0 +1,548 @@
+---
+import { NEBULA_NODES, NEBULA_LINKS } from '../data/portfolio';
+
+const serializedNebula = JSON.stringify({
+  nodes: NEBULA_NODES,
+  links: NEBULA_LINKS,
+});
+const defaultNode = NEBULA_NODES[0];
+---
+
+<div
+  id="nebula"
+  class="bento-surface corner-tick animate-rise flex flex-col justify-between rounded-xl p-5 sm:p-6 lg:col-span-5"
+  style="animation-delay: 115ms;"
+>
+  <div>
+    <!-- Card Header -->
+    <div class="flex flex-wrap items-start justify-between gap-2">
+      <div>
+        <span class="font-mono-tech text-[10.5px] tracking-[0.16em] text-[var(--accent)] uppercase">
+          SPATIAL GRAPH // 3D NEBULA
+        </span>
+        <h2 class="font-display mt-1 text-lg font-bold text-[var(--fg-primary)] sm:text-xl">
+          技术与造物三维星云
+        </h2>
+      </div>
+
+      <a
+        href="https://github.com/gengu312/knowledge-cloud-3d"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-mono-tech inline-flex items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] px-2 py-1 text-[10px] text-[var(--fg-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        title="灵感源自个人开源项目 knowledge-cloud-3d"
+      >
+        <span>knowledge-cloud-3d</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <!-- Cluster Filter Pills -->
+    <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap gap-1.5" role="group" aria-label="按技术簇高亮三维节点">
+        <button
+          type="button"
+          data-nebula-cluster="all"
+          class="nebula-cluster-btn font-mono-tech cursor-pointer rounded border border-[var(--fg-primary)] bg-[var(--fg-primary)] px-2 py-0.5 text-[10px] font-medium text-[var(--bg-canvas)] transition-colors"
+        >
+          ALL
+        </button>
+        <button
+          type="button"
+          data-nebula-cluster="agent"
+          class="nebula-cluster-btn font-mono-tech inline-flex cursor-pointer items-center gap-1 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] px-2 py-0.5 text-[10px] text-[var(--fg-secondary)] transition-colors hover:border-[var(--accent)]"
+        >
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
+          <span>AGENT</span>
+        </button>
+        <button
+          type="button"
+          data-nebula-cluster="vision"
+          class="nebula-cluster-btn font-mono-tech inline-flex cursor-pointer items-center gap-1 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] px-2 py-0.5 text-[10px] text-[var(--fg-secondary)] transition-colors hover:border-[var(--signal)]"
+        >
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--signal)]"></span>
+          <span>VISION/3D</span>
+        </button>
+        <button
+          type="button"
+          data-nebula-cluster="fullstack"
+          class="nebula-cluster-btn font-mono-tech inline-flex cursor-pointer items-center gap-1 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] px-2 py-0.5 text-[10px] text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)]"
+        >
+          <span class="h-1.5 w-1.5 rounded-full bg-[#3b82f6]"></span>
+          <span>CRAFT</span>
+        </button>
+      </div>
+
+      <span class="font-mono-tech hidden text-[9.5px] text-[var(--fg-muted)] sm:inline">
+        DRAG · CLICK NODE
+      </span>
+    </div>
+
+    <!-- Interactive 2D-Projected 3D Canvas Stage -->
+    <div
+      id="nebula-stage"
+      class="relative mt-3 h-[196px] w-full cursor-grab overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/75 select-none active:cursor-grabbing sm:h-[206px]"
+    >
+      <canvas
+        id="nebula-canvas"
+        class="block h-full w-full touch-none"
+        aria-label="可拖拽与点击查看节点的三维技术与项目关系星云"></canvas>
+
+      <!-- Subtle HUD Coordinate Corner Readout -->
+      <div
+        class="font-mono-tech pointer-events-none absolute top-2 left-2.5 flex items-center gap-1.5 text-[9px] text-[var(--fg-muted)] opacity-75"
+      >
+        <span>FOV 340</span>
+        <span>·</span>
+        <span id="nebula-fps-hint">18 NODES / 20 LINKS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Selected / Hovered Node Inspector Bar -->
+  <div
+    class="mt-3.5 flex items-center justify-between gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)]/70 px-3 py-2.5"
+  >
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center gap-2">
+        <span
+          id="nebula-node-dot"
+          class="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]"
+        ></span>
+        <span
+          id="nebula-node-label"
+          class="font-mono-tech truncate text-xs font-semibold text-[var(--fg-primary)]"
+        >
+          {defaultNode.label}
+        </span>
+        <span
+          id="nebula-node-role"
+          class="font-mono-tech shrink-0 rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 px-1.5 py-0.2 text-[9px] text-[var(--fg-muted)]"
+        >
+          {defaultNode.role}
+        </span>
+      </div>
+      <p
+        id="nebula-node-desc"
+        class="mt-0.5 truncate text-[11.5px] text-[var(--fg-secondary)]"
+      >
+        {defaultNode.desc}
+      </p>
+    </div>
+
+    <a
+      id="nebula-node-link"
+      href={defaultNode.url || '#projects'}
+      target={defaultNode.url ? '_blank' : undefined}
+      rel={defaultNode.url ? 'noopener noreferrer' : undefined}
+      class="font-mono-tech shrink-0 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 text-[10.5px] font-medium text-[var(--fg-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+    >
+      查看 ↗
+    </a>
+  </div>
+</div>
+
+<script is:inline define:vars={{ serializedNebula }}>
+  (function () {
+    const data = JSON.parse(serializedNebula);
+    const stage = document.getElementById('nebula-stage');
+    const canvas = document.getElementById('nebula-canvas');
+    if (!stage || !canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const dotEl = document.getElementById('nebula-node-dot');
+    const labelEl = document.getElementById('nebula-node-label');
+    const roleEl = document.getElementById('nebula-node-role');
+    const descEl = document.getElementById('nebula-node-desc');
+    const linkEl = document.getElementById('nebula-node-link');
+    const clusterBtns = document.querySelectorAll('[data-nebula-cluster]');
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    // Build Fibonacci sphere 3D coordinates
+    const N = data.nodes.length;
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    const nodes3d = data.nodes.map((item, i) => {
+      const y = 1 - (i / Math.max(1, N - 1)) * 2;
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = goldenAngle * i;
+      const radialJitter = 0.88 + ((i * 7) % 5) * 0.045;
+      return {
+        ...item,
+        bx: Math.cos(theta) * r * radialJitter,
+        by: y * 0.88,
+        bz: Math.sin(theta) * r * radialJitter,
+        sx: 0,
+        sy: 0,
+        sz: 0,
+        scale: 1,
+      };
+    });
+
+    const nodeIndexById = new Map();
+    nodes3d.forEach((n, idx) => nodeIndexById.set(n.id, idx));
+
+    const edges = data.links
+      .map(([a, b]) => [nodeIndexById.get(a), nodeIndexById.get(b)])
+      .filter(([ia, ib]) => ia !== undefined && ib !== undefined);
+
+    const neighbors = new Map();
+    nodes3d.forEach((_, idx) => neighbors.set(idx, new Set()));
+    edges.forEach(([ia, ib]) => {
+      neighbors.get(ia).add(ib);
+      neighbors.get(ib).add(ia);
+    });
+
+    let width = 320;
+    let height = 200;
+    let dpr = 1;
+
+    function resize() {
+      const rect = stage.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      width = rect.width;
+      height = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    let rotY = 0.45;
+    let rotX = -0.22;
+    let velY = 0;
+    let velX = 0;
+    let isDragging = false;
+    let dragMoved = false;
+    let lastPX = 0;
+    let lastPY = 0;
+    let hoverIdx = -1;
+    let lockedIdx = 0; // Start with MCP Protocol highlighted
+    let activeCluster = 'all';
+    let mouseOffsetX = 0;
+    let mouseOffsetY = 0;
+    let isVisible = true;
+
+    function getPalette() {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      return {
+        isLight,
+        agent: isLight ? '#dc3b08' : '#ff4f17',
+        vision: isLight ? '#047857' : '#10b981',
+        fullstack: isLight ? '#2563eb' : '#60a5fa',
+        ring: isLight ? 'rgba(18, 19, 22, 0.08)' : 'rgba(243, 241, 235, 0.07)',
+        edgeBase: isLight ? 'rgba(18, 19, 22, 0.13)' : 'rgba(243, 241, 235, 0.12)',
+        edgeActive: isLight ? 'rgba(220, 59, 8, 0.72)' : 'rgba(255, 79, 23, 0.8)',
+        textPrimary: isLight ? '#121316' : '#f3f1eb',
+        textMuted: isLight ? 'rgba(57, 61, 70, 0.78)' : 'rgba(181, 185, 196, 0.76)',
+        haloBg: isLight ? 'rgba(251, 249, 245, 0.85)' : 'rgba(16, 18, 23, 0.82)',
+      };
+    }
+
+    function colorForCluster(cluster, pal) {
+      if (cluster === 'agent') return pal.agent;
+      if (cluster === 'vision') return pal.vision;
+      return pal.fullstack;
+    }
+
+    function updateInspector(idx) {
+      const n = nodes3d[idx];
+      if (!n) return;
+      const pal = getPalette();
+      if (dotEl) dotEl.style.backgroundColor = colorForCluster(n.cluster, pal);
+      if (labelEl) labelEl.textContent = n.label;
+      if (roleEl) roleEl.textContent = n.role;
+      if (descEl) descEl.textContent = n.desc;
+      if (linkEl) {
+        if (n.url) {
+          linkEl.setAttribute('href', n.url);
+          linkEl.setAttribute('target', '_blank');
+          linkEl.setAttribute('rel', 'noopener noreferrer');
+          linkEl.textContent = '仓库 ↗';
+        } else {
+          linkEl.setAttribute('href', '#stack');
+          linkEl.removeAttribute('target');
+          linkEl.removeAttribute('rel');
+          linkEl.textContent = '技术栈 ↓';
+        }
+      }
+    }
+
+    clusterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCluster = btn.getAttribute('data-nebula-cluster') || 'all';
+        clusterBtns.forEach((b) => {
+          const active = b === btn;
+          if (active) {
+            b.className =
+              'nebula-cluster-btn font-mono-tech inline-flex cursor-pointer items-center gap-1 rounded border border-[var(--fg-primary)] bg-[var(--fg-primary)] px-2 py-0.5 text-[10px] font-medium text-[var(--bg-canvas)] transition-colors';
+          } else {
+            b.className =
+              'nebula-cluster-btn font-mono-tech inline-flex cursor-pointer items-center gap-1 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] px-2 py-0.5 text-[10px] text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)]';
+          }
+        });
+        if (activeCluster !== 'all') {
+          const firstMatch = nodes3d.findIndex((n) => n.cluster === activeCluster);
+          if (firstMatch >= 0) {
+            lockedIdx = firstMatch;
+            updateInspector(firstMatch);
+          }
+        }
+      });
+    });
+
+    function hitTest(mx, my) {
+      let best = -1;
+      let bestDist = 22;
+      // Prefer frontmost nodes when overlapping
+      const order = nodes3d
+        .map((n, idx) => ({ idx, sz: n.sz }))
+        .sort((a, b) => b.sz - a.sz);
+
+      for (const item of order) {
+        const n = nodes3d[item.idx];
+        const d = Math.hypot(mx - n.sx, my - n.sy);
+        if (d < bestDist) {
+          bestDist = d;
+          best = item.idx;
+        }
+      }
+      return best;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      dragMoved = false;
+      lastPX = e.clientX;
+      lastPY = e.clientY;
+      canvas.setPointerCapture?.(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+
+      if (isDragging) {
+        const dx = e.clientX - lastPX;
+        const dy = e.clientY - lastPY;
+        if (Math.hypot(dx, dy) > 2.5) dragMoved = true;
+        velY = dx * 0.0065;
+        velX = dy * 0.0065;
+        rotY += velY;
+        rotX = Math.max(-1.15, Math.min(1.15, rotX + velX));
+        lastPX = e.clientX;
+        lastPY = e.clientY;
+      } else {
+        mouseOffsetX = ((mx / Math.max(1, width)) - 0.5) * 0.16;
+        mouseOffsetY = ((my / Math.max(1, height)) - 0.5) * 0.12;
+        const found = hitTest(mx, my);
+        if (found !== hoverIdx) {
+          hoverIdx = found;
+          canvas.style.cursor = found >= 0 ? 'pointer' : 'grab';
+          if (found >= 0) {
+            updateInspector(found);
+          } else if (lockedIdx >= 0) {
+            updateInspector(lockedIdx);
+          }
+        }
+      }
+    });
+
+    function endDrag(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      if (!dragMoved && e) {
+        const rect = canvas.getBoundingClientRect();
+        const clicked = hitTest(e.clientX - rect.left, e.clientY - rect.top);
+        if (clicked >= 0) {
+          lockedIdx = clicked;
+          updateInspector(clicked);
+        }
+      }
+    }
+
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+    canvas.addEventListener('pointerleave', () => {
+      hoverIdx = -1;
+      mouseOffsetX = 0;
+      mouseOffsetY = 0;
+      if (lockedIdx >= 0) updateInspector(lockedIdx);
+    });
+
+    function drawFrame() {
+      const isBento = document.documentElement.getAttribute('data-mode') !== 'deck';
+      if (isVisible && isBento) {
+        if (!isDragging) {
+          if (!reducedMotionQuery.matches && hoverIdx < 0) {
+            rotY += 0.003;
+          }
+          rotY += velY;
+          rotX = Math.max(-1.15, Math.min(1.15, rotX + velX));
+          velY *= 0.92;
+          velX *= 0.92;
+        }
+
+        const effRotY = rotY + mouseOffsetX;
+        const effRotX = rotX + mouseOffsetY;
+        const cosY = Math.cos(effRotY);
+        const sinY = Math.sin(effRotY);
+        const cosX = Math.cos(effRotX);
+        const sinX = Math.sin(effRotX);
+
+        const cx = width * 0.5;
+        const cy = height * 0.52;
+        const radius = Math.min(width * 0.36, height * 0.41);
+        const fov = 340;
+        const pal = getPalette();
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Subtle orbital telemetry ring
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, radius * 1.08, radius * 0.42, -0.18, 0, Math.PI * 2);
+        ctx.strokeStyle = pal.ring;
+        ctx.setLineDash([3, 4]);
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+
+        // Project 3D coordinates
+        for (let i = 0; i < nodes3d.length; i++) {
+          const n = nodes3d[i];
+          const x1 = n.bx * cosY - n.bz * sinY;
+          const z1 = n.bx * sinY + n.bz * cosY;
+          const y2 = n.by * cosX - z1 * sinX;
+          const z2 = n.by * sinX + z1 * cosX;
+
+          const worldZ = z2 * radius;
+          const scale = fov / (fov - worldZ);
+          n.sx = cx + x1 * radius * scale;
+          n.sy = cy + y2 * radius * scale;
+          n.sz = z2;
+          n.scale = scale;
+        }
+
+        const focusIdx = hoverIdx >= 0 ? hoverIdx : lockedIdx;
+        const focusNeighbors = focusIdx >= 0 ? neighbors.get(focusIdx) : null;
+
+        // Draw semantic edges
+        for (let i = 0; i < edges.length; i++) {
+          const [ia, ib] = edges[i];
+          const a = nodes3d[ia];
+          const b = nodes3d[ib];
+          const isConnectedToFocus = focusIdx >= 0 && (ia === focusIdx || ib === focusIdx);
+          const clusterDimmed =
+            activeCluster !== 'all' && a.cluster !== activeCluster && b.cluster !== activeCluster;
+
+          ctx.beginPath();
+          ctx.moveTo(a.sx, a.sy);
+          ctx.lineTo(b.sx, b.sy);
+
+          if (isConnectedToFocus) {
+            ctx.strokeStyle = pal.edgeActive;
+            ctx.lineWidth = 1.45;
+          } else {
+            const depthAlpha = Math.max(0.06, ((a.sz + b.sz) * 0.5 + 1.2) * 0.1);
+            ctx.strokeStyle = pal.edgeBase;
+            ctx.globalAlpha = clusterDimmed ? depthAlpha * 0.35 : depthAlpha * 2.2;
+            ctx.lineWidth = 1;
+          }
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        // Sort back-to-front by z
+        const drawOrder = nodes3d
+          .map((_, idx) => idx)
+          .sort((a, b) => nodes3d[a].sz - nodes3d[b].sz);
+
+        ctx.font = '500 10px "JetBrains Mono", monospace';
+        ctx.textBaseline = 'middle';
+
+        for (const idx of drawOrder) {
+          const n = nodes3d[idx];
+          const isFocus = idx === focusIdx;
+          const isNeighbor = Boolean(focusNeighbors && focusNeighbors.has(idx));
+          const inCluster = activeCluster === 'all' || n.cluster === activeCluster;
+
+          const depthFactor = (n.sz + 1.15) * 0.5; // ~0.07 to 1.07
+          let alpha = Math.max(0.24, Math.min(1, depthFactor));
+          if (!inCluster && !isFocus) alpha *= 0.25;
+
+          const nodeColor = colorForCluster(n.cluster, pal);
+          const baseR = (n.weight || 1) * 3.1 * n.scale;
+          const r = isFocus ? baseR * 1.38 : isNeighbor ? baseR * 1.15 : baseR;
+
+          ctx.save();
+          ctx.globalAlpha = isFocus ? 1 : alpha;
+
+          if (isFocus || isNeighbor) {
+            ctx.beginPath();
+            ctx.arc(n.sx, n.sy, r + (isFocus ? 5.5 : 3), 0, Math.PI * 2);
+            ctx.strokeStyle = nodeColor;
+            ctx.globalAlpha = isFocus ? 0.55 : 0.28;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+            ctx.globalAlpha = isFocus ? 1 : alpha;
+          }
+
+          ctx.beginPath();
+          ctx.arc(n.sx, n.sy, Math.max(2, r), 0, Math.PI * 2);
+          ctx.fillStyle = nodeColor;
+          ctx.fill();
+
+          // Render crisp labels for front nodes, focused node, or 1-hop neighbors
+          if (isFocus || isNeighbor || (n.sz > 0.16 && inCluster)) {
+            const labelX = n.sx + r + 5;
+            const labelY = n.sy;
+            if (isFocus) {
+              const tw = ctx.measureText(n.label).width;
+              ctx.fillStyle = pal.haloBg;
+              ctx.fillRect(labelX - 3, labelY - 7, tw + 6, 14);
+              ctx.fillStyle = pal.textPrimary;
+            } else {
+              ctx.fillStyle = isNeighbor ? pal.textPrimary : pal.textMuted;
+            }
+            ctx.fillText(n.label, labelX, labelY);
+          }
+
+          ctx.restore();
+        }
+      }
+
+      requestAnimationFrame(drawFrame);
+    }
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isVisible = entry.isIntersecting;
+            if (isVisible) resize();
+          });
+        },
+        { threshold: 0.05 }
+      );
+      io.observe(stage);
+    }
+
+    window.addEventListener('resize', resize);
+    const themeObserver = new MutationObserver(() => {
+      const focusIdx = hoverIdx >= 0 ? hoverIdx : lockedIdx;
+      if (focusIdx >= 0) updateInspector(focusIdx);
+      resize();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme', 'data-mode'],
+    });
+
+    resize();
+    updateInspector(lockedIdx);
+    requestAnimationFrame(drawFrame);
+  })();
+</script>

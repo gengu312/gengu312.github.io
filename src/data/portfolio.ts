@@ -3,8 +3,16 @@ export interface RepoLink {
   url: string;
 }
 
+export type PreviewVariant =
+  | 'uu-remote-suite'
+  | 'agent-config-panels'
+  | 'buy-research-wheel'
+  | 'reid-rv1126b'
+  | '3d-vision-demos'
+  | 'apps-everyday-craft';
+
 export interface ProjectItem {
-  id: string;
+  id: PreviewVariant;
   index: string;
   title: string;
   subtitle: string;
@@ -19,9 +27,29 @@ export interface ProjectItem {
 
 export interface StackCategory {
   code: string;
+  icon: 'agent' | 'backend' | 'frontend' | 'vision';
   title: string;
   subtitle: string;
-  items: string[];
+  items: Array<{
+    name: string;
+    icon: string;
+  }>;
+}
+
+export interface MarqueeTechItem {
+  name: string;
+  tag: string;
+  icon: string;
+}
+
+export interface NebulaNode {
+  id: string;
+  label: string;
+  cluster: 'agent' | 'vision' | 'fullstack';
+  role: string;
+  desc: string;
+  url?: string;
+  weight?: number;
 }
 
 export const PROFILE = {
@@ -40,21 +68,25 @@ export const PROFILE = {
 export const FOCUS_AREAS = [
   {
     code: '01 // AGENT & MCP',
+    icon: 'agent',
     title: '人机协同与工作流',
     desc: '围绕日常 Coding Agent 体验，编写远程控制 MCP 桥接、配额看板与实用 Skill。',
   },
   {
     code: '02 // WEB & BACKEND',
+    icon: 'backend',
     title: '全栈与自托管应用',
     desc: '用 Python / Spring Boot / React / Astro 构建结构干净、开箱即用的个人工具站与服务。',
   },
   {
     code: '03 // VISION & EDGE',
+    icon: 'vision',
     title: '视觉与板端硬件实验',
     desc: '动手验证双摄目标重识别、RV1126B 嵌入式 Linux/NPU 板端脚本以及 WebGL 可视化。',
   },
   {
     code: '04 // EVERYDAY CRAFT',
+    icon: 'frontend',
     title: '跨端与桌面效率小品',
     desc: '从 HarmonyOS Next 原生手记、React Native 应用到 IDEA 插件与桌面热键脚本。',
   },
@@ -63,51 +95,260 @@ export const FOCUS_AREAS = [
 export const STACK_GROUPS: StackCategory[] = [
   {
     code: 'LAYER // 01',
+    icon: 'agent',
     title: 'Agent & Automation',
     subtitle: '协议桥接、工作流技能与跨端自动化脚本',
     items: [
-      'MCP (Model Context Protocol)',
-      'Agent Skills',
-      'Browser Automation',
-      'Tool Calling',
-      'AutoHotkey / Desktop Scripting',
+      { name: 'MCP (Model Context Protocol)', icon: 'mcp' },
+      { name: 'Agent Skills', icon: 'spark' },
+      { name: 'Browser Automation', icon: 'browser' },
+      { name: 'Tool Calling', icon: 'terminal' },
+      { name: 'AutoHotkey / Desktop Scripting', icon: 'keyboard' },
     ],
   },
   {
     code: 'LAYER // 02',
+    icon: 'backend',
     title: 'Backend & Data',
     subtitle: '日常主力服务端开发与关系型/缓存存储',
     items: [
-      'Python (FastAPI / Async)',
-      'Java (Spring Boot 3)',
-      'Node.js',
-      'PostgreSQL / MySQL / SQLite',
-      'Docker',
+      { name: 'Python (FastAPI / Async)', icon: 'python' },
+      { name: 'Java (Spring Boot 3)', icon: 'java' },
+      { name: 'Node.js', icon: 'node' },
+      { name: 'PostgreSQL / MySQL / SQLite', icon: 'database' },
+      { name: 'Docker', icon: 'docker' },
     ],
   },
   {
     code: 'LAYER // 03',
+    icon: 'frontend',
     title: 'Frontend & Client',
     subtitle: '现代 Web 界面、三维交互与移动端应用',
     items: [
-      'TypeScript',
-      'Astro / React / Next.js / Vue 3',
-      'Tailwind CSS',
-      'WebGL / Three.js',
-      'HarmonyOS Next (ArkTS) / React Native',
+      { name: 'TypeScript', icon: 'ts' },
+      { name: 'Astro / React / Next.js / Vue 3', icon: 'react' },
+      { name: 'Tailwind CSS', icon: 'tailwind' },
+      { name: 'WebGL / Three.js', icon: 'cube' },
+      { name: 'HarmonyOS Next (ArkTS) / RN', icon: 'mobile' },
     ],
   },
   {
     code: 'LAYER // 04',
+    icon: 'vision',
     title: 'Vision & Hardware',
     subtitle: '计算机视觉实验与嵌入式 Linux 开发板',
     items: [
-      'OpenCV',
-      'YOLO + ReID',
-      'ARM Linux / RV1126B',
-      'C / C++ / 51 MCU',
+      { name: 'OpenCV', icon: 'eye' },
+      { name: 'YOLO + ReID', icon: 'scan' },
+      { name: 'ARM Linux / RV1126B', icon: 'chip' },
+      { name: 'C / C++ / 51 MCU', icon: 'cpu' },
     ],
   },
+];
+
+export const MARQUEE_ITEMS: MarqueeTechItem[] = [
+  { name: 'Model Context Protocol', tag: 'MCP', icon: 'mcp' },
+  { name: 'TypeScript', tag: 'TS 5', icon: 'ts' },
+  { name: 'Python', tag: 'FastAPI', icon: 'python' },
+  { name: 'Astro', tag: 'v5 Static', icon: 'astro' },
+  { name: 'React & Next.js', tag: 'Web UI', icon: 'react' },
+  { name: 'Java Spring Boot', tag: 'Backend', icon: 'java' },
+  { name: 'WebGL / Three.js', tag: '3D Vis', icon: 'cube' },
+  { name: 'YOLO + Cross-ReID', tag: 'Vision', icon: 'scan' },
+  { name: 'RV1126B Edge NPU', tag: 'ARM Linux', icon: 'chip' },
+  { name: 'HarmonyOS Next', tag: 'ArkTS', icon: 'mobile' },
+  { name: 'Vue 3 & Vite', tag: 'Frontend', icon: 'vue' },
+  { name: 'Tailwind CSS', tag: 'Design', icon: 'tailwind' },
+  { name: 'PostgreSQL & SQLite', tag: 'Storage', icon: 'database' },
+  { name: 'Docker Compose', tag: 'Self-Host', icon: 'docker' },
+  { name: 'Node.js Runtime', tag: 'Tooling', icon: 'node' },
+  { name: 'AutoHotkey v2', tag: 'Keymap', icon: 'keyboard' },
+];
+
+export const NEBULA_NODES: NebulaNode[] = [
+  {
+    id: 'mcp',
+    label: 'MCP Protocol',
+    cluster: 'agent',
+    role: 'CORE PROTOCOL',
+    desc: '本地优先的人机协同桥接与工具调用协议层',
+    url: 'https://github.com/gengu312/uu-bridge',
+    weight: 1.35,
+  },
+  {
+    id: 'uu-bridge',
+    label: 'uu-bridge',
+    cluster: 'agent',
+    role: 'OPEN SOURCE',
+    desc: '面向 UU 远程浏览器会话的本地 MCP 控制桥接器',
+    url: 'https://github.com/gengu312/uu-bridge',
+    weight: 1.25,
+  },
+  {
+    id: 'uu-paste',
+    label: 'uu-mac-paste',
+    cluster: 'agent',
+    role: 'DESKTOP UTIL',
+    desc: 'AutoHotkey v2 编写的 Win 控 Mac 跨系统顺手粘贴脚本',
+    url: 'https://github.com/gengu312/uu-mac-paste',
+    weight: 1.0,
+  },
+  {
+    id: 'cpa-quota',
+    label: 'CPA Quota',
+    cluster: 'agent',
+    role: 'EXTENSION',
+    desc: 'OpenChamber 接口配额水位查看与安全会话重置扩展',
+    url: 'https://github.com/gengu312/openchamber-cpa-quota',
+    weight: 1.1,
+  },
+  {
+    id: 'openclaw',
+    label: 'OpenClaw UI',
+    cluster: 'agent',
+    role: 'LOCAL ROUTER',
+    desc: '本地模型配置可视化切换面板与运行状态看板',
+    url: 'https://github.com/gengu312/openclaw-quickconfig',
+    weight: 1.05,
+  },
+  {
+    id: 'buy-skill',
+    label: 'buy-research',
+    cluster: 'agent',
+    role: 'AGENT SKILL',
+    desc: '核对真实规格与到手价对比的买前决策调研 Skill',
+    url: 'https://github.com/gengu312/buy-research',
+    weight: 1.1,
+  },
+  {
+    id: 'wheel-radar',
+    label: 'wheel-radar',
+    cluster: 'agent',
+    role: 'NEXT.JS + AI',
+    desc: '避免重复造轮子的独立开发者与办公工具选型小站',
+    url: 'https://github.com/gengu312/wheel-radar',
+    weight: 1.1,
+  },
+  {
+    id: 'cloud-3d',
+    label: 'Knowledge 3D',
+    cluster: 'vision',
+    role: 'WEBGL LAB',
+    desc: '三维知识资料点云漫游与问答引用关系溯源高亮演示',
+    url: 'https://github.com/gengu312/knowledge-cloud-3d',
+    weight: 1.35,
+  },
+  {
+    id: 'vision-hud',
+    label: 'Vision HUD',
+    cluster: 'vision',
+    role: 'GLASSES UI',
+    desc: '第一视角智能眼镜抬头显示（HUD）准星与交互原型',
+    url: 'https://github.com/gengu312/vision-hud',
+    weight: 1.15,
+  },
+  {
+    id: 'reid',
+    label: 'Cross-Cam ReID',
+    cluster: 'vision',
+    role: 'YOLO + REID',
+    desc: '双物理摄像头跨视角目标检测与特征重识别最小系统',
+    url: 'https://github.com/gengu312/cross-cam-reid',
+    weight: 1.25,
+  },
+  {
+    id: 'rv1126b',
+    label: 'RV1126B NPU',
+    cluster: 'vision',
+    role: 'EDGE LINUX',
+    desc: '正点原子 RV1126B 嵌入式 Linux 交叉编译与板端推理实验',
+    url: 'https://github.com/gengu312/rv1126b-edge-labs',
+    weight: 1.2,
+  },
+  {
+    id: 'mcu51',
+    label: '51 Pulse Meter',
+    cluster: 'vision',
+    role: 'MCU & PCB',
+    desc: '51 单片机脉搏心率计 C 源码、Proteus 仿真与 PCB 设计',
+    url: 'https://github.com/gengu312/mcu51-pulse-meter',
+    weight: 0.95,
+  },
+  {
+    id: 'heart-stars',
+    label: '心辰手记',
+    cluster: 'fullstack',
+    role: 'HARMONYOS NEXT',
+    desc: '基于 ArkTS 原生开发的治愈系星轨情绪记录与自我探索应用',
+    url: 'https://github.com/gengu312/heart-stars-journal',
+    weight: 1.25,
+  },
+  {
+    id: 'typescript',
+    label: 'TypeScript',
+    cluster: 'fullstack',
+    role: 'LANGUAGE',
+    desc: '前端交互、全栈服务与 Agent 扩展开发的主力类型语言',
+    weight: 1.2,
+  },
+  {
+    id: 'python',
+    label: 'Python',
+    cluster: 'fullstack',
+    role: 'BACKEND & CV',
+    desc: 'FastAPI 异步服务、自动化脚本与视觉模型实验主力语言',
+    weight: 1.2,
+  },
+  {
+    id: 'spring',
+    label: 'Spring Boot',
+    cluster: 'fullstack',
+    role: 'JAVA BACKEND',
+    desc: '稳健的业务服务端开发，支撑多商户抽奖与管理后台系统',
+    url: 'https://github.com/gengu312/lottery-draw',
+    weight: 1.05,
+  },
+  {
+    id: 'astro',
+    label: 'Astro 5',
+    cluster: 'fullstack',
+    role: 'STATIC ENGINE',
+    desc: '驱动当前个人空间的零冗余静态架构与双模态视图引擎',
+    url: 'https://github.com/gengu312/gengu312.github.io',
+    weight: 1.05,
+  },
+  {
+    id: 'pet-health',
+    label: 'Pet & Health',
+    cluster: 'fullstack',
+    role: 'EVERYDAY APPS',
+    desc: 'React Native 健康报告 OCR 与自托管家庭宠物照护记录',
+    url: 'https://github.com/gengu312/shed-pet-care',
+    weight: 1.0,
+  },
+];
+
+export const NEBULA_LINKS: Array<[string, string]> = [
+  ['mcp', 'uu-bridge'],
+  ['uu-bridge', 'uu-paste'],
+  ['mcp', 'cpa-quota'],
+  ['mcp', 'buy-skill'],
+  ['cpa-quota', 'openclaw'],
+  ['buy-skill', 'wheel-radar'],
+  ['wheel-radar', 'typescript'],
+  ['cloud-3d', 'vision-hud'],
+  ['cloud-3d', 'typescript'],
+  ['vision-hud', 'reid'],
+  ['reid', 'rv1126b'],
+  ['reid', 'python'],
+  ['rv1126b', 'mcu51'],
+  ['heart-stars', 'pet-health'],
+  ['heart-stars', 'typescript'],
+  ['typescript', 'astro'],
+  ['python', 'mcp'],
+  ['python', 'spring'],
+  ['astro', 'cloud-3d'],
+  ['openclaw', 'typescript'],
 ];
 
 export const FEATURED_WORKS: ProjectItem[] = [
@@ -295,12 +536,20 @@ export const TERMINAL_PRESETS = [
     ],
   },
   {
+    cmd: 'gh stats --live',
+    label: '03 · GitHub 脉搏',
+    lines: [
+      'SYNC       GitHub Build-Time Telemetry (@gengu312)',
+      'TIP        输入 stats 查看实时贡献摘要，或输入 open <repo> 直达仓库',
+    ],
+  },
+  {
     cmd: 'cat ./notes.txt',
-    label: '03 · 造物习惯',
+    label: '04 · 造物习惯',
     lines: [
       '· 遇到顺手能修的小痛点，就写个脚本、插件或小服务解决它',
       '· 偏爱本地优先（Local-First）、结构简单、容易自托管的方案',
-      '· 按 / 可聚焦此终端输入 help，按 D 键切换全屏卡片演示视图',
+      '· 快捷键：⌘K 全局面板 · / 聚焦终端 · D 演示视图 · T 切换主题',
     ],
   },
 ] as const;
