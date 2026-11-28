@@ -9,16 +9,12 @@ export interface ProjectItem {
   title: string;
   subtitle: string;
   badge: string;
-  category: 'agent-infra' | 'mcp-ecosystem' | 'vision-native';
-  categoryLabel: string;
+  category: 'agent-mcp' | 'vision-3d' | 'apps-tools';
   spanClass: string;
   summary: string;
-  highlights: string[];
-  metrics: { label: string; value: string }[];
-  pipeline: string[];
+  notes: string[];
   stack: string[];
   repos: RepoLink[];
-  privateNote?: string;
 }
 
 export interface StackCategory {
@@ -28,350 +24,250 @@ export interface StackCategory {
   items: string[];
 }
 
-export interface TimelineEntry {
-  period: string;
-  org: string;
-  role: string;
-  detail: string;
-  kind: 'work' | 'edu';
-  tag: string;
-}
-
 export const PROFILE = {
-  name: '郭子恒',
-  alias: 'Gengu',
+  name: 'Gengu',
   handle: 'gengu312',
-  role: 'AI Agent 开发工程师 · Agent 后端与全栈工程师',
-  roleEn: 'AI AGENT ENGINEER // INFRA, RAG & FULL-STACK SYSTEMS',
-  bio: '以 Python / FastAPI 为主构建可控 AI Agent、混合检索 RAG 与多模型路由网关；深耕 Provider 适配、MCP 工具生态、检索评测与跨端自动化，兼具 Java / Spring Boot 全栈与嵌入式视觉实战经验。',
-  location: '浙江·宁波',
-  coordinates: '29.8683° N, 121.5440° E',
-  email: 'gengu312@163.com',
+  tagline: 'Developer · AI Agent & Full-Stack Tinkerer',
+  headline: '喜欢把工作流里的痛点，亲手写成趁手的小工具。',
+  bio: '日常写 Python、TypeScript 与 Java，折腾 AI Agent 协同工具、MCP 桥接器、全栈 Web 应用，偶尔也玩玩多摄视觉、嵌入式开发板和原生小应用。这里记录我公开在 GitHub 上的个人实验与造物。',
+  location: 'China',
+  email: 'gzh31266@gmail.com',
   github: 'https://github.com/gengu312',
   siteUrl: 'https://gengu312.github.io',
-  statusText: 'SYSTEM READY · CONTROLLABLE AGENT ARCHITECTURE',
+  statusText: 'BUILDING TOOLS & SMALL EXPERIMENTS',
 } as const;
 
-export const KEY_METRICS = [
+export const FOCUS_AREAS = [
   {
-    id: 'rag-hit',
-    value: '90%',
-    numericValue: 90,
-    suffix: '%',
-    subValue: 'MRR@5 0.77',
-    label: 'Hybrid RAG Hit@5',
-    context: 'BM25 + Vector · RRF + Rerank 离线评测',
+    code: '01 // AGENT & MCP',
+    title: '人机协同与工作流',
+    desc: '围绕日常 Coding Agent 体验，编写远程控制 MCP 桥接、配额看板与实用 Skill。',
   },
   {
-    id: 'p95-latency',
-    value: '1.1s',
-    numericValue: 1.1,
-    decimals: 1,
-    suffix: 's',
-    subValue: '100 并发压测',
-    label: 'End-to-End P95 延迟',
-    context: 'Async FastAPI + LangGraph 受控闭环',
+    code: '02 // WEB & BACKEND',
+    title: '全栈与自托管应用',
+    desc: '用 Python / Spring Boot / React / Astro 构建结构干净、开箱即用的个人工具站与服务。',
   },
   {
-    id: 'self-heal',
-    value: '29/30',
-    numericValue: 29,
-    suffix: '/30',
-    subValue: '16+ 模型网关',
-    label: '故障注入自愈轮次',
-    context: 'Multi-Provider 路由降级与配额调度',
+    code: '03 // VISION & EDGE',
+    title: '视觉与板端硬件实验',
+    desc: '动手验证双摄目标重识别、RV1126B 嵌入式 Linux/NPU 板端脚本以及 WebGL 可视化。',
   },
   {
-    id: 'mcp-ops',
-    value: '40+',
-    numericValue: 40,
-    suffix: '+',
-    subValue: 'Win ↔ macOS',
-    label: 'MCP & Skill 原子操作',
-    context: '跨端远程控制桥接与知识情报工具链',
+    code: '04 // EVERYDAY CRAFT',
+    title: '跨端与桌面效率小品',
+    desc: '从 HarmonyOS Next 原生手记、React Native 应用到 IDEA 插件与桌面热键脚本。',
   },
 ] as const;
 
 export const STACK_GROUPS: StackCategory[] = [
   {
-    code: 'SYS // 01',
-    title: 'Agent & LLM Infra',
-    subtitle: '可控状态图编排、协议连接与多源网关治理',
+    code: 'LAYER // 01',
+    title: 'Agent & Automation',
+    subtitle: '协议桥接、工作流技能与跨端自动化脚本',
     items: [
-      'LangGraph / StateGraph',
       'MCP (Model Context Protocol)',
+      'Agent Skills',
+      'Browser Automation',
       'Tool Calling',
-      'Multi-Provider Routing',
-      'Context & Memory',
-      'Policy/Evidence Gate',
+      'AutoHotkey / Desktop Scripting',
     ],
   },
   {
-    code: 'RET // 02',
-    title: 'RAG & Evaluation',
-    subtitle: '混合召回重排闭环与可量化离线基准评测',
+    code: 'LAYER // 02',
+    title: 'Backend & Data',
+    subtitle: '日常主力服务端开发与关系型/缓存存储',
     items: [
-      'Hybrid Search (BM25 + Vector)',
-      'RRF',
-      'Query Rewrite',
-      'Rerank',
-      'Meilisearch',
-      'Offline Eval',
+      'Python (FastAPI / Async)',
+      'Java (Spring Boot 3)',
+      'Node.js',
+      'PostgreSQL / MySQL / SQLite',
+      'Docker',
     ],
   },
   {
-    code: 'ENG // 03',
-    title: 'Backend & Full-Stack',
-    subtitle: '高并发异步服务、企业级全栈架构与桌面容器',
+    code: 'LAYER // 03',
+    title: 'Frontend & Client',
+    subtitle: '现代 Web 界面、三维交互与移动端应用',
     items: [
-      'Python (FastAPI / Async / SSE)',
-      'Java 17/21 (Spring Boot 3 / MyBatis-Plus)',
       'TypeScript',
-      'Astro / React / Next.js / Vue 3 / Electron',
-      'PostgreSQL / MySQL / Redis / Docker',
+      'Astro / React / Next.js / Vue 3',
+      'Tailwind CSS',
+      'WebGL / Three.js',
+      'HarmonyOS Next (ArkTS) / React Native',
     ],
   },
   {
-    code: 'EDG // 04',
-    title: 'Vision & Edge',
-    subtitle: '多摄跨区重识别、边缘 NPU 板端与鸿蒙原生',
+    code: 'LAYER // 04',
+    title: 'Vision & Hardware',
+    subtitle: '计算机视觉实验与嵌入式 Linux 开发板',
     items: [
       'OpenCV',
       'YOLO + ReID',
-      'ARM Linux / RV1126B NPU',
-      'HarmonyOS Next (ArkTS)',
+      'ARM Linux / RV1126B',
+      'C / C++ / 51 MCU',
     ],
   },
 ];
 
 export const FEATURED_WORKS: ProjectItem[] = [
   {
-    id: 'deeplocals',
+    id: 'uu-remote-suite',
     index: '01',
-    title: 'DeepLocals',
-    subtitle: '本地知识库与可控 AI Agent 平台',
-    badge: '核心开发者 · Flagship',
-    category: 'agent-infra',
-    categoryLabel: 'Agent & RAG',
+    title: 'UU-Bridge & UU-Mac-Paste',
+    subtitle: '面向网易 UU 远程的 MCP 控制桥接与跨系统粘贴工具',
+    badge: 'MCP · Cross-OS',
+    category: 'agent-mcp',
     spanClass: 'lg:col-span-7',
     summary:
-      '构建从多格式文档解析、混合检索（RRF + Rerank，Hit@5 达 90%、MRR@5 达 0.77）到受控工具调度的完整闭环；100 并发压测下 P95 降至 1.1s。',
-    highlights: [
-      '基于 LangGraph StateGraph 编排 Policy / Evidence Gate，阻断无依据幻觉工具调用',
-      'Meilisearch BM25 + 稠密向量双路召回，融合 RRF 与 Cross-Encoder Rerank，Hit@5 达 90%',
-      'FastAPI 异步流式 SSE + 连接池与缓存管线调优，100 并发压测 P95 稳定在 1.1s',
+      '为了解决 Windows 与 macOS 混合办公时的远程操控痛点而写的一组本地工具：让 AI Agent 能在人机协同模式下操作 UU 远程浏览器会话，并顺手修好跨端快捷键粘贴。',
+    notes: [
+      'uu-bridge：纯本地运行的浏览器控制桥接与 MCP Server，支持随时接管与释放控制权',
+      'uu-mac-paste：基于 AutoHotkey v2 的轻量按键重映射，解决 Win 控 Mac 时的粘贴别扭问题',
     ],
-    metrics: [
-      { label: 'Hit@5', value: '90%' },
-      { label: 'MRR@5', value: '0.77' },
-      { label: '100c P95', value: '1.1s' },
-    ],
-    pipeline: ['Doc Parse', 'BM25 + Vector', 'RRF + Rerank', 'Evidence Gate', 'Controlled Tools'],
-    stack: ['Python', 'FastAPI', 'LangGraph', 'Meilisearch', 'Next.js', 'Electron'],
-    repos: [],
-    privateNote: '核心研发架构项目 · 离线评测与高并发压测验证',
-  },
-  {
-    id: 'magpie-myclaw',
-    index: '02',
-    title: 'Magpie & MyClaw',
-    subtitle: '多 Coding Agent 统一模型路由与桌面网关',
-    badge: 'Open Source · Gateway',
-    category: 'agent-infra',
-    categoryLabel: 'Model Router',
-    spanClass: 'lg:col-span-5',
-    summary:
-      '统一适配 16+ 模型 Provider 与 OAuth/API 网关治理，菜单栏实时调度 Codex / Claude Code 模型与配额，30 轮故障注入自愈 29 轮。',
-    highlights: [
-      '统一封装 16+ 模型供应商协议差异、OAuth 令牌续期与多账户配额水位治理',
-      '桌面菜单栏实时观测并一键热切换 Codex / Claude Code 路由策略与模型档位',
-      '内置熔断探活与多级 Fallback 链路，30 轮异常/限流故障注入实现 29 轮无感自愈',
-    ],
-    metrics: [
-      { label: 'Providers', value: '16+' },
-      { label: '故障自愈', value: '29/30' },
-      { label: '调度终端', value: 'Codex / Claude' },
-    ],
-    pipeline: ['Coding CLI', 'Magpie Router', 'Quota Pool', 'Auto Failover', '16+ Providers'],
-    stack: ['Multi-Provider Routing', 'OAuth / API Gateway', 'Quota Telemetry', 'Desktop Menu Bar'],
-    repos: [
-      { label: 'magpie', url: 'https://github.com/gengu312/magpie' },
-      { label: 'openchamber-cpa-quota', url: 'https://github.com/gengu312/openchamber-cpa-quota' },
-    ],
-  },
-  {
-    id: 'uu-bridge',
-    index: '03',
-    title: 'UU-Bridge & UU-Mac-Paste',
-    subtitle: '人机协同远程控制 MCP 桥接器',
-    badge: 'MCP Server · Cross-OS',
-    category: 'mcp-ecosystem',
-    categoryLabel: 'MCP & Bridge',
-    spanClass: 'lg:col-span-4',
-    summary:
-      '面向网易 UU 远程的本地浏览器控制桥接与 MCP Server，打通 Windows ↔ macOS 跨端 AI Agent 协同工作流。',
-    highlights: [
-      '把远程桌面画面感知、键鼠动作与剪贴板同步抽象为标准 MCP 工具原语',
-      '支持人机控制权平滑交接（Human-in-the-Loop）与跨系统剪贴板无缝直贴',
-    ],
-    metrics: [
-      { label: '跨端链路', value: 'Win ↔ macOS' },
-      { label: '协议标准', value: 'MCP' },
-    ],
-    pipeline: ['Agent Host', 'MCP Tool Call', 'UU Browser Bridge', 'Remote OS'],
-    stack: ['MCP', 'TypeScript', 'Browser Automation', 'macOS / Windows'],
+    stack: ['JavaScript', 'MCP Server', 'Browser Bridge', 'AutoHotkey v2'],
     repos: [
       { label: 'uu-bridge', url: 'https://github.com/gengu312/uu-bridge' },
       { label: 'uu-mac-paste', url: 'https://github.com/gengu312/uu-mac-paste' },
     ],
   },
   {
-    id: 'weread-wechat',
-    index: '04',
-    title: 'WeRead-Omni & WeChat Intelligence',
-    subtitle: '知识与情报 Agent 生态',
-    badge: 'Agent Skill · Local-First',
-    category: 'mcp-ecosystem',
-    categoryLabel: 'Knowledge & Signal',
+    id: 'agent-config-panels',
+    index: '02',
+    title: 'OpenChamber Quota & OpenClaw Tools',
+    subtitle: '本地 Agent 配额扩展与模型配置切换面板',
+    badge: 'Agent Tooling',
+    category: 'agent-mcp',
+    spanClass: 'lg:col-span-5',
+    summary:
+      '给日常使用的 OpenChamber 与 OpenClaw 写的配套辅助插件和轻量面板，用来直观查看接口配额水位、安全重置会话以及可视化切换本地模型配置。',
+    notes: [
+      'openchamber-cpa-quota：对接兼容配额接口并提供带保护确认的工作流重置扩展',
+      'openclaw-quickconfig & dashboard：本地模型配置可视化切换面板与简洁状态页',
+    ],
+    stack: ['JavaScript', 'TypeScript', 'Agent Extension', 'Web UI'],
+    repos: [
+      { label: 'openchamber-cpa-quota', url: 'https://github.com/gengu312/openchamber-cpa-quota' },
+      { label: 'openclaw-quickconfig', url: 'https://github.com/gengu312/openclaw-quickconfig' },
+      { label: 'openclaw-status-dashboard', url: 'https://github.com/gengu312/openclaw-status-dashboard' },
+    ],
+  },
+  {
+    id: 'buy-research-wheel',
+    index: '03',
+    title: 'Buy-Research & Wheel-Radar',
+    subtitle: '中文买前调研 Skill 与 AI 工具选型雷达',
+    badge: 'Skill & Next.js',
+    category: 'agent-mcp',
     spanClass: 'lg:col-span-4',
     summary:
-      '覆盖 40 项操作的微信读书 Agent Skill + TypeScript SDK/CLI，以及本地优先的群聊信号趋势看板。',
-    highlights: [
-      '书架检索、划线笔记聚合与阅读洞察全量封装为 40 项可组合 CLI / Agent Skill 操作',
-      '本地优先（Local-First）群聊高价值技术信号提取、去噪聚类与趋势雷达看板',
+      '把“买东西前查参数比价”和“找趁手工具前避免重复造轮子”两个高频决策场景做成结构化辅助工具。',
+    notes: [
+      'buy-research：核对真实规格、对比到手价，辅助判断现在买还是等等看',
+      'wheel-radar：基于 Next.js + AI SDK 的独立开发者与办公工具选型小站',
     ],
-    metrics: [
-      { label: 'WeRead 操作', value: '40 项' },
-      { label: '数据隐私', value: 'Local-First' },
-    ],
-    pipeline: ['Books & Chats', 'TS SDK / CLI', 'Local Index', 'Signal Radar'],
-    stack: ['TypeScript', 'Agent Skill', 'CLI / SDK', 'Signal Analytics'],
+    stack: ['Agent Skill', 'Next.js', 'TypeScript', 'AI SDK'],
     repos: [
-      { label: 'weread-omni', url: 'https://github.com/gengu312/weread-omni' },
-      { label: 'wechat-intelligence-hub', url: 'https://github.com/gengu312/wechat-intelligence-hub' },
-      { label: 'wechat-radar', url: 'https://github.com/gengu312/wechat-radar' },
+      { label: 'buy-research', url: 'https://github.com/gengu312/buy-research' },
+      { label: 'wheel-radar', url: 'https://github.com/gengu312/wheel-radar' },
     ],
   },
   {
     id: 'reid-rv1126b',
-    index: '05',
-    title: 'Cross-Cam ReID & RV1126B',
-    subtitle: '多摄视觉重识别与边缘 NPU 实验台',
-    badge: 'Edge Vision · NPU',
-    category: 'vision-native',
-    categoryLabel: 'Vision & Edge',
+    index: '04',
+    title: 'Cross-Cam ReID & RV1126B Labs',
+    subtitle: '双摄跨区目标重识别与嵌入式板端实验台',
+    badge: 'Vision & Edge',
+    category: 'vision-3d',
     spanClass: 'lg:col-span-4',
     summary:
-      '双物理摄像头跨区域目标重识别 MVP 与正点原子 ARM Linux / NPU 板端软硬实验。',
-    highlights: [
-      '基于 OpenCV + YOLO 检测与外观特征度量的双路物理相机跨视角目标关联追踪',
-      '正点原子 RV1126B 板端交叉编译、ARM Linux 视频流采集与 NPU 算子部署验证',
+      '计算机视觉与嵌入式 Linux 动手实验记录：从双物理摄像头跨视角目标关联最小系统，到正点原子 RV1126B 开发板的板端脚本折腾。',
+    notes: [
+      'cross-cam-reid：基于 Python + YOLO + ReID 的双路摄像头跨区域目标匹配原型',
+      'rv1126b-edge-labs：ATK-DLRV1126B 开发板环境配置、交叉编译与 NPU 实验记录',
     ],
-    metrics: [
-      { label: '多摄追踪', value: 'Dual-Cam' },
-      { label: '边缘芯片', value: 'RV1126B NPU' },
-    ],
-    pipeline: ['Dual Cams', 'YOLO Detect', 'ReID Match', 'RV1126B NPU'],
-    stack: ['OpenCV', 'YOLO + ReID', 'ARM Linux', 'RV1126B NPU'],
+    stack: ['Python', 'YOLO + ReID', 'C++', 'ARM Linux / RV1126B'],
     repos: [
       { label: 'cross-cam-reid', url: 'https://github.com/gengu312/cross-cam-reid' },
-      { label: 'rv1126b', url: 'https://github.com/gengu312/rv1126b' },
+      { label: 'rv1126b-edge-labs', url: 'https://github.com/gengu312/rv1126b-edge-labs' },
     ],
   },
   {
-    id: 'heartstars-craft',
+    id: '3d-vision-demos',
+    index: '05',
+    title: 'Knowledge Cloud 3D & Vision HUD',
+    subtitle: '三维知识资料点云与 AI 眼镜交互原型',
+    badge: 'WebGL & UI Prototype',
+    category: 'vision-3d',
+    spanClass: 'lg:col-span-4',
+    summary:
+      '探索更直观的信息空间展示方式：把知识条目与问答引用关系放进 WebGL 三维点云，以及模拟第一视角智能眼镜 HUD 界面体验。',
+    notes: [
+      'knowledge-cloud-3d：React + WebGL 实现的三维知识节点漫游与问答溯源高亮演示',
+      'vision-hud：轻量级智能眼镜抬头显示（HUD）视觉与交互概念验证',
+    ],
+    stack: ['React', 'TypeScript', 'WebGL', 'Interactive UI'],
+    repos: [
+      { label: 'knowledge-cloud-3d', url: 'https://github.com/gengu312/knowledge-cloud-3d' },
+      { label: 'vision-hud', url: 'https://github.com/gengu312/vision-hud' },
+    ],
+  },
+  {
+    id: 'apps-everyday-craft',
     index: '06',
-    title: 'HeartStars Journal & 极客小品',
-    subtitle: '鸿蒙原生应用、调研 Skill 与 IDE 插件矩阵',
-    badge: 'HarmonyOS · DevTools',
-    category: 'vision-native',
-    categoryLabel: 'Native & Craft',
+    title: 'HeartStars Journal & 日常实用小品',
+    subtitle: '心辰手记（HarmonyOS Next）、生活记录工具与 IDE 插件',
+    badge: 'Apps & DevTools',
+    category: 'apps-tools',
     spanClass: 'lg:col-span-12',
     summary:
-      'HarmonyOS Next 原生治愈系应用「心辰手记」、中文买前调研 Agent Skill 与 JetBrains IDEA 插件。',
-    highlights: [
-      'HeartStars Journal（心辰手记）：基于 ArkTS 打造的纯血鸿蒙 HarmonyOS Next 原生记录体验',
-      'Buy-Research & ChenContrast：多源真实评测交叉核验买前调研 Skill + JetBrains IDEA 研发效率插件',
+      '工作之外写给日常生活的原生应用与效率小工具：包括鸿蒙原生情绪手记 App、健康报告 OCR 与家庭宠物照护记录，以及 IDEA 中英文对照插件与在线工具箱。',
+    notes: [
+      'heart-stars-journal：基于 HarmonyOS Next 开发的治愈系情绪记录与自我探索应用「心辰手记」',
+      'health-helper & shed-pet-care：React Native 健康指标 OCR 记录应用与自托管宠物照护/体重追踪工具',
+      'idea-plugin-chencontrast & personal-tools-web：IntelliJ IDEA 中英文对照辅助插件与在线实用工具集',
     ],
-    metrics: [
-      { label: '原生终端', value: 'HarmonyOS Next' },
-      { label: '效率生态', value: 'Skill + IDEA Plugin' },
-    ],
-    pipeline: ['ArkTS Native App', 'Cross-Source Buy Research', 'JetBrains IDE Plugin'],
-    stack: ['HarmonyOS Next (ArkTS)', 'Agent Skill', 'Java / Kotlin IDEA SDK'],
+    stack: ['HarmonyOS Next', 'React Native', 'TypeScript', 'IDEA Plugin'],
     repos: [
       { label: 'heart-stars-journal', url: 'https://github.com/gengu312/heart-stars-journal' },
-      { label: 'buy-research', url: 'https://github.com/gengu312/buy-research' },
+      { label: 'health-helper', url: 'https://github.com/gengu312/health-helper' },
+      { label: 'shed-pet-care', url: 'https://github.com/gengu312/shed-pet-care' },
       { label: 'idea-plugin-chencontrast', url: 'https://github.com/gengu312/idea-plugin-chencontrast' },
+      { label: 'personal-tools-web', url: 'https://github.com/gengu312/personal-tools-web' },
     ],
-  },
-];
-
-export const TIMELINE: TimelineEntry[] = [
-  {
-    period: '2026.06 – 2026.09',
-    org: '浙江大学宁波科创中心',
-    role: '软件工程师',
-    detail: '软件与计算机视觉方向 · 多摄目标感知、工程化系统联调与算法落地验证',
-    kind: 'work',
-    tag: 'ZJU NINGBO // VISION & SW',
-  },
-  {
-    period: '2026.01 – 2026.05',
-    org: '宁波常青树信息技术',
-    role: '项目开发工程师',
-    detail: 'Java / Vue 制造运营管理（MOM）系统 · 核心业务模块研发与现场交付闭环',
-    kind: 'work',
-    tag: 'INDUSTRIAL MOM // JAVA + VUE',
-  },
-  {
-    period: '2025.07 – 2025.09',
-    org: '宁波佰贝软件',
-    role: '软件开发工程师',
-    detail: '企业 ERP 后端研发与复杂报表/事务 SQL 深度性能调优',
-    kind: 'work',
-    tag: 'ERP BACKEND // SQL TUNING',
-  },
-  {
-    period: '2024 – 2026',
-    org: '宁波财经学院',
-    role: '计算机科学与技术 · 本科',
-    detail: '专业成绩前 5% · 扎实计算机系统基础与全栈/AI 工程高频开源实践',
-    kind: 'edu',
-    tag: 'B.ENG CS // TOP 5%',
   },
 ];
 
 export const TERMINAL_PRESETS = [
   {
-    cmd: 'gengu --profile',
-    label: '01 · 定位概览',
+    cmd: 'whoami',
+    label: '01 · 关于我',
     lines: [
-      'USER       郭子恒 (Gengu / @gengu312)',
-      'ROLE       AI Agent 开发工程师 · Agent 后端与全栈工程师',
-      'PRIMARY    Python · FastAPI · LangGraph · MCP · Hybrid RAG',
-      'SECONDARY  Java 17/21 (Spring Boot 3) · TypeScript · Edge Vision',
-      'BASE       浙江·宁波 (29.8683° N, 121.5440° E) · gengu312@163.com',
+      'HANDLE     Gengu (@gengu312)',
+      'FOCUS      AI Agent Tooling · MCP Bridges · Full-Stack Web',
+      'HOBBIES    Edge Vision · WebGL Experiments · Everyday Utilities',
+      'GITHUB     https://github.com/gengu312',
+      'CONTACT    gzh31266@gmail.com',
     ],
   },
   {
-    cmd: 'bench --target deeplocals',
-    label: '02 · RAG 评测',
+    cmd: 'ls ./projects --original',
+    label: '02 · 近期折腾',
     lines: [
-      '[PIPELINE] Doc Parse -> BM25 + Vector -> RRF -> Cross-Encoder Rerank',
-      '[EVAL]     Hit@5 = 90.0%   |   MRR@5 = 0.77   (Offline Eval Verified)',
-      '[GATE]     Policy / Evidence Gate ENABLED (Zero-ungrounded tool exec)',
-      '[LOAD]     100 Concurrent Streams -> End-to-End P95 = 1.1s',
+      'uu-bridge / uu-mac-paste    -> UU 远程 MCP 控制桥接与跨端粘贴',
+      'openchamber-cpa-quota       -> Agent 配额查看与安全重置扩展',
+      'cross-cam-reid / rv1126b    -> 双摄重识别原型与嵌入式开发板实验',
+      'knowledge-cloud-3d          -> WebGL 三维知识点云可视化',
+      'heart-stars-journal         -> HarmonyOS Next 治愈系心辰手记',
     ],
   },
   {
-    cmd: 'magpie status --chaos',
-    label: '03 · 网关自愈',
+    cmd: 'cat ./notes.txt',
+    label: '03 · 造物习惯',
     lines: [
-      '[GATEWAY]  16+ LLM Providers Unified (OAuth + API Key Pool)',
-      '[CLIENTS]  Codex CLI · Claude Code · Menu-Bar Live Quota Scheduler',
-      '[CHAOS]    Fault Injection: 30 rounds -> 29 auto-healed (96.7% SLA)',
-      '[BRIDGE]   UU-Bridge MCP active: Windows <-> macOS collaborative control',
+      '· 遇到顺手能修的小痛点，就写个脚本、插件或小服务解决它',
+      '· 偏爱本地优先（Local-First）、结构简单、容易自托管的方案',
+      '· 输入 help 查看终端指令，或按 D 键切换全屏卡片演示视图',
     ],
   },
 ] as const;

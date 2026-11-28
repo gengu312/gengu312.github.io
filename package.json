@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal portfolio & interactive Keynote showcase of Gengu (郭子恒) — AI Agent & Full-Stack Engineer",
+  "description": "Personal space & open-source project showcase of Gengu (@gengu312)",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

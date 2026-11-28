@@ -1,23 +1,22 @@
 ---
 import {
   PROFILE,
-  KEY_METRICS,
+  FOCUS_AREAS,
   STACK_GROUPS,
   FEATURED_WORKS,
-  TIMELINE,
   TERMINAL_PRESETS,
 } from '../data/portfolio';
 ---
 
 <main id="bento-mode-root" class="mx-auto max-w-[1320px] px-4 pt-8 pb-20 sm:px-6 sm:pt-12">
-  <!-- SECTION 01: EDITORIAL HERO + INTERACTIVE CONTROL TERMINAL -->
+  <!-- SECTION 01: PERSONAL INTRO + INTERACTIVE TERMINAL -->
   <section class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
-    <!-- Left 7 Cols: Editorial Identity Poster -->
+    <!-- Left 7 Cols: Clean Editorial Intro -->
     <div
       class="bento-surface corner-tick animate-rise flex flex-col justify-between rounded-xl p-6 sm:p-9 lg:col-span-7"
     >
       <div>
-        <!-- Live Telemetry Status Pill -->
+        <!-- Subtle Status Pill -->
         <div class="mb-6 flex flex-wrap items-center gap-2.5">
           <span
             class="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3 py-1 text-[10.5px] tracking-wider whitespace-nowrap text-[var(--fg-primary)] sm:text-[11px]"
@@ -28,33 +27,32 @@ import {
               ></span>
               <span class="relative inline-flex h-2 w-2 rounded-full bg-[var(--signal)]"></span>
             </span>
-            <span class="sm:hidden">SYSTEM READY · AGENT INFRA</span>
-            <span class="hidden sm:inline">{PROFILE.statusText}</span>
+            <span>{PROFILE.statusText}</span>
           </span>
           <span class="font-mono-tech text-xs text-[var(--fg-muted)]">
-            {PROFILE.location} · @{PROFILE.handle}
+            @{PROFILE.handle}
           </span>
         </div>
 
-        <!-- Monumental Name & Editorial Headline -->
+        <!-- Name & Honest Tagline -->
         <div class="space-y-3">
-          <p class="font-mono-tech text-xs tracking-[0.16em] text-[var(--accent)] uppercase">
-            {PROFILE.roleEn}
+          <p class="font-mono-tech text-xs tracking-[0.14em] text-[var(--accent)] uppercase">
+            {PROFILE.tagline}
           </p>
           <h1
-            class="font-display text-4xl leading-[1.06] font-bold tracking-tight text-[var(--fg-primary)] sm:text-5xl xl:text-[3.5rem]"
+            class="font-display text-4xl leading-[1.06] font-bold tracking-tight text-[var(--fg-primary)] sm:text-5xl xl:text-[3.6rem]"
           >
-            {PROFILE.name}
-            <span class="font-editorial ml-2 font-normal italic text-[var(--fg-secondary)]">
-              {PROFILE.alias}.
+            Hi, I'm
+            <span class="font-editorial ml-2 font-normal italic text-[var(--accent)]">
+              {PROFILE.name}.
             </span>
           </h1>
           <p class="font-display pt-1 text-lg font-medium text-[var(--fg-primary)] sm:text-xl">
-            {PROFILE.role}
+            {PROFILE.headline}
           </p>
         </div>
 
-        <!-- Crisp One-Sentence Bio -->
+        <!-- Grounded Personal Bio -->
         <p
           class="mt-5 max-w-2xl text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-[15px] sm:leading-7"
         >
@@ -79,7 +77,7 @@ import {
             >
               <polygon points="5 3 19 12 5 21 5 3"></polygon>
             </svg>
-            <span>开启 Keynote 演示模式</span>
+            <span>全屏卡片演示</span>
             <kbd
               class="font-mono-tech rounded bg-black/25 px-1.5 py-0.5 text-[11px] text-white/90"
             >
@@ -119,12 +117,11 @@ import {
       </div>
     </div>
 
-    <!-- Right 5 Cols: Interactive Agent Control Plane Terminal -->
+    <!-- Right 5 Cols: Interactive Terminal -->
     <div
       class="bento-surface animate-rise flex flex-col justify-between overflow-hidden rounded-xl lg:col-span-5"
       style="animation-delay: 90ms;"
     >
-      <!-- Terminal Window Chrome -->
       <div>
         <div
           class="flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] px-4 py-2.5"
@@ -134,13 +131,13 @@ import {
             <span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]/80"></span>
             <span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]/80"></span>
             <span class="font-mono-tech ml-2 text-[11px] text-[var(--fg-muted)]">
-              gengu@agent-plane:~
+              gengu@workspace:~
             </span>
           </div>
           <span
             class="font-mono-tech rounded border border-[var(--border-hairline)] px-1.5 py-0.5 text-[10px] text-[var(--signal)]"
           >
-            TTY // INTERACTIVE
+            zsh
           </span>
         </div>
 
@@ -189,7 +186,7 @@ import {
         </div>
       </div>
 
-      <!-- Interactive Command Input & Live Topology Footer -->
+      <!-- Interactive Command Input -->
       <div class="border-t border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)]/60 p-3.5">
         <form id="term-command-form" class="flex items-center gap-2">
           <label for="term-input" class="font-mono-tech text-xs text-[var(--accent)]">$</label>
@@ -198,7 +195,7 @@ import {
             type="text"
             autocomplete="off"
             spellcheck="false"
-            placeholder="输入 help / rag / magpie / works / deck 回车执行..."
+            placeholder="输入 help / ls / notes / deck / theme 回车..."
             class="font-mono-tech w-full bg-transparent text-xs text-[var(--fg-primary)] placeholder:text-[var(--fg-muted)] focus:outline-none"
           />
           <button
@@ -208,67 +205,45 @@ import {
             RUN
           </button>
         </form>
-
-        <!-- Micro Signal Flow Schematic -->
-        <div
-          class="font-mono-tech mt-3 flex flex-wrap items-center justify-between gap-1 border-t border-[var(--border-hairline)] pt-2.5 text-[10px] text-[var(--fg-muted)]"
-        >
-          <span class="text-[var(--fg-secondary)]">CONTROL LOOP:</span>
-          <span>Query</span>
-          <span class="text-[var(--accent)]">→</span>
-          <span>Hybrid RAG</span>
-          <span class="text-[var(--accent)]">→</span>
-          <span>Evidence Gate</span>
-          <span class="text-[var(--accent)]">→</span>
-          <span class="text-[var(--signal)]">MCP / 16+ LLM</span>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 02: ENGINEERING TELEMETRY BENCHMARKS -->
+  <!-- SECTION 02: WHAT I TINKER WITH (4 GROUNDED FOCUS PILLARS) -->
   <section
-    aria-label="核心工程指标"
-    class="animate-rise mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
-    style="animation-delay: 160ms;"
+    aria-label="日常探索方向"
+    class="animate-rise mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4"
+    style="animation-delay: 150ms;"
   >
     {
-      KEY_METRICS.map((item, i) => (
-        <div class="bento-surface corner-tick rounded-xl p-4 sm:p-5">
-          <div class="flex items-center justify-between">
-            <span class="font-mono-tech text-[10px] tracking-widest text-[var(--fg-muted)] uppercase">
-              METRIC // 0{i + 1}
-            </span>
-            <span class="font-mono-tech rounded bg-[var(--signal-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--signal)]">
-              {item.subValue}
-            </span>
-          </div>
-          <div class="font-display mt-3 text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-4xl">
-            {item.value}
-          </div>
-          <div class="mt-1.5 text-xs font-semibold text-[var(--fg-primary)] sm:text-sm">
-            {item.label}
-          </div>
-          <p class="mt-1 text-[11px] leading-relaxed text-[var(--fg-muted)]">{item.context}</p>
+      FOCUS_AREAS.map((area) => (
+        <div class="bento-surface corner-tick rounded-xl p-5">
+          <span class="font-mono-tech text-[10.5px] tracking-wider text-[var(--accent)] uppercase">
+            {area.code}
+          </span>
+          <h2 class="font-display mt-2 text-base font-bold text-[var(--fg-primary)] sm:text-lg">
+            {area.title}
+          </h2>
+          <p class="mt-1.5 text-xs leading-relaxed text-[var(--fg-secondary)]">{area.desc}</p>
         </div>
       ))
     }
   </section>
 
-  <!-- SECTION 03: FEATURED WORKS (ASYMMETRIC BENTO GRID) -->
-  <section id="works" class="mt-16 scroll-mt-20">
+  <!-- SECTION 03: ORIGINAL PROJECTS & EXPERIMENTS -->
+  <section id="projects" class="mt-16 scroll-mt-20">
     <div class="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-5 md:flex-row md:items-end">
       <div>
         <p class="font-mono-tech text-xs tracking-[0.18em] text-[var(--accent)] uppercase">
-          01 // FEATURED WORKS & SYSTEMS
+          01 // SELECTED PROJECTS & LABS
         </p>
         <h2 class="font-display mt-1.5 text-2xl font-bold text-[var(--fg-primary)] sm:text-3xl">
-          代表作与工程闭环
+          个人开源作品与小实验
         </h2>
       </div>
 
       <!-- Category Filter Tabs -->
-      <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="按技术领域筛选作品">
+      <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="按类别筛选作品">
         <button
           type="button"
           data-work-filter="all"
@@ -278,24 +253,24 @@ import {
         </button>
         <button
           type="button"
-          data-work-filter="agent-infra"
+          data-work-filter="agent-mcp"
           class="work-filter-btn font-mono-tech cursor-pointer rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs text-[var(--fg-secondary)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--fg-primary)]"
         >
-          Agent & 网关 [02]
+          Agent & 工作流 [03]
         </button>
         <button
           type="button"
-          data-work-filter="mcp-ecosystem"
+          data-work-filter="vision-3d"
           class="work-filter-btn font-mono-tech cursor-pointer rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs text-[var(--fg-secondary)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--fg-primary)]"
         >
-          MCP & 情报生态 [02]
+          视觉、3D & 硬件 [02]
         </button>
         <button
           type="button"
-          data-work-filter="vision-native"
+          data-work-filter="apps-tools"
           class="work-filter-btn font-mono-tech cursor-pointer rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs text-[var(--fg-secondary)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--fg-primary)]"
         >
-          视觉边缘 & 原生 [02]
+          原生与日常小品 [01]
         </button>
       </div>
     </div>
@@ -313,64 +288,29 @@ import {
             ]}
           >
             <div>
-              <!-- Card Top Metadata -->
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                  <span class="font-mono-tech text-xs font-semibold text-[var(--accent)]">
-                    /{work.index}
-                  </span>
-                  <span class="font-mono-tech rounded border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-2 py-0.5 text-[10px] text-[var(--fg-secondary)]">
-                    {work.badge}
-                  </span>
-                </div>
-
-                <!-- Metric Badges -->
-                <div class="flex flex-wrap gap-1.5">
-                  {work.metrics.map((m) => (
-                    <span class="font-mono-tech rounded bg-[var(--signal-soft)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--signal)]">
-                      {m.label}: {m.value}
-                    </span>
-                  ))}
-                </div>
+                <span class="font-mono-tech text-xs font-semibold text-[var(--accent)]">
+                  /{work.index}
+                </span>
+                <span class="font-mono-tech rounded border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-2.5 py-0.5 text-[10.5px] text-[var(--fg-secondary)]">
+                  {work.badge}
+                </span>
               </div>
 
-              <!-- Title & Subtitle -->
               <div class="mt-4">
                 <h3 class="font-display text-xl font-bold text-[var(--fg-primary)] sm:text-2xl">
                   {work.title}
-                  <span class="ml-1.5 text-base font-medium text-[var(--fg-secondary)] sm:text-lg">
-                    ｜{work.subtitle}
-                  </span>
                 </h3>
-                <p class="mt-2.5 text-sm leading-relaxed text-[var(--fg-secondary)]">
+                <p class="mt-1 text-xs font-medium text-[var(--fg-muted)] sm:text-sm">
+                  {work.subtitle}
+                </p>
+                <p class="mt-3 text-sm leading-relaxed text-[var(--fg-secondary)]">
                   {work.summary}
                 </p>
               </div>
 
-              <!-- Architectural Pipeline Schematic -->
-              <div class="mt-4 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/65 px-3.5 py-2.5">
-                <div class="font-mono-tech flex flex-wrap items-center gap-y-1.5 text-[11px]">
-                  <span class="mr-2 text-[10px] tracking-wider text-[var(--fg-muted)] uppercase">
-                    ARCH:
-                  </span>
-                  {work.pipeline.map((step, idx) => (
-                    <>
-                      <span class="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[var(--fg-primary)]">
-                        {step}
-                      </span>
-                      {idx < work.pipeline.length - 1 && (
-                        <span class="mx-1.5 text-[var(--accent)]" aria-hidden="true">
-                          →
-                        </span>
-                      )}
-                    </>
-                  ))}
-                </div>
-              </div>
-
-              <!-- Engineering Highlights -->
               <ul class="mt-4 space-y-1.5 text-xs leading-relaxed text-[var(--fg-secondary)] sm:text-[13px]">
-                {work.highlights.map((pt) => (
+                {work.notes.map((pt) => (
                   <li class="flex items-start gap-2">
                     <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
                     <span>{pt}</span>
@@ -379,7 +319,7 @@ import {
               </ul>
             </div>
 
-            <!-- Footer: Stack Tags & GitHub Repository Links -->
+            <!-- Stack Tags & Direct Original Repo Links -->
             <div class="mt-6 flex flex-col justify-between gap-3 border-t border-[var(--border-hairline)] pt-4 sm:flex-row sm:items-center">
               <div class="flex flex-wrap gap-1.5">
                 {work.stack.map((tech) => (
@@ -390,32 +330,26 @@ import {
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
-                {work.repos.length > 0 ? (
-                  work.repos.map((repo) => (
-                    <a
-                      href={repo.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="font-mono-tech inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--fg-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                {work.repos.map((repo) => (
+                  <a
+                    href={repo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-mono-tech inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--fg-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  >
+                    <svg
+                      class="h-3 w-3 opacity-80"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
                     >
-                      <svg
-                        class="h-3 w-3 opacity-80"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                      >
-                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                      </svg>
-                      <span>{repo.label}</span>
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  ))
-                ) : (
-                  <span class="font-mono-tech text-[11px] text-[var(--fg-muted)]">
-                    {work.privateNote}
-                  </span>
-                )}
+                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                    </svg>
+                    <span>{repo.label}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
               </div>
             </div>
           </article>
@@ -424,14 +358,14 @@ import {
     </div>
   </section>
 
-  <!-- SECTION 04: TECH STACK SPECIFICATION MATRIX -->
+  <!-- SECTION 04: TOOLKIT & TECH STACK -->
   <section id="stack" class="mt-16 scroll-mt-20">
     <div class="border-b border-[var(--border-hairline)] pb-5">
       <p class="font-mono-tech text-xs tracking-[0.18em] text-[var(--accent)] uppercase">
-        02 // CAPABILITY SPECIFICATION
+        02 // EVERYDAY TOOLKIT
       </p>
       <h2 class="font-display mt-1.5 text-2xl font-bold text-[var(--fg-primary)] sm:text-3xl">
-        技术栈拓扑矩阵
+        常用技术栈与工具箱
       </h2>
     </div>
 
@@ -462,64 +396,15 @@ import {
     </div>
   </section>
 
-  <!-- SECTION 05: EXPERIENCE & EDUCATION TIMELINE -->
-  <section id="journey" class="mt-16 scroll-mt-20">
-    <div class="flex flex-col justify-between gap-3 border-b border-[var(--border-hairline)] pb-5 sm:flex-row sm:items-end">
-      <div>
-        <p class="font-mono-tech text-xs tracking-[0.18em] text-[var(--accent)] uppercase">
-          03 // TRAJECTORY & BACKGROUND
-        </p>
-        <h2 class="font-display mt-1.5 text-2xl font-bold text-[var(--fg-primary)] sm:text-3xl">
-          工程履历与学术背景
-        </h2>
-      </div>
-      <span class="font-mono-tech text-xs text-[var(--fg-muted)]">
-        NINGBO · ZHEJIANG · 2024 — 2026
-      </span>
-    </div>
-
-    <div class="bento-surface reveal-on-scroll mt-6 divide-y divide-[var(--border-hairline)] rounded-xl">
-      {
-        TIMELINE.map((item) => (
-          <div class="grid grid-cols-1 gap-2 p-5 transition-colors hover:bg-[var(--bg-surface-elevated)]/50 sm:p-6 md:grid-cols-12 md:items-center md:gap-4">
-            <div class="font-mono-tech text-xs font-medium text-[var(--fg-muted)] md:col-span-3">
-              <span class="inline-block rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[var(--fg-secondary)]">
-                {item.period}
-              </span>
-            </div>
-
-            <div class="md:col-span-4">
-              <div class="flex items-center gap-2">
-                <h3 class="font-display text-base font-bold text-[var(--fg-primary)] sm:text-lg">
-                  {item.org}
-                </h3>
-                {item.kind === 'edu' && (
-                  <span class="font-mono-tech rounded bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent)]">
-                    TOP 5%
-                  </span>
-                )}
-              </div>
-              <p class="text-xs font-medium text-[var(--fg-secondary)] sm:text-sm">{item.role}</p>
-            </div>
-
-            <div class="text-xs leading-relaxed text-[var(--fg-secondary)] sm:text-sm md:col-span-5">
-              {item.detail}
-            </div>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- SECTION 06: ARCHITECTURAL COLOPHON FOOTER -->
+  <!-- SECTION 05: CLEAN FOOTER -->
   <footer class="mt-16 border-t border-[var(--border-hairline)] pt-8">
     <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
       <div>
         <div class="font-display text-lg font-bold text-[var(--fg-primary)]">
-          {PROFILE.name} ({PROFILE.alias}) · <span class="text-[var(--accent)]">@{PROFILE.handle}</span>
+          {PROFILE.name} · <span class="text-[var(--accent)]">@{PROFILE.handle}</span>
         </div>
         <p class="font-mono-tech mt-1 text-xs text-[var(--fg-muted)]">
-          {PROFILE.location} · {PROFILE.email} · Built with Astro 5 & Tailwind CSS
+          {PROFILE.email} · Built with Astro 5 & Tailwind CSS
         </p>
       </div>
 
@@ -531,13 +416,14 @@ import {
         >
           复制邮箱 · {PROFILE.email}
         </button>
-        <button
-          type="button"
-          data-set-mode="deck"
-          class="font-mono-tech cursor-pointer rounded-md border border-[var(--accent)]/50 bg-[var(--accent-soft)] px-3.5 py-2 text-xs font-medium text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-white"
+        <a
+          href={`${PROFILE.github}?tab=repositories`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono-tech rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs text-[var(--fg-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
         >
-          进入幻灯片路演模式 [D] →
-        </button>
+          浏览更多仓库 ↗
+        </a>
       </div>
     </div>
   </footer>
