@@ -249,19 +249,32 @@ const labWorks = FEATURED_WORKS.slice(3);
                   {w.repos.map((r) => {
                     const meta = snapshot.reposByName[r.label];
                     return (
-                      <a
-                        href={r.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="font-mono-tech inline-flex items-center gap-1.5 rounded border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 text-[11px] text-[var(--fg-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                      >
-                        <span
-                          class="h-2 w-2 shrink-0 rounded-full"
-                          style={`background-color: ${meta?.languageColor || '#8b93a6'};`}
-                        />
-                        <span>{r.label}</span>
-                        <span>↗</span>
-                      </a>
+                      <>
+                        <a
+                          href={r.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="font-mono-tech inline-flex items-center gap-1.5 rounded border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 text-[11px] text-[var(--fg-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        >
+                          <span
+                            class="h-2 w-2 shrink-0 rounded-full"
+                            style={`background-color: ${meta?.languageColor || '#8b93a6'};`}
+                          />
+                          <span>{r.label}</span>
+                          <span>↗</span>
+                        </a>
+                        {r.demoUrl && (
+                          <a
+                            href={r.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="font-mono-tech inline-flex items-center gap-1 rounded border border-[var(--signal)]/45 bg-[var(--signal-soft)] px-2 py-1 text-[10.5px] text-[var(--signal)] hover:border-[var(--signal)]"
+                          >
+                            <span>在线预览</span>
+                            <span>↗</span>
+                          </a>
+                        )}
+                      </>
                     );
                   })}
                 </div>
@@ -313,19 +326,32 @@ const labWorks = FEATURED_WORKS.slice(3);
                   {w.repos.map((r) => {
                     const meta = snapshot.reposByName[r.label];
                     return (
-                      <a
-                        href={r.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="font-mono-tech inline-flex items-center gap-1.5 rounded border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 text-[11px] text-[var(--fg-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                      >
-                        <span
-                          class="h-2 w-2 shrink-0 rounded-full"
-                          style={`background-color: ${meta?.languageColor || '#8b93a6'};`}
-                        />
-                        <span>{r.label}</span>
-                        <span>↗</span>
-                      </a>
+                      <>
+                        <a
+                          href={r.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="font-mono-tech inline-flex items-center gap-1.5 rounded border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 text-[11px] text-[var(--fg-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        >
+                          <span
+                            class="h-2 w-2 shrink-0 rounded-full"
+                            style={`background-color: ${meta?.languageColor || '#8b93a6'};`}
+                          />
+                          <span>{r.label}</span>
+                          <span>↗</span>
+                        </a>
+                        {r.demoUrl && (
+                          <a
+                            href={r.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="font-mono-tech inline-flex items-center gap-1 rounded border border-[var(--signal)]/45 bg-[var(--signal-soft)] px-2 py-1 text-[10.5px] text-[var(--signal)] hover:border-[var(--signal)]"
+                          >
+                            <span>在线预览</span>
+                            <span>↗</span>
+                          </a>
+                        )}
+                      </>
                     );
                   })}
                 </div>

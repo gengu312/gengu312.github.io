@@ -1,6 +1,7 @@
 export interface RepoLink {
   label: string;
   url: string;
+  demoUrl?: string;
 }
 
 export type PreviewVariant =
@@ -449,8 +450,16 @@ export const FEATURED_WORKS: ProjectItem[] = [
     ],
     stack: ['React', 'TypeScript', 'WebGL', 'Interactive UI'],
     repos: [
-      { label: 'knowledge-cloud-3d', url: 'https://github.com/gengu312/knowledge-cloud-3d' },
-      { label: 'vision-hud', url: 'https://github.com/gengu312/vision-hud' },
+      {
+        label: 'knowledge-cloud-3d',
+        url: 'https://github.com/gengu312/knowledge-cloud-3d',
+        demoUrl: 'https://gengu312.github.io/knowledge-cloud-3d/',
+      },
+      {
+        label: 'vision-hud',
+        url: 'https://github.com/gengu312/vision-hud',
+        demoUrl: 'https://gengu312.github.io/vision-hud/',
+      },
     ],
   },
   {
@@ -474,12 +483,23 @@ export const FEATURED_WORKS: ProjectItem[] = [
       { label: 'health-helper', url: 'https://github.com/gengu312/health-helper' },
       { label: 'shed-pet-care', url: 'https://github.com/gengu312/shed-pet-care' },
       { label: 'idea-plugin-chencontrast', url: 'https://github.com/gengu312/idea-plugin-chencontrast' },
-      { label: 'personal-tools-web', url: 'https://github.com/gengu312/personal-tools-web' },
+      {
+        label: 'personal-tools-web',
+        url: 'https://github.com/gengu312/personal-tools-web',
+        demoUrl: 'https://gengu312.github.io/personal-tools-web/',
+      },
     ],
   },
 ];
 
-export const MORE_EXPERIMENTS = [
+export interface ExperimentItem {
+  label: string;
+  desc: string;
+  url: string;
+  demoUrl?: string;
+}
+
+export const MORE_EXPERIMENTS: ExperimentItem[] = [
   {
     label: 'lottery-draw',
     desc: 'Spring Boot + Vue 多商户抽奖系统',
@@ -489,6 +509,19 @@ export const MORE_EXPERIMENTS = [
     label: 'doudian-merchant-web',
     desc: 'Vue 3 + TS 商户管理后台前端',
     url: 'https://github.com/gengu312/doudian-merchant-web',
+    demoUrl: 'https://gengu312.github.io/doudian-merchant-web/',
+  },
+  {
+    label: 'community-ai-class',
+    desc: '少儿计算机与 AI 启蒙离线互动课件',
+    url: 'https://github.com/gengu312/community-ai-class',
+    demoUrl: 'https://gengu312.github.io/community-ai-class/',
+  },
+  {
+    label: 'snake-game',
+    desc: '原生 HTML/JS 网页版贪吃蛇小游戏',
+    url: 'https://github.com/gengu312/snake-game',
+    demoUrl: 'https://gengu312.github.io/snake-game/',
   },
   {
     label: 'win-desktop-tools',
@@ -505,12 +538,7 @@ export const MORE_EXPERIMENTS = [
     desc: '51 单片机脉搏心率计仿真与 PCB',
     url: 'https://github.com/gengu312/mcu51-pulse-meter',
   },
-  {
-    label: 'community-ai-class',
-    desc: '少儿计算机与 AI 启蒙离线互动课件',
-    url: 'https://github.com/gengu312/community-ai-class',
-  },
-] as const;
+];
 
 export const TERMINAL_PRESETS = [
   {

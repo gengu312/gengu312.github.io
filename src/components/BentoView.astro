@@ -450,32 +450,47 @@ const marqueeDoubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
                     const updated = meta?.pushedAt || '';
                     const stars = meta?.stars || 0;
                     return (
-                      <a
-                        href={repo.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title={
-                          updated
-                            ? `${repo.label} · ${langName} · 最近更新 ${updated}`
-                            : `${repo.label} · ${langName}`
-                        }
-                        class="font-mono-tech group/repo inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--fg-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                      >
-                        <span
-                          class="h-2 w-2 shrink-0 rounded-full ring-1 ring-black/15 dark:ring-white/15"
-                          style={`background-color: ${langColor};`}
-                        />
-                        <span>{repo.label}</span>
-                        {stars > 0 && (
-                          <span class="text-[10px] text-[var(--accent)]">★{stars}</span>
+                      <>
+                        <a
+                          href={repo.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={
+                            updated
+                              ? `${repo.label} · ${langName} · 最近更新 ${updated}`
+                              : `${repo.label} · ${langName}`
+                          }
+                          class="font-mono-tech group/repo inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--fg-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        >
+                          <span
+                            class="h-2 w-2 shrink-0 rounded-full ring-1 ring-black/15 dark:ring-white/15"
+                            style={`background-color: ${langColor};`}
+                          />
+                          <span>{repo.label}</span>
+                          {stars > 0 && (
+                            <span class="text-[10px] text-[var(--accent)]">★{stars}</span>
+                          )}
+                          {meta?.updatedShort && work.repos.length <= 2 && (
+                            <span class="hidden text-[9.5px] font-normal text-[var(--fg-muted)] group-hover/repo:text-[var(--accent)]/80 sm:inline">
+                              · {meta.updatedShort}
+                            </span>
+                          )}
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                        {repo.demoUrl && (
+                          <a
+                            href={repo.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={`在线体验 ${repo.label}`}
+                            class="font-mono-tech inline-flex items-center gap-1 rounded-md border border-[var(--signal)]/45 bg-[var(--signal-soft)] px-2 py-1 text-[10.5px] font-medium text-[var(--signal)] transition-colors hover:border-[var(--signal)] hover:brightness-110"
+                          >
+                            <span class="h-1.5 w-1.5 rounded-full bg-[var(--signal)]" />
+                            <span>在线预览</span>
+                            <span aria-hidden="true">↗</span>
+                          </a>
                         )}
-                        {meta?.updatedShort && work.repos.length <= 2 && (
-                          <span class="hidden text-[9.5px] font-normal text-[var(--fg-muted)] group-hover/repo:text-[var(--accent)]/80 sm:inline">
-                            · {meta.updatedShort}
-                          </span>
-                        )}
-                        <span aria-hidden="true">↗</span>
-                      </a>
+                      </>
                     );
                   })}
                 </div>
@@ -510,27 +525,41 @@ const marqueeDoubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
           MORE_EXPERIMENTS.map((item) => {
             const meta = snapshot.reposByName[item.label];
             return (
-              <a
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={meta ? `${item.label} · ${meta.language} · 更新于 ${meta.pushedAt}` : item.label}
-                class="group inline-flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)]/70 px-3 py-1.5 text-xs transition-colors hover:border-[var(--accent)]"
-              >
-                {meta && (
-                  <span
-                    class="h-2 w-2 shrink-0 rounded-full"
-                    style={`background-color: ${meta.languageColor};`}
-                  />
+              <div class="inline-flex items-center overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)]/70 transition-colors hover:border-[var(--border-strong)]">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={meta ? `${item.label} · ${meta.language} · 更新于 ${meta.pushedAt}` : item.label}
+                  class="group inline-flex items-center gap-2 px-3 py-1.5 text-xs transition-colors hover:text-[var(--accent)]"
+                >
+                  {meta && (
+                    <span
+                      class="h-2 w-2 shrink-0 rounded-full"
+                      style={`background-color: ${meta.languageColor};`}
+                    />
+                  )}
+                  <span class="font-mono-tech font-medium text-[var(--fg-primary)] group-hover:text-[var(--accent)]">
+                    {item.label}
+                  </span>
+                  <span class="text-[11px] text-[var(--fg-muted)]">· {item.desc}</span>
+                  <span class="font-mono-tech text-[10px] text-[var(--fg-muted)] group-hover:text-[var(--accent)]">
+                    ↗
+                  </span>
+                </a>
+                {item.demoUrl && (
+                  <a
+                    href={item.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`打开 ${item.label} 在线网页版`}
+                    class="font-mono-tech inline-flex items-center gap-1 border-l border-[var(--border-hairline)] bg-[var(--signal-soft)] px-2.5 py-1.5 text-[10.5px] font-medium text-[var(--signal)] transition-colors hover:brightness-110"
+                  >
+                    <span>在线体验</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
                 )}
-                <span class="font-mono-tech font-medium text-[var(--fg-primary)] group-hover:text-[var(--accent)]">
-                  {item.label}
-                </span>
-                <span class="text-[11px] text-[var(--fg-muted)]">· {item.desc}</span>
-                <span class="font-mono-tech text-[10px] text-[var(--fg-muted)] group-hover:text-[var(--accent)]">
-                  ↗
-                </span>
-              </a>
+              </div>
             );
           })
         }

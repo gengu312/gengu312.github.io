@@ -36,6 +36,7 @@ const seenRepoNames = new Set<string>();
 const commandRepos: Array<{
   name: string;
   url: string;
+  demoUrl?: string;
   desc: string;
   language: string;
   color: string;
@@ -50,6 +51,7 @@ for (const work of FEATURED_WORKS) {
     commandRepos.push({
       name: r.label,
       url: r.url,
+      demoUrl: r.demoUrl,
       desc: meta?.description || `${work.title} — ${work.subtitle}`,
       language: meta?.language || 'Code',
       color: meta?.languageColor || '#8b93a6',
@@ -65,6 +67,7 @@ for (const exp of MORE_EXPERIMENTS) {
   commandRepos.push({
     name: exp.label,
     url: exp.url,
+    demoUrl: exp.demoUrl,
     desc: exp.desc,
     language: meta?.language || 'Code',
     color: meta?.languageColor || '#8b93a6',
@@ -469,6 +472,20 @@ const slideTitles = JSON.stringify([
         keywords: 'stack toolkit skills 技术栈 工具 图标',
         run: () => scrollToSection('#stack'),
       },
+      ...repoCatalog
+        .filter((repo) => Boolean(repo.demoUrl))
+        .map((repo) => ({
+          group: '在线体验 // LIVE DEMOS',
+          title: `在线预览：${repo.name}`,
+          subtitle: repo.demoUrl,
+          badge: 'LIVE ↗',
+          dotColor: '#10b981',
+          keywords: `demo live preview 在线 体验 预览 试玩 ${repo.name} ${repo.desc}`,
+          run: () => {
+            window.open(repo.demoUrl, '_blank', 'noopener,noreferrer');
+            showToast(`正在打开在线预览：${repo.name}`);
+          },
+        })),
       ...repoCatalog.map((repo) => ({
         group: '开源仓库直达 // REPOSITORIES',
         title: repo.name,
