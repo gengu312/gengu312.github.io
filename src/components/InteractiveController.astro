@@ -88,34 +88,41 @@ for (const pulseRepo of snapshot.recentPulseRepos) {
   });
 }
 
-const serializedPresets = JSON.stringify(enrichedPresets);
-const serializedStatsLines = JSON.stringify(liveStatsLines);
-const serializedRepos = JSON.stringify(commandRepos);
-const slideTitles = JSON.stringify([
-  'Hello · 关于 GenGu',
-  'Focus · 折腾方向',
-  'Agent · 协同与工作流',
-  'Labs · 视觉、3D 与应用',
-  'Connect · 保持联系',
-]);
+const serializedControllerData = JSON.stringify({
+  presets: enrichedPresets,
+  statsLines: liveStatsLines,
+  repoCatalog: commandRepos,
+  titles: [
+    'Hello · 关于 GenGu',
+    'Focus · 折腾方向',
+    'Agent · 协同与工作流',
+    'Labs · 视觉、3D 与应用',
+    'Connect · 保持联系',
+  ],
+  userEmail: PROFILE.email,
+  githubUrl: PROFILE.github,
+}).replace(/</g, '\\u003c');
 ---
 
 <script
+  type="application/json"
+  id="interactive-controller-data"
   is:inline
-  define:vars={{
-    serializedPresets,
-    serializedStatsLines,
-    serializedRepos,
-    slideTitles,
-    userEmail: PROFILE.email,
-    githubUrl: PROFILE.github,
-  }}
->
+  set:html={serializedControllerData}
+/>
+
+<script>
   (function () {
-    const presets = JSON.parse(serializedPresets);
-    const statsLines = JSON.parse(serializedStatsLines);
-    const repoCatalog = JSON.parse(serializedRepos);
-    const titles = JSON.parse(slideTitles);
+    const dataEl = document.getElementById('interactive-controller-data');
+    if (!dataEl?.textContent) return;
+    const {
+      presets,
+      statsLines,
+      repoCatalog,
+      titles,
+      userEmail,
+      githubUrl,
+    } = JSON.parse(dataEl.textContent);
     const html = document.documentElement;
 
     // Platform-aware shortcut hint

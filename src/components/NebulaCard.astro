@@ -4,7 +4,7 @@ import { NEBULA_NODES, NEBULA_LINKS } from '../data/portfolio';
 const serializedNebula = JSON.stringify({
   nodes: NEBULA_NODES,
   links: NEBULA_LINKS,
-});
+}).replace(/</g, '\\u003c');
 const defaultNode = NEBULA_NODES[0];
 ---
 
@@ -142,9 +142,13 @@ const defaultNode = NEBULA_NODES[0];
   </div>
 </div>
 
-<script is:inline define:vars={{ serializedNebula }}>
+<script type="application/json" id="nebula-data" is:inline set:html={serializedNebula} />
+
+<script>
   (function () {
-    const data = JSON.parse(serializedNebula);
+    const dataEl = document.getElementById('nebula-data');
+    if (!dataEl?.textContent) return;
+    const data = JSON.parse(dataEl.textContent);
     const stage = document.getElementById('nebula-stage');
     const canvas = document.getElementById('nebula-canvas');
     if (!stage || !canvas) return;

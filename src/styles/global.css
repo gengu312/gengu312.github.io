@@ -69,7 +69,7 @@
   html {
     background-color: var(--bg-canvas);
     color: var(--fg-primary);
-    font-family: "Bricolage Grotesque", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-family: "Bricolage Grotesque Variable", "Bricolage Grotesque", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -92,7 +92,7 @@
 
 /* Typography helpers */
 .font-display {
-  font-family: "Bricolage Grotesque", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-family: "Bricolage Grotesque Variable", "Bricolage Grotesque", "PingFang SC", "Noto Sans SC", sans-serif;
   letter-spacing: -0.025em;
 }
 
@@ -101,7 +101,7 @@
 }
 
 .font-mono-tech {
-  font-family: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-family: "JetBrains Mono Variable", "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
   font-variant-numeric: tabular-nums;
 }
 
@@ -273,7 +273,7 @@
   position: absolute;
   top: 8px;
   right: 12px;
-  font-family: "JetBrains Mono", monospace;
+  font-family: "JetBrains Mono Variable", "JetBrains Mono", monospace;
   font-size: 11px;
   line-height: 1;
   color: var(--fg-muted);
