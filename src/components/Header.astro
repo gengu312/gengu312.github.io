@@ -11,11 +11,11 @@ import { PROFILE } from '../data/portfolio';
       <a
         href="/"
         data-action="go-bento-top"
-        class="group flex items-center gap-2.5 focus:outline-none"
+        class="group flex items-center gap-2.5 rounded-md"
         aria-label="GenGu 首页"
       >
         <span
-          class="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-black shadow-sm transition-transform duration-200 group-hover:scale-105 group-hover:border-[var(--accent)]"
+          class="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-black shadow-sm transition-transform duration-200 group-hover:scale-105 group-hover:border-[var(--accent)]"
         >
           <img
             src={PROFILE.avatar}
@@ -28,17 +28,17 @@ import { PROFILE } from '../data/portfolio';
             class="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[var(--signal)] ring-2 ring-[var(--bg-canvas)]"
             aria-hidden="true"></span>
         </span>
-        <div class="flex flex-col leading-none whitespace-nowrap">
+        <div class="sr-only sm:not-sr-only flex flex-col leading-none whitespace-nowrap">
           <span class="font-display text-sm font-bold tracking-tight text-[var(--fg-primary)]">
             {PROFILE.name}
             <span
-              class="font-mono-tech ml-1 hidden text-xs font-normal text-[var(--fg-muted)] sm:inline"
+              class="font-mono-tech ml-1 hidden text-xs font-normal text-[var(--fg-caption)] sm:inline"
             >
               @{PROFILE.handle}
             </span>
           </span>
           <span
-            class="font-mono-tech mt-0.5 hidden text-[10px] tracking-wider text-[var(--fg-muted)] md:inline"
+            class="font-mono-tech mt-0.5 hidden text-[10px] tracking-wider text-[var(--fg-caption)] md:inline"
           >
             PERSONAL SPACE & PROJECTS
           </span>
@@ -48,7 +48,7 @@ import { PROFILE } from '../data/portfolio';
 
     <!-- Center: Dual-Modality Switcher (Editorial Bento vs Slide Deck) -->
     <div
-      class="flex shrink-0 items-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] p-0.5"
+      class="flex shrink-0 items-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-0.5"
       role="tablist"
       aria-label="浏览视图模式切换"
     >
@@ -112,7 +112,7 @@ import { PROFILE } from '../data/portfolio';
         data-open-cmdk
         aria-label="打开全局命令面板 (Cmd/Ctrl + K)"
         title="快速搜索项目与指令 (Cmd/Ctrl + K)"
-        class="font-mono-tech flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 text-xs text-[var(--fg-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--fg-primary)] sm:px-2.5"
+        class="font-mono-tech flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-transparent px-2 text-xs text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--fg-primary)] sm:px-2.5"
       >
         <svg
           class="h-3.5 w-3.5 shrink-0 text-[var(--accent)]"
@@ -128,7 +128,7 @@ import { PROFILE } from '../data/portfolio';
         <span class="hidden md:inline">搜索</span>
         <kbd
           id="header-cmdk-kbd"
-          class="rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-1 py-0.2 text-[10px] text-[var(--fg-muted)]"
+          class="hidden rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-1 py-0.2 text-[10px] text-[var(--fg-caption)] sm:inline"
         >
           ⌘K
         </kbd>
@@ -140,7 +140,7 @@ import { PROFILE } from '../data/portfolio';
         id="theme-toggle"
         aria-label="切换深色与浅色主题 (快捷键 T)"
         title="切换深色/浅色主题 (快捷键 T)"
-        class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg-primary)]"
+        class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md bg-transparent text-[var(--fg-secondary)] transition-colors hover:bg-[var(--bg-surface-hover)] hover:text-[var(--fg-primary)]"
       >
         <svg
           id="icon-sun"
@@ -173,7 +173,7 @@ import { PROFILE } from '../data/portfolio';
         target="_blank"
         rel="noopener noreferrer"
         aria-label="访问 GitHub @gengu312"
-        class="font-mono-tech flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 text-xs text-[var(--fg-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        class="font-mono-tech flex h-8 shrink-0 items-center gap-1.5 rounded-md bg-transparent px-2 text-xs text-[var(--fg-secondary)] transition-colors hover:bg-[var(--bg-surface-hover)] hover:text-[var(--fg-primary)]"
       >
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path
@@ -201,16 +201,16 @@ import { PROFILE } from '../data/portfolio';
   }
 
   :global(html[data-mode="deck"]) #btn-mode-deck {
-    background-color: var(--accent);
-    color: #ffffff;
+    background-color: var(--fg-primary);
+    color: var(--bg-canvas);
   }
   :global(html[data-mode="deck"]) #btn-mode-deck svg {
-    color: #ffffff;
+    color: var(--accent);
   }
   :global(html[data-mode="deck"]) #btn-mode-deck kbd {
-    border-color: rgba(255, 255, 255, 0.3);
-    background-color: rgba(0, 0, 0, 0.2);
-    color: #ffffff;
+    border-color: color-mix(in srgb, var(--bg-canvas) 28%, transparent);
+    background-color: color-mix(in srgb, var(--bg-canvas) 14%, transparent);
+    color: var(--bg-canvas);
   }
   :global(html[data-mode="deck"]) #btn-mode-bento {
     color: var(--fg-secondary);

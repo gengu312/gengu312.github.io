@@ -10,14 +10,14 @@ const defaultNode = NEBULA_NODES[0];
 
 <div
   id="nebula"
-  class="bento-surface corner-tick animate-rise flex flex-col justify-between rounded-xl p-5 sm:p-6 lg:col-span-5"
-  style="animation-delay: 115ms;"
+  class="studio-panel min-w-0 animate-rise flex flex-col justify-between p-5 sm:p-6 lg:col-span-5"
+  style="animation-delay: 100ms;"
 >
   <div>
     <!-- Card Header -->
     <div class="flex flex-wrap items-start justify-between gap-2">
       <div>
-        <span class="font-mono-tech text-[10.5px] tracking-[0.16em] text-[var(--accent)] uppercase">
+        <span class="font-mono-tech studio-caption uppercase tracking-[0.14em] text-[var(--accent)]">
           SPATIAL GRAPH // 3D NEBULA
         </span>
         <h2 class="font-display mt-1 text-lg font-bold text-[var(--fg-primary)] sm:text-xl">
@@ -29,7 +29,7 @@ const defaultNode = NEBULA_NODES[0];
         href="https://github.com/gengu312/knowledge-cloud-3d"
         target="_blank"
         rel="noopener noreferrer"
-        class="font-mono-tech inline-flex items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] px-2 py-1 text-[10px] text-[var(--fg-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        class="font-mono-tech studio-caption inline-flex items-center gap-1 underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline"
         title="灵感源自个人开源项目 knowledge-cloud-3d"
       >
         <span>knowledge-cloud-3d</span>
@@ -39,18 +39,18 @@ const defaultNode = NEBULA_NODES[0];
 
     <!-- Cluster Filter Pills -->
     <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex flex-wrap gap-1.5" role="group" aria-label="按技术簇高亮三维节点">
+      <div class="flex flex-wrap gap-1" role="group" aria-label="按技术簇高亮三维节点">
         <button
           type="button"
           data-nebula-cluster="all"
-          class="nebula-cluster-btn font-mono-tech cursor-pointer rounded border border-[var(--fg-primary)] bg-[var(--fg-primary)] px-2 py-0.5 text-[10px] font-medium text-[var(--bg-canvas)] transition-colors"
+          class="nebula-cluster-btn font-mono-tech inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[var(--fg-primary)] bg-[var(--fg-primary)] px-2.5 text-[11px] font-medium text-[var(--bg-canvas)] transition-colors"
         >
           ALL
         </button>
         <button
           type="button"
           data-nebula-cluster="agent"
-          class="nebula-cluster-btn font-mono-tech inline-flex cursor-pointer items-center gap-1 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] px-2 py-0.5 text-[10px] text-[var(--fg-secondary)] transition-colors hover:border-[var(--accent)]"
+          class="nebula-cluster-btn font-mono-tech inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-md border border-transparent bg-transparent px-2.5 text-[11px] text-[var(--fg-secondary)] transition-colors hover:bg-[var(--bg-surface-hover)] hover:text-[var(--fg-primary)]"
         >
           <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
           <span>AGENT</span>
@@ -58,7 +58,7 @@ const defaultNode = NEBULA_NODES[0];
         <button
           type="button"
           data-nebula-cluster="vision"
-          class="nebula-cluster-btn font-mono-tech inline-flex cursor-pointer items-center gap-1 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] px-2 py-0.5 text-[10px] text-[var(--fg-secondary)] transition-colors hover:border-[var(--signal)]"
+          class="nebula-cluster-btn font-mono-tech inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-md border border-transparent bg-transparent px-2.5 text-[11px] text-[var(--fg-secondary)] transition-colors hover:bg-[var(--bg-surface-hover)] hover:text-[var(--fg-primary)]"
         >
           <span class="h-1.5 w-1.5 rounded-full bg-[var(--signal)]"></span>
           <span>VISION/3D</span>
@@ -66,14 +66,14 @@ const defaultNode = NEBULA_NODES[0];
         <button
           type="button"
           data-nebula-cluster="fullstack"
-          class="nebula-cluster-btn font-mono-tech inline-flex cursor-pointer items-center gap-1 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] px-2 py-0.5 text-[10px] text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)]"
+          class="nebula-cluster-btn font-mono-tech inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-md border border-transparent bg-transparent px-2.5 text-[11px] text-[var(--fg-secondary)] transition-colors hover:bg-[var(--bg-surface-hover)] hover:text-[var(--fg-primary)]"
         >
           <span class="h-1.5 w-1.5 rounded-full bg-[#3b82f6]"></span>
           <span>CRAFT</span>
         </button>
       </div>
 
-      <span class="font-mono-tech hidden text-[9.5px] text-[var(--fg-muted)] sm:inline">
+      <span class="font-mono-tech studio-caption hidden sm:inline">
         DRAG · CLICK NODE
       </span>
     </div>
@@ -81,7 +81,7 @@ const defaultNode = NEBULA_NODES[0];
     <!-- Interactive 2D-Projected 3D Canvas Stage -->
     <div
       id="nebula-stage"
-      class="relative mt-3 h-[196px] w-full cursor-grab overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/75 select-none active:cursor-grabbing sm:h-[206px]"
+      class="relative mt-3 h-[220px] w-full cursor-grab overflow-hidden rounded-xl bg-[var(--bg-canvas)]/70 select-none active:cursor-grabbing sm:h-[248px]"
     >
       <canvas
         id="nebula-canvas"
@@ -90,7 +90,7 @@ const defaultNode = NEBULA_NODES[0];
 
       <!-- Subtle HUD Coordinate Corner Readout -->
       <div
-        class="font-mono-tech pointer-events-none absolute top-2 left-2.5 flex items-center gap-1.5 text-[9px] text-[var(--fg-muted)] opacity-75"
+        class="font-mono-tech studio-caption pointer-events-none absolute top-2.5 left-3 flex items-center gap-1.5"
       >
         <span>FOV 340</span>
         <span>·</span>
@@ -99,32 +99,32 @@ const defaultNode = NEBULA_NODES[0];
     </div>
   </div>
 
-  <!-- Selected / Hovered Node Inspector Bar -->
+  <!-- Selected / Hovered Node Inspector Bar (Frameless Divider) -->
   <div
-    class="mt-3.5 flex items-center justify-between gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)]/70 px-3 py-2.5"
+    class="mt-3.5 flex items-start justify-between gap-3 border-t border-[var(--rule-editorial)] pt-3"
   >
     <div class="min-w-0 flex-1">
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
         <span
           id="nebula-node-dot"
           class="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]"
         ></span>
         <span
           id="nebula-node-label"
-          class="font-mono-tech truncate text-xs font-semibold text-[var(--fg-primary)]"
+          class="font-mono-tech text-xs font-semibold text-[var(--fg-primary)]"
         >
           {defaultNode.label}
         </span>
         <span
           id="nebula-node-role"
-          class="font-mono-tech shrink-0 rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 px-1.5 py-0.2 text-[9px] text-[var(--fg-muted)]"
+          class="font-mono-tech studio-caption uppercase"
         >
-          {defaultNode.role}
+          · {defaultNode.role}
         </span>
       </div>
       <p
         id="nebula-node-desc"
-        class="mt-0.5 truncate text-[11.5px] text-[var(--fg-secondary)]"
+        class="mt-1 text-xs leading-relaxed text-[var(--fg-secondary)]"
       >
         {defaultNode.desc}
       </p>
@@ -135,7 +135,7 @@ const defaultNode = NEBULA_NODES[0];
       href={defaultNode.url || '#projects'}
       target={defaultNode.url ? '_blank' : undefined}
       rel={defaultNode.url ? 'noopener noreferrer' : undefined}
-      class="font-mono-tech shrink-0 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 text-[10.5px] font-medium text-[var(--fg-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+      class="font-mono-tech shrink-0 text-xs font-medium text-[var(--fg-primary)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline"
     >
       查看 ↗
     </a>
@@ -256,7 +256,7 @@ const defaultNode = NEBULA_NODES[0];
       const pal = getPalette();
       if (dotEl) dotEl.style.backgroundColor = colorForCluster(n.cluster, pal);
       if (labelEl) labelEl.textContent = n.label;
-      if (roleEl) roleEl.textContent = n.role;
+      if (roleEl) roleEl.textContent = `· ${n.role}`;
       if (descEl) descEl.textContent = n.desc;
       if (linkEl) {
         if (n.url) {
@@ -280,10 +280,10 @@ const defaultNode = NEBULA_NODES[0];
           const active = b === btn;
           if (active) {
             b.className =
-              'nebula-cluster-btn font-mono-tech inline-flex cursor-pointer items-center gap-1 rounded border border-[var(--fg-primary)] bg-[var(--fg-primary)] px-2 py-0.5 text-[10px] font-medium text-[var(--bg-canvas)] transition-colors';
+              'nebula-cluster-btn font-mono-tech inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[var(--fg-primary)] bg-[var(--fg-primary)] px-2.5 text-[11px] font-medium text-[var(--bg-canvas)] transition-colors';
           } else {
             b.className =
-              'nebula-cluster-btn font-mono-tech inline-flex cursor-pointer items-center gap-1 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] px-2 py-0.5 text-[10px] text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)]';
+              'nebula-cluster-btn font-mono-tech inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-md border border-transparent bg-transparent px-2.5 text-[11px] text-[var(--fg-secondary)] transition-colors hover:bg-[var(--bg-surface-hover)] hover:text-[var(--fg-primary)]';
           }
         });
         if (activeCluster !== 'all') {
