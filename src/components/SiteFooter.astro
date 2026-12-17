@@ -1,0 +1,44 @@
+---
+import { SITE } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="page-container py-10 sm:py-12">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <div class="space-y-1">
+        <div class="text-[0.9375rem] font-medium text-[#f4f4f4]">
+          <span class="lang-zh">{SITE.brand.zh}</span>
+          <span class="lang-en">{SITE.brand.en} · 郭子恒</span>
+          <span class="font-mono-code ml-2 text-xs text-[#8a8a8e]">@{SITE.handle}</span>
+        </div>
+        <p class="text-xs text-[#a3a3a3]">
+          <span class="lang-zh">中国 · 宁波 · AI Agent 工程与一线落地实践者（FDE）</span>
+          <span class="lang-en">Ningbo, China · AI Agent Engineer &amp; FDE Practitioner</span>
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#c2c2c6]">
+        <a href={`mailto:${SITE.email}`} class="transition-colors hover:text-white">
+          Email
+        </a>
+        <a
+          href={SITE.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-white"
+        >
+          GitHub
+        </a>
+        <a
+          href={SITE.xUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-white"
+        >
+          X ({SITE.xHandle})
+        </a>
+        <span class="font-mono-code text-[#77777c]">© 2026</span>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,82 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  isNotePage?: boolean;
+}
+
+const { isNotePage = false } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="page-container site-header-inner">
+    <a
+      href="/"
+      data-preserve-lang
+      class="inline-flex items-center gap-2 text-[0.9375rem] font-semibold tracking-[-0.015em] text-[#111111]"
+    >
+      <span class="lang-zh">{SITE.brand.zh}</span>
+      <span class="lang-en">{SITE.brand.en}</span>
+    </a>
+
+    <div class="flex items-center gap-3 sm:gap-5">
+      {isNotePage ? (
+        <nav aria-label="Primary" class="hidden sm:flex items-center gap-5">
+          <a href="/" data-preserve-lang class="nav-link">
+            <span class="lang-zh">← 返回首页</span>
+            <span class="lang-en">← Home</span>
+          </a>
+          <a href="/#work" data-preserve-lang class="nav-link">
+            <span class="lang-zh">精选作品</span>
+            <span class="lang-en">Work</span>
+          </a>
+          <a href="/#about" data-preserve-lang class="nav-link">
+            <span class="lang-zh">交流合作</span>
+            <span class="lang-en">Contact</span>
+          </a>
+        </nav>
+      ) : (
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-6">
+          {SITE.nav.map((item) => (
+            <a href={`#${item.id}`} class="nav-link">
+              <span class="lang-zh">{item.label.zh}</span>
+              <span class="lang-en">{item.label.en}</span>
+            </a>
+          ))}
+        </nav>
+      )}
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="open-cmd-palette"
+          class="kbd-trigger hidden sm:inline-flex"
+          aria-label="Open command menu (Command+K)"
+          title="Quick jump (⌘K)"
+        >
+          <span>⌘K</span>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <span class="lang-switch-indicator" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="lang-switch-btn"
+            data-set-lang="zh"
+            aria-label="切换为中文"
+          >
+            中
+          </button>
+          <button
+            type="button"
+            class="lang-switch-btn"
+            data-set-lang="en"
+            aria-label="Switch to English"
+          >
+            EN
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

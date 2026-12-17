@@ -1,0 +1,315 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { SITE } from '../../data/site';
+import { FEATURED_ESSAY } from '../../data/notes';
+---
+
+<Layout
+  titleZh={`${FEATURED_ESSAY.title.zh} — 郭子恒 · Ethan Guo`}
+  titleEn={`${FEATURED_ESSAY.title.en} — Ethan Guo`}
+  descriptionZh={FEATURED_ESSAY.summary.zh}
+  descriptionEn={FEATURED_ESSAY.summary.en}
+  canonicalPath={FEATURED_ESSAY.href}
+  isNotePage={true}
+>
+  <article class="bg-white py-12 sm:py-16 lg:py-20">
+    <div class="article-container">
+      <!-- Breadcrumb -->
+      <div class="mb-8">
+        <a
+          href="/#notes"
+          data-preserve-lang
+          class="inline-flex items-center gap-1.5 font-mono-code text-xs text-[#6e6e6e] transition-colors hover:text-[#111111]"
+        >
+          <span aria-hidden="true">←</span>
+          <span class="lang-zh">返回工程笔记</span>
+          <span class="lang-en">Back to Notes</span>
+        </a>
+      </div>
+
+      <!-- Article Header -->
+      <header class="border-b border-[#e5e5e5] pb-8">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-code text-xs text-[#6e6e6e]">
+          <time datetime={FEATURED_ESSAY.date}>{FEATURED_ESSAY.date}</time>
+          <span aria-hidden="true">·</span>
+          <span class="text-[#9a3d1e]">
+            <span class="lang-zh">{FEATURED_ESSAY.event.zh}</span>
+            <span class="lang-en">{FEATURED_ESSAY.event.en}</span>
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>
+            <span class="lang-zh">{FEATURED_ESSAY.readTime.zh}</span>
+            <span class="lang-en">{FEATURED_ESSAY.readTime.en}</span>
+          </span>
+        </div>
+
+        <h1 class="mt-4 text-[1.65rem] font-semibold leading-[1.28] tracking-[-0.025em] text-[#111111] sm:text-[2.125rem]">
+          <span class="lang-zh">{FEATURED_ESSAY.title.zh}</span>
+          <span class="lang-en">{FEATURED_ESSAY.title.en}</span>
+        </h1>
+
+        <p class="mt-4 text-[1rem] leading-[1.78] text-[#525252]">
+          <span class="lang-zh">{FEATURED_ESSAY.summary.zh}</span>
+          <span class="lang-en">{FEATURED_ESSAY.summary.en}</span>
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3 text-xs text-[#6e6e6e]">
+          <img
+            src={SITE.avatar}
+            alt="Ethan Guo · 郭子恒"
+            width="28"
+            height="28"
+            class="h-7 w-7 rounded-full border border-[#e5e5e5] object-cover"
+          />
+          <span class="font-medium text-[#111111]">
+            <span class="lang-zh">郭子恒 · Ethan Guo</span>
+            <span class="lang-en">Ethan Guo · 郭子恒</span>
+          </span>
+          <span class="font-mono-code text-[#8a8a8a]">@{SITE.handle} · Ningbo</span>
+        </div>
+      </header>
+
+      <!-- Article Body -->
+      <div class="prose-body mt-9">
+        {FEATURED_ESSAY.introParagraphs.map((para) => (
+          <p>
+            <span class="lang-zh">{para.zh}</span>
+            <span class="lang-en">{para.en}</span>
+          </p>
+        ))}
+
+        {FEATURED_ESSAY.sections.map((section) => (
+          <section id={section.id}>
+            <h2>
+              {section.eyebrow && (
+                <span class="mb-2 block font-mono-code text-[0.72rem] font-medium tracking-[0.06em] text-[#9a3d1e]">
+                  {section.eyebrow}
+                </span>
+              )}
+              <span class="lang-zh">{section.heading.zh}</span>
+              <span class="lang-en">{section.heading.en}</span>
+            </h2>
+
+            {section.paragraphs.map((para) => (
+              <p>
+                <span class="lang-zh">{para.zh}</span>
+                <span class="lang-en">{para.en}</span>
+              </p>
+            ))}
+
+            {section.bullets && (
+              <ul class="list-disc">
+                {section.bullets.map((bullet) => (
+                  <li>
+                    <span class="lang-zh">{bullet.zh}</span>
+                    <span class="lang-en">{bullet.en}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {section.id === 'rule-01' && (
+              <figure class="my-7 rounded-lg border border-[#e5e5e5] bg-[#fafafa] p-5">
+                <div class="grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
+                  <div class="rounded-md border border-[#e5e5e5] bg-white p-4">
+                    <div class="font-mono-code text-[0.68rem] uppercase tracking-[0.06em] text-[#737373]">
+                      LAYER 01 · LLM
+                    </div>
+                    <div class="mt-1 text-sm font-semibold text-[#111111]">
+                      <span class="lang-zh">模糊意图解析层</span>
+                      <span class="lang-en">Fuzzy Intent Layer</span>
+                    </div>
+                    <p class="mb-0 mt-1.5 text-xs leading-relaxed text-[#525252]">
+                      <span class="lang-zh">听懂自然语言与非标表格，抽取字段并拼装通过 Schema 校验的结构化参数。</span>
+                      <span class="lang-en">Parses unstructured requests &amp; sheets, extracting schema-validated JSON payloads.</span>
+                    </p>
+                  </div>
+
+                  <div class="text-center font-mono-code text-sm text-[#8a8a8a]" aria-hidden="true">
+                    <span class="hidden sm:inline">──▶</span>
+                    <span class="sm:hidden">↓</span>
+                  </div>
+
+                  <div class="rounded-md border border-[#111111] bg-white p-4">
+                    <div class="flex items-center gap-1.5 font-mono-code text-[0.68rem] font-semibold uppercase tracking-[0.06em] text-[#15803d]">
+                      <span class="h-1.5 w-1.5 rounded-full bg-[#15803d]"></span>
+                      <span>LAYER 02 · 0-TOKEN CORE</span>
+                    </div>
+                    <div class="mt-1 text-sm font-semibold text-[#111111]">
+                      <span class="lang-zh">确定性规则脚本</span>
+                      <span class="lang-en">Deterministic Scripts</span>
+                    </div>
+                    <p class="mb-0 mt-1.5 text-xs leading-relaxed text-[#525252]">
+                      <span class="lang-zh">报价、汇率、单位换算与单据规则校验：0 Token、0 幻觉、100% 可复现。</span>
+                      <span class="lang-en">Pricing, FX, unit conversion &amp; invariants: 0 tokens, 0 hallucination, 100% reproducible.</span>
+                    </p>
+                  </div>
+                </div>
+                <figcaption class="mt-3 font-mono-code text-xs text-[#737373]">
+                  <span class="lang-zh">职责切分：模糊意图归模型，确定账本归代码</span>
+                  <span class="lang-en">Boundary split: fuzzy intent stays with the LLM; deterministic ledgers stay in code</span>
+                </figcaption>
+              </figure>
+            )}
+
+            {section.id === 'rule-02' && (
+              <figure class="my-7 rounded-lg border border-[#e5e5e5] bg-[#fafafa] p-5">
+                <div class="grid gap-2.5 sm:grid-cols-3">
+                  <div class="rounded-md border border-[#e5e5e5] bg-white p-3.5">
+                    <div class="font-mono-code text-[0.68rem] text-[#737373]">PHASE 01</div>
+                    <div class="mt-1 text-sm font-semibold text-[#111111]">
+                      <span class="lang-zh">结构化变更预览</span>
+                      <span class="lang-en">Structured Preview</span>
+                    </div>
+                    <p class="mb-0 mt-1 text-xs leading-relaxed text-[#525252]">
+                      <span class="lang-zh">仅输出 Diff 与校验清单，零副作用。</span>
+                      <span class="lang-en">Diff &amp; preflight checklist only, zero side effects.</span>
+                    </p>
+                  </div>
+
+                  <div class="rounded-md border border-[#e5e5e5] bg-white p-3.5">
+                    <div class="font-mono-code text-[0.68rem] text-[#737373]">PHASE 02</div>
+                    <div class="mt-1 text-sm font-semibold text-[#111111]">
+                      <span class="lang-zh">代码门禁 / 人工放行</span>
+                      <span class="lang-en">Code Gate / Approval</span>
+                    </div>
+                    <p class="mb-0 mt-1 text-xs leading-relaxed text-[#525252]">
+                      <span class="lang-zh">核验字段与确认令牌后才允许进入写回。</span>
+                      <span class="lang-en">Requires validated fields and explicit approval token.</span>
+                    </p>
+                  </div>
+
+                  <div class="rounded-md border border-[#15803d]/35 bg-white p-3.5">
+                    <div class="font-mono-code text-[0.68rem] font-semibold text-[#15803d]">COMMIT</div>
+                    <div class="mt-1 text-sm font-semibold text-[#111111]">
+                      <span class="lang-zh">幂等安全写回</span>
+                      <span class="lang-en">Idempotent Write</span>
+                    </div>
+                    <p class="mb-0 mt-1 text-xs leading-relaxed text-[#525252]">
+                      <span class="lang-zh">落库或外发单据并留存完整审计追踪。</span>
+                      <span class="lang-en">Executes mutation with full audit trail.</span>
+                    </p>
+                  </div>
+                </div>
+
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#9a3d1e]/30 bg-white px-3.5 py-2.5 text-xs">
+                  <span class="font-mono-code font-semibold text-[#9a3d1e]">× FAIL-CLOSED DEFAULT LOCK</span>
+                  <span class="text-[#525252]">
+                    <span class="lang-zh">必填缺失 / 上游超时 / 主数据冲突 / 语义歧义 → 立即锁门阻断，保留上下文交人处理</span>
+                    <span class="lang-en">Missing fields / timeout / conflict / ambiguity → lock immediately and escalate</span>
+                  </span>
+                </div>
+
+                <figcaption class="mt-3 font-mono-code text-xs text-[#737373]">
+                  <span class="lang-zh">代码级两段式写回与默认锁门路径</span>
+                  <span class="lang-en">Code-enforced two-phase write pipeline with Fail-Closed fallback</span>
+                </figcaption>
+              </figure>
+            )}
+
+            {section.quote && (
+              <blockquote class="prose-quote">
+                <span class="lang-zh">{section.quote.zh}</span>
+                <span class="lang-en">{section.quote.en}</span>
+              </blockquote>
+            )}
+          </section>
+        ))}
+
+        <!-- Open Architecture Question -->
+        <section id="open-question">
+          <h2>
+            <span class="mb-2 block font-mono-code text-[0.72rem] font-medium tracking-[0.06em] text-[#6e6e6e]">
+              {FEATURED_ESSAY.openQuestion.eyebrow}
+            </span>
+            <span class="lang-zh">{FEATURED_ESSAY.openQuestion.heading.zh}</span>
+            <span class="lang-en">{FEATURED_ESSAY.openQuestion.heading.en}</span>
+          </h2>
+
+          {FEATURED_ESSAY.openQuestion.paragraphs.map((para) => (
+            <p>
+              <span class="lang-zh">{para.zh}</span>
+              <span class="lang-en">{para.en}</span>
+            </p>
+          ))}
+
+          <!-- Responsive Boundary Comparison Table -->
+          <div class="my-6 overflow-x-auto rounded-lg border border-[#e5e5e5]">
+            <table class="w-full border-collapse text-left text-[0.875rem] leading-[1.65]">
+              <thead>
+                <tr class="border-b border-[#e5e5e5] bg-[#fafafa] font-mono-code text-xs text-[#525252]">
+                  <th class="px-4 py-3 font-medium">
+                    <span class="lang-zh">架构维度</span>
+                    <span class="lang-en">Dimension</span>
+                  </th>
+                  <th class="px-4 py-3 font-medium">
+                    <span class="lang-zh">本地优先 (Local-First)</span>
+                    <span class="lang-en">Local-First</span>
+                  </th>
+                  <th class="px-4 py-3 font-medium">
+                    <span class="lang-zh">云端常驻 (Cloud-Resident)</span>
+                    <span class="lang-en">Cloud-Resident</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#efefef] bg-white">
+                {FEATURED_ESSAY.openQuestion.rows.map((row) => (
+                  <tr>
+                    <td class="whitespace-nowrap px-4 py-3.5 align-top font-medium text-[#111111]">
+                      <span class="lang-zh">{row.dimension.zh}</span>
+                      <span class="lang-en">{row.dimension.en}</span>
+                    </td>
+                    <td class="px-4 py-3.5 align-top text-[#404040]">
+                      <span class="lang-zh">{row.localFirst.zh}</span>
+                      <span class="lang-en">{row.localFirst.en}</span>
+                    </td>
+                    <td class="px-4 py-3.5 align-top text-[#404040]">
+                      <span class="lang-zh">{row.cloudResident.zh}</span>
+                      <span class="lang-en">{row.cloudResident.en}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            <span class="lang-zh">{FEATURED_ESSAY.closing.zh}</span>
+            <span class="lang-en">{FEATURED_ESSAY.closing.en}</span>
+          </p>
+        </section>
+      </div>
+
+      <!-- Referenced Open Source & Next Steps -->
+      <aside class="mt-12 rounded-lg border border-[#e5e5e5] bg-[#fafafa] p-6">
+        <div class="font-mono-code text-[0.72rem] uppercase tracking-[0.06em] text-[#6e6e6e]">
+          <span class="lang-zh">文中提及的开源项目与联系入口</span>
+          <span class="lang-en">Referenced Open Source &amp; Contact</span>
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a
+            href="https://github.com/gengu312/l2-verifier"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary text-xs"
+          >
+            <span class="font-mono-code">l2-verifier ↗</span>
+          </a>
+          <a
+            href="https://github.com/gengu312/lifeos-starter"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary text-xs"
+          >
+            <span class="font-mono-code">lifeos-starter ↗</span>
+          </a>
+          <a href={`mailto:${SITE.email}`} class="btn-primary text-xs">
+            <span class="lang-zh">邮件交流：{SITE.email}</span>
+            <span class="lang-en">Email: {SITE.email}</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </article>
+</Layout>

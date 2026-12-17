@@ -1,105 +1,428 @@
 ---
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource/instrument-serif/400.css';
-import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
-import { PROFILE } from '../data/portfolio';
+import { SITE } from '../data/site';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import CommandModal from '../components/CommandModal.astro';
 
 interface Props {
-  title?: string;
-  description?: string;
+  titleZh?: string;
+  titleEn?: string;
+  descriptionZh?: string;
+  descriptionEn?: string;
+  canonicalPath?: string;
+  isNotePage?: boolean;
 }
 
 const {
-  title = `${PROFILE.name} (@${PROFILE.handle}) — ${PROFILE.tagline}`,
-  description = PROFILE.bio,
+  titleZh = SITE.metaTitle.zh,
+  titleEn = SITE.metaTitle.en,
+  descriptionZh = SITE.metaDescription.zh,
+  descriptionEn = SITE.metaDescription.en,
+  canonicalPath = '/',
+  isNotePage = false,
 } = Astro.props;
 
-const ogImageUrl = `${PROFILE.siteUrl}/og-image.png`;
+const canonicalUrl = `${SITE.url}${canonicalPath}`;
+const ogImageUrl = `${SITE.url}/og-image.png`;
+
 const personSchema = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: PROFILE.name,
-  alternateName: `@${PROFILE.handle}`,
-  url: PROFILE.siteUrl,
-  image: `${PROFILE.siteUrl}${PROFILE.avatar}`,
-  description: PROFILE.bio,
-  jobTitle: PROFILE.tagline,
+  name: 'Ethan Guo',
+  alternateName: ['郭子恒', `@${SITE.handle}`],
+  url: SITE.url,
+  image: `${SITE.url}${SITE.avatar}`,
+  description: SITE.metaDescription.en,
+  jobTitle: SITE.hero.role.en,
   homeLocation: {
     '@type': 'Place',
-    name: PROFILE.location,
+    name: 'Ningbo, China',
   },
-  email: `mailto:${PROFILE.email}`,
-  sameAs: [PROFILE.github, PROFILE.x],
+  email: `mailto:${SITE.email}`,
+  sameAs: [SITE.githubUrl, SITE.xUrl],
 });
 ---
 
 <!doctype html>
-<html lang="zh-CN" data-theme="dark" data-mode="bento">
+<html lang="zh-CN" data-lang="zh">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="author" content={PROFILE.name} />
-    <link rel="canonical" href={PROFILE.siteUrl} />
-    <link rel="icon" type="image/jpeg" href={PROFILE.avatar} />
-    <link rel="apple-touch-icon" href={PROFILE.avatar} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{titleZh}</title>
+    <meta name="description" content={descriptionZh} />
+    <meta name="author" content="Ethan Guo · 郭子恒" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={`${canonicalUrl}?lang=zh`} />
+    <link rel="alternate" hreflang="en" href={`${canonicalUrl}?lang=en`} />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+
+    <link rel="icon" type="image/jpeg" href={SITE.avatar} />
+    <link rel="apple-touch-icon" href={SITE.avatar} />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={isNotePage ? 'article' : 'website'} />
     <meta property="og:locale" content="zh_CN" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={PROFILE.siteUrl} />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content={titleZh} />
+    <meta property="og:description" content={descriptionZh} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${PROFILE.name} (@${PROFILE.handle}) — ${PROFILE.tagline}`} />
-    <meta property="og:site_name" content={`${PROFILE.name} (@${PROFILE.handle})`} />
+    <meta property="og:site_name" content="Ethan Guo · 郭子恒" />
+
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:creator" content={`@${PROFILE.xHandle}`} />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:creator" content={SITE.xHandle} />
+    <meta name="twitter:title" content={titleEn} />
+    <meta name="twitter:description" content={descriptionEn} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <!-- Structured Data -->
     <script type="application/ld+json" is:inline set:html={personSchema} />
 
-    <!-- Zero-FOUC Theme & Dual-Mode Bootstrap -->
-    <script is:inline>
+    <!-- Zero-FOUC Language Bootstrap -->
+    <script
+      is:inline
+      define:vars={{ titleZh, titleEn, descriptionZh, descriptionEn }}
+    >
       (function () {
         try {
-          var savedTheme = localStorage.getItem('gengu-theme');
-          var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
-          document.documentElement.setAttribute('data-theme', theme);
-
           var params = new URLSearchParams(window.location.search);
-          var urlMode = params.get('mode');
-          var mode = urlMode === 'deck' ? 'deck' : 'bento';
-          document.documentElement.setAttribute('data-mode', mode);
+          var urlLang = params.get('lang');
+          var savedLang = localStorage.getItem('gengu-lang');
+          var lang =
+            urlLang === 'en' || urlLang === 'zh'
+              ? urlLang
+              : savedLang === 'en' || savedLang === 'zh'
+                ? savedLang
+                : 'zh';
+
+          document.documentElement.setAttribute('data-lang', lang);
+          document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+          document.title = lang === 'en' ? titleEn : titleZh;
+
+          var metaDesc = document.querySelector('meta[name="description"]');
+          if (metaDesc) {
+            metaDesc.setAttribute('content', lang === 'en' ? descriptionEn : descriptionZh);
+          }
         } catch (_) {}
       })();
     </script>
   </head>
-  <body class="bg-architectural-grid antialiased selection:bg-[var(--accent)] selection:text-white">
-    <div class="grain-overlay" aria-hidden="true"></div>
-    <slot />
 
-    <!-- Global Toast Notification -->
-    <div
-      id="global-toast"
-      role="status"
-      aria-live="polite"
-      class="pointer-events-none fixed bottom-6 left-1/2 z-[100] -translate-x-1/2 translate-y-4 opacity-0 transition-all duration-250"
-    >
-      <div
-        class="font-mono-tech flex items-center gap-2.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-4 py-2 text-xs text-[var(--fg-primary)] shadow-xl"
-      >
-        <span class="h-2 w-2 rounded-full bg-[var(--signal)]"></span>
-        <span id="global-toast-text">已复制到剪贴板</span>
-      </div>
-    </div>
+  <body
+    data-title-zh={titleZh}
+    data-title-en={titleEn}
+    data-desc-zh={descriptionZh}
+    data-desc-en={descriptionEn}
+    data-email={SITE.email}
+  >
+    <a href="#main-content" class="skip-link">
+      <span class="lang-zh">跳至正文</span>
+      <span class="lang-en">Skip to content</span>
+    </a>
+
+    <SiteHeader isNotePage={isNotePage} />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <SiteFooter />
+    <CommandModal />
+
+    <div id="site-toast" class="site-toast" role="status" aria-live="polite"></div>
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var body = document.body;
+        var toastEl = document.getElementById('site-toast');
+        var toastTimer = null;
+
+        function getLang() {
+          return root.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+        }
+
+        function showToast(msgZh, msgEn) {
+          if (!toastEl) return;
+          toastEl.textContent = getLang() === 'en' ? msgEn : msgZh;
+          toastEl.classList.add('is-visible');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toastEl.classList.remove('is-visible');
+          }, 2200);
+        }
+
+        function syncLanguageLinks(lang) {
+          document.querySelectorAll('a[data-preserve-lang]').forEach(function (link) {
+            var rawHref = link.getAttribute('data-base-href') || link.getAttribute('href');
+            if (!rawHref) return;
+            if (!link.getAttribute('data-base-href')) {
+              link.setAttribute('data-base-href', rawHref);
+            }
+            var parts = rawHref.split('#');
+            var pathPart = parts[0] || '/';
+            var hashPart = parts[1] ? '#' + parts[1] : '';
+            var url = new URL(pathPart, window.location.origin);
+            url.searchParams.set('lang', lang);
+            link.setAttribute('href', url.pathname + url.search + hashPart);
+          });
+        }
+
+        function applyLang(lang, updateUrl) {
+          var normalized = lang === 'en' ? 'en' : 'zh';
+          root.setAttribute('data-lang', normalized);
+          root.setAttribute('lang', normalized === 'en' ? 'en' : 'zh-CN');
+
+          var nextTitle =
+            normalized === 'en'
+              ? body.getAttribute('data-title-en')
+              : body.getAttribute('data-title-zh');
+          var nextDesc =
+            normalized === 'en'
+              ? body.getAttribute('data-desc-en')
+              : body.getAttribute('data-desc-zh');
+          if (nextTitle) document.title = nextTitle;
+          var metaDesc = document.querySelector('meta[name="description"]');
+          if (metaDesc && nextDesc) metaDesc.setAttribute('content', nextDesc);
+
+          document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+            btn.setAttribute(
+              'aria-pressed',
+              btn.getAttribute('data-set-lang') === normalized ? 'true' : 'false'
+            );
+          });
+
+          try {
+            localStorage.setItem('gengu-lang', normalized);
+          } catch (_) {}
+
+          if (updateUrl) {
+            try {
+              var currentUrl = new URL(window.location.href);
+              currentUrl.searchParams.set('lang', normalized);
+              window.history.replaceState({}, '', currentUrl.pathname + currentUrl.search + currentUrl.hash);
+            } catch (_) {}
+          }
+
+          var cmdInput = document.getElementById('cmd-search-input');
+          if (cmdInput) {
+            var nextPlaceholder = cmdInput.getAttribute(
+              normalized === 'en' ? 'data-placeholder-en' : 'data-placeholder-zh'
+            );
+            if (nextPlaceholder) cmdInput.setAttribute('placeholder', nextPlaceholder);
+          }
+
+          syncLanguageLinks(normalized);
+        }
+
+        // Initial sync for links & aria-pressed
+        applyLang(getLang(), false);
+
+        document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var targetLang = btn.getAttribute('data-set-lang');
+            if (targetLang && targetLang !== getLang()) {
+              applyLang(targetLang, true);
+            }
+          });
+        });
+
+        // Copy Email handlers
+        function copyEmailAddress() {
+          var email = body.getAttribute('data-email') || 'gzh31266@gmail.com';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(
+              function () {
+                showToast('已复制邮箱：' + email, 'Copied email: ' + email);
+              },
+              function () {
+                showToast('邮箱地址：' + email, 'Email: ' + email);
+              }
+            );
+          } else {
+            showToast('邮箱地址：' + email, 'Email: ' + email);
+          }
+        }
+
+        document.querySelectorAll('[data-copy-email]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            copyEmailAddress();
+            btn.setAttribute('data-copied', 'true');
+            setTimeout(function () {
+              btn.removeAttribute('data-copied');
+            }, 1800);
+          });
+        });
+
+        // Command Palette (<dialog> native modal + keyboard nav)
+        var dialog = document.getElementById('cmd-dialog');
+        var triggerBtn = document.getElementById('open-cmd-palette');
+        var searchInput = document.getElementById('cmd-search-input');
+        var emptyState = document.getElementById('cmd-empty');
+        var allItems = Array.prototype.slice.call(document.querySelectorAll('[data-cmd-item]'));
+        var allGroups = Array.prototype.slice.call(document.querySelectorAll('[data-cmd-group]'));
+        var activeIndex = 0;
+
+        function getVisibleItems() {
+          return allItems.filter(function (el) {
+            return !el.hidden;
+          });
+        }
+
+        function setActiveIndex(nextIdx) {
+          var visible = getVisibleItems();
+          if (!visible.length) return;
+          activeIndex = ((nextIdx % visible.length) + visible.length) % visible.length;
+          visible.forEach(function (item, idx) {
+            var isSelected = idx === activeIndex;
+            item.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              item.scrollIntoView({ block: 'nearest' });
+            }
+          });
+        }
+
+        function filterCommands(query) {
+          var q = (query || '').trim().toLowerCase();
+          var visibleCount = 0;
+
+          allItems.forEach(function (item) {
+            var haystack = item.getAttribute('data-cmd-keywords') || '';
+            var match = !q || haystack.indexOf(q) !== -1;
+            item.hidden = !match;
+            if (match) visibleCount += 1;
+          });
+
+          allGroups.forEach(function (group) {
+            var hasVisible = !!group.querySelector('[data-cmd-item]:not([hidden])');
+            group.hidden = !hasVisible;
+          });
+
+          if (emptyState) {
+            emptyState.hidden = visibleCount > 0;
+          }
+
+          activeIndex = 0;
+          setActiveIndex(0);
+        }
+
+        function openPalette() {
+          if (!dialog || dialog.open) return;
+          if (searchInput) searchInput.value = '';
+          filterCommands('');
+          dialog.showModal();
+          if (searchInput) searchInput.focus();
+        }
+
+        function executeCommand(item) {
+          if (!item || !dialog) return;
+          var action = item.getAttribute('data-cmd-action');
+          var target = item.getAttribute('data-cmd-target') || '';
+          dialog.close();
+
+          if (action === 'toggle-lang') {
+            var nextLang = getLang() === 'en' ? 'zh' : 'en';
+            applyLang(nextLang, true);
+            showToast('已切换为简体中文', 'Switched to English');
+            return;
+          }
+
+          if (action === 'copy-email') {
+            copyEmailAddress();
+            return;
+          }
+
+          if (action === 'external' && target) {
+            window.open(target, '_blank', 'noopener,noreferrer');
+            return;
+          }
+
+          if (action === 'href' && target) {
+            var lang = getLang();
+            if (target.startsWith('/#') && window.location.pathname === '/') {
+              var section = document.querySelector(target.slice(1));
+              if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+                return;
+              }
+            }
+            var parts = target.split('#');
+            var url = new URL(parts[0] || '/', window.location.origin);
+            url.searchParams.set('lang', lang);
+            window.location.href = url.pathname + url.search + (parts[1] ? '#' + parts[1] : '');
+          }
+        }
+
+        if (triggerBtn) {
+          triggerBtn.addEventListener('click', openPalette);
+        }
+
+        if (searchInput) {
+          searchInput.addEventListener('input', function () {
+            filterCommands(searchInput.value);
+          });
+        }
+
+        allItems.forEach(function (item) {
+          item.addEventListener('click', function () {
+            executeCommand(item);
+          });
+          item.addEventListener('mouseenter', function () {
+            var visible = getVisibleItems();
+            var idx = visible.indexOf(item);
+            if (idx !== -1) setActiveIndex(idx);
+          });
+        });
+
+        if (dialog) {
+          dialog.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              setActiveIndex(activeIndex + 1);
+            } else if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              setActiveIndex(activeIndex - 1);
+            } else if (e.key === 'Enter') {
+              var visible = getVisibleItems();
+              if (visible[activeIndex]) {
+                e.preventDefault();
+                executeCommand(visible[activeIndex]);
+              }
+            }
+          });
+
+          // Modern Web Guidance light-dismiss fallback for browsers without closedby
+          if (!('closedBy' in HTMLDialogElement.prototype)) {
+            var outside = function (e) {
+              var r = dialog.getBoundingClientRect();
+              return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+            };
+            var pressedOutside = false;
+            dialog.addEventListener('pointerdown', function (e) {
+              pressedOutside = outside(e);
+            });
+            dialog.addEventListener('pointerup', function (e) {
+              if (pressedOutside && outside(e)) dialog.close();
+            });
+          }
+        }
+
+        document.addEventListener('keydown', function (e) {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (dialog && dialog.open) {
+              dialog.close();
+            } else {
+              openPalette();
+            }
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

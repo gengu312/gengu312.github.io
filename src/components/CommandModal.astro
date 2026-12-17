@@ -1,0 +1,273 @@
+---
+import { SITE } from '../data/site';
+import { FEATURED_ESSAY } from '../data/notes';
+
+interface CommandEntry {
+  id: string;
+  group: 'nav' | 'action' | 'repo';
+  zhLabel: string;
+  enLabel: string;
+  zhSub: string;
+  enSub: string;
+  keywords: string;
+  actionType: 'href' | 'external' | 'toggle-lang' | 'copy-email';
+  target?: string;
+  shortcut?: string;
+}
+
+const COMMANDS: CommandEntry[] = [
+  {
+    id: 'go-essay',
+    group: 'nav',
+    zhLabel: '阅读：3 条 Harness 铁律（12.20 分享全文）',
+    enLabel: 'Read: 3 Harness Rules for Production AI Agents',
+    zhSub: 'Grok Bot Meetup Ningbo 工程笔记',
+    enSub: 'Grok Bot Meetup Ningbo engineering note',
+    keywords: 'essay note harness rules grok bot ningbo 铁律 笔记 文章 分享',
+    actionType: 'href',
+    target: FEATURED_ESSAY.href,
+  },
+  {
+    id: 'go-focus',
+    group: 'nav',
+    zhLabel: '能力与合作方式',
+    enLabel: 'Focus & Collaboration',
+    zhSub: 'FDE 一线落地 · Harness 护栏 · Local-First 协作',
+    enSub: 'Enterprise FDE · Guardrails · Local-First builds',
+    keywords: 'focus collaboration fde enterprise 能力 合作 企业 落地',
+    actionType: 'href',
+    target: '/#focus',
+  },
+  {
+    id: 'go-work',
+    group: 'nav',
+    zhLabel: '策展精选作品',
+    enLabel: 'Selected Work',
+    zhSub: '5 项核心开源与架构方法论',
+    enSub: '5 curated open-source works & blueprint',
+    keywords: 'work projects selected portfolio 作品 项目 开源',
+    actionType: 'href',
+    target: '/#work',
+  },
+  {
+    id: 'go-about',
+    group: 'nav',
+    zhLabel: '关于与联系方式',
+    enLabel: 'About & Contact',
+    zhSub: '个人背景、NOXDI 一线实践与开放合作',
+    enSub: 'Background, NOXDI field work & contact links',
+    keywords: 'about contact noxdi ningbo email 关于 联系 宁波 夕昱',
+    actionType: 'href',
+    target: '/#about',
+  },
+  {
+    id: 'act-lang',
+    group: 'action',
+    zhLabel: '切换界面语言为 English',
+    enLabel: 'Switch language to 简体中文',
+    zhSub: '同步更新 URL 参数 ?lang=en',
+    enSub: 'Updates URL query ?lang=zh',
+    keywords: 'language lang zh en chinese english 语言 中文 英文 切换',
+    actionType: 'toggle-lang',
+    shortcut: '中/EN',
+  },
+  {
+    id: 'act-email',
+    group: 'action',
+    zhLabel: `复制邮箱：${SITE.email}`,
+    enLabel: `Copy email: ${SITE.email}`,
+    zhSub: '一键复制到剪贴板',
+    enSub: 'Copy contact address to clipboard',
+    keywords: 'email mail copy contact gzh31266 邮箱 复制 联系',
+    actionType: 'copy-email',
+    shortcut: 'Copy',
+  },
+  {
+    id: 'repo-l2',
+    group: 'repo',
+    zhLabel: 'github.com/gengu312/l2-verifier',
+    enLabel: 'github.com/gengu312/l2-verifier',
+    zhSub: '分层独立验收与硬 2 轮熔断协议',
+    enSub: 'Tiered independent verification & 2-round fuse',
+    keywords: 'l2-verifier verifier qa harness skill 验收 熔断',
+    actionType: 'external',
+    target: 'https://github.com/gengu312/l2-verifier',
+  },
+  {
+    id: 'repo-lifeos',
+    group: 'repo',
+    zhLabel: 'github.com/gengu312/lifeos-starter',
+    enLabel: 'github.com/gengu312/lifeos-starter',
+    zhSub: '纯本地 Markdown 个人上下文 OS',
+    enSub: 'Local-first Personal Context OS in plain Markdown',
+    keywords: 'lifeos-starter lifeos markdown local-first context 个人 上下文',
+    actionType: 'external',
+    target: 'https://github.com/gengu312/lifeos-starter',
+  },
+  {
+    id: 'repo-stashzero',
+    group: 'repo',
+    zhLabel: 'github.com/gengu312/stashzero',
+    enLabel: 'github.com/gengu312/stashzero',
+    zhSub: '跨平台收藏夹 Inbox Zero 确定性 CLI',
+    enSub: 'Deterministic cross-platform bookmark Inbox Zero CLI',
+    keywords: 'stashzero bookmark cli obsidian inbox zero 收藏',
+    actionType: 'external',
+    target: 'https://github.com/gengu312/stashzero',
+  },
+  {
+    id: 'repo-caption',
+    group: 'repo',
+    zhLabel: 'github.com/gengu312/deepseek-live-caption',
+    enLabel: 'github.com/gengu312/deepseek-live-caption',
+    zhSub: 'macOS CoreAudio + 本地 MLX ASR 实时双语字幕',
+    enSub: 'Native macOS real-time bilingual captions via MLX ASR',
+    keywords: 'deepseek-live-caption macos coreaudio mlx asr swift caption 字幕',
+    actionType: 'external',
+    target: 'https://github.com/gengu312/deepseek-live-caption',
+  },
+  {
+    id: 'ext-github',
+    group: 'repo',
+    zhLabel: 'GitHub 主页 (@gengu312)',
+    enLabel: 'GitHub Profile (@gengu312)',
+    zhSub: '查看全部公开仓库',
+    enSub: 'View public repositories on GitHub',
+    keywords: 'github profile gengu312 repos 主页',
+    actionType: 'external',
+    target: SITE.githubUrl,
+  },
+  {
+    id: 'ext-x',
+    group: 'repo',
+    zhLabel: `X / Twitter (${SITE.xHandle})`,
+    enLabel: `X / Twitter (${SITE.xHandle})`,
+    zhSub: '日常工程动态与短记',
+    enSub: 'Engineering notes and updates on X',
+    keywords: 'x twitter social gengu_312',
+    actionType: 'external',
+    target: SITE.xUrl,
+  },
+];
+
+const GROUP_LABELS = {
+  nav: { zh: '导航与文章', en: 'Navigate' },
+  action: { zh: '快捷操作', en: 'Actions' },
+  repo: { zh: '核心仓库与链接', en: 'Repositories & Links' },
+} as const;
+---
+
+<dialog
+  id="cmd-dialog"
+  class="cmd-dialog"
+  closedby="any"
+  aria-labelledby="cmd-dialog-title"
+>
+  <h1 id="cmd-dialog-title" class="sr-only">Quick Command Menu</h1>
+
+  <div class="flex items-center gap-3 border-b border-[#e5e5e5] px-4 py-3">
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="#737373"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      class="shrink-0"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+    <input
+      id="cmd-search-input"
+      type="search"
+      autocomplete="off"
+      spellcheck="false"
+      autofocus
+      placeholder="搜索板块、工程笔记或核心仓库…"
+      data-placeholder-zh="搜索板块、工程笔记或核心仓库…"
+      data-placeholder-en="Jump to section, note, or repository…"
+      aria-label="Filter commands"
+      class="w-full border-0 bg-transparent text-[0.9rem] text-[#111111] placeholder:text-[#8a8a8a] focus:outline-none"
+    />
+    <form method="dialog" class="shrink-0">
+      <button
+        type="submit"
+        class="kbd-cap cursor-pointer hover:border-[#b8b8b8] hover:text-[#111111]"
+        aria-label="Close command menu"
+      >
+        ESC
+      </button>
+    </form>
+  </div>
+
+  <div id="cmd-list" class="overflow-y-auto p-2" role="listbox" aria-label="Commands">
+    {(['nav', 'action', 'repo'] as const).map((groupKey) => {
+      const groupItems = COMMANDS.filter((item) => item.group === groupKey);
+      return (
+        <div class="cmd-group mb-2 last:mb-0" data-cmd-group={groupKey}>
+          <div class="px-2.5 pb-1 pt-2 font-mono-code text-[0.68rem] font-medium uppercase tracking-[0.06em] text-[#767676]">
+            <span class="lang-zh">{GROUP_LABELS[groupKey].zh}</span>
+            <span class="lang-en">{GROUP_LABELS[groupKey].en}</span>
+          </div>
+          <div class="space-y-0.5">
+            {groupItems.map((cmd) => (
+              <button
+                type="button"
+                class="cmd-item"
+                role="option"
+                aria-selected="false"
+                data-cmd-item
+                data-cmd-action={cmd.actionType}
+                data-cmd-target={cmd.target ?? ''}
+                data-cmd-keywords={`${cmd.zhLabel} ${cmd.enLabel} ${cmd.zhSub} ${cmd.enSub} ${cmd.keywords}`.toLowerCase()}
+              >
+                <span class="min-w-0">
+                  <span class="block truncate text-[0.875rem] font-medium text-[#111111]">
+                    <span class="lang-zh">{cmd.zhLabel}</span>
+                    <span class="lang-en">{cmd.enLabel}</span>
+                  </span>
+                  <span class="block truncate text-xs text-[#6e6e6e]">
+                    <span class="lang-zh">{cmd.zhSub}</span>
+                    <span class="lang-en">{cmd.enSub}</span>
+                  </span>
+                </span>
+                <span class="shrink-0 font-mono-code text-[0.72rem] text-[#767676]">
+                  {cmd.shortcut
+                    ? cmd.shortcut
+                    : cmd.actionType === 'external'
+                      ? '↗'
+                      : '↵'}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      );
+    })}
+
+    <p id="cmd-empty" hidden class="px-3 py-8 text-center text-sm text-[#767676]">
+      <span class="lang-zh">没有匹配的指令</span>
+      <span class="lang-en">No matching commands</span>
+    </p>
+  </div>
+
+  <div class="flex items-center justify-between border-t border-[#e5e5e5] bg-[#fafafa] px-4 py-2 text-[0.72rem] text-[#6e6e6e]">
+    <div class="flex items-center gap-3">
+      <span class="inline-flex items-center gap-1">
+        <span class="kbd-cap">↑↓</span>
+        <span class="lang-zh">选择</span>
+        <span class="lang-en">Navigate</span>
+      </span>
+      <span class="inline-flex items-center gap-1">
+        <span class="kbd-cap">↵</span>
+        <span class="lang-zh">执行</span>
+        <span class="lang-en">Run</span>
+      </span>
+    </div>
+    <span class="font-mono-code text-[#767676]">@{SITE.handle}</span>
+  </div>
+</dialog>
