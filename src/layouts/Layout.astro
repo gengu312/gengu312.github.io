@@ -26,8 +26,12 @@ const personSchema = JSON.stringify({
   image: `${PROFILE.siteUrl}${PROFILE.avatar}`,
   description: PROFILE.bio,
   jobTitle: PROFILE.tagline,
+  homeLocation: {
+    '@type': 'Place',
+    name: PROFILE.location,
+  },
   email: `mailto:${PROFILE.email}`,
-  sameAs: [PROFILE.github],
+  sameAs: [PROFILE.github, PROFILE.x],
 });
 ---
 
@@ -55,6 +59,7 @@ const personSchema = JSON.stringify({
     <meta property="og:image:alt" content={`${PROFILE.name} (@${PROFILE.handle}) — ${PROFILE.tagline}`} />
     <meta property="og:site_name" content={`${PROFILE.name} (@${PROFILE.handle})`} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content={`@${PROFILE.xHandle}`} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />

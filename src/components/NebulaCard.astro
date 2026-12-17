@@ -57,19 +57,19 @@ const defaultNode = NEBULA_NODES[0];
         </button>
         <button
           type="button"
-          data-nebula-cluster="vision"
+          data-nebula-cluster="local"
           class="nebula-cluster-btn font-mono-tech inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-md border border-transparent bg-transparent px-2.5 text-[11px] text-[var(--fg-secondary)] transition-colors hover:bg-[var(--bg-surface-hover)] hover:text-[var(--fg-primary)]"
         >
           <span class="h-1.5 w-1.5 rounded-full bg-[var(--signal)]"></span>
-          <span>VISION/3D</span>
+          <span>LOCAL-FIRST</span>
         </button>
         <button
           type="button"
-          data-nebula-cluster="fullstack"
+          data-nebula-cluster="edge"
           class="nebula-cluster-btn font-mono-tech inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-md border border-transparent bg-transparent px-2.5 text-[11px] text-[var(--fg-secondary)] transition-colors hover:bg-[var(--bg-surface-hover)] hover:text-[var(--fg-primary)]"
         >
           <span class="h-1.5 w-1.5 rounded-full bg-[#3b82f6]"></span>
-          <span>CRAFT</span>
+          <span>EDGE/CRAFT</span>
         </button>
       </div>
 
@@ -94,7 +94,7 @@ const defaultNode = NEBULA_NODES[0];
       >
         <span>FOV 340</span>
         <span>·</span>
-        <span id="nebula-fps-hint">18 NODES / 20 LINKS</span>
+        <span id="nebula-fps-hint">{NEBULA_NODES.length} NODES / {NEBULA_LINKS.length} LINKS</span>
       </div>
     </div>
   </div>
@@ -233,8 +233,8 @@ const defaultNode = NEBULA_NODES[0];
       return {
         isLight,
         agent: isLight ? '#dc3b08' : '#ff4f17',
-        vision: isLight ? '#047857' : '#10b981',
-        fullstack: isLight ? '#2563eb' : '#60a5fa',
+        local: isLight ? '#047857' : '#10b981',
+        edge: isLight ? '#2563eb' : '#60a5fa',
         ring: isLight ? 'rgba(18, 19, 22, 0.08)' : 'rgba(243, 241, 235, 0.07)',
         edgeBase: isLight ? 'rgba(18, 19, 22, 0.13)' : 'rgba(243, 241, 235, 0.12)',
         edgeActive: isLight ? 'rgba(220, 59, 8, 0.72)' : 'rgba(255, 79, 23, 0.8)',
@@ -246,8 +246,8 @@ const defaultNode = NEBULA_NODES[0];
 
     function colorForCluster(cluster, pal) {
       if (cluster === 'agent') return pal.agent;
-      if (cluster === 'vision') return pal.vision;
-      return pal.fullstack;
+      if (cluster === 'local') return pal.local;
+      return pal.edge;
     }
 
     function updateInspector(idx) {

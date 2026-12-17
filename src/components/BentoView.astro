@@ -20,6 +20,11 @@ interface Props {
 
 const { snapshot } = Astro.props;
 const marqueeDoubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
+const pad2 = (n: number) => String(n).padStart(2, '0');
+const countAll = pad2(FEATURED_WORKS.length);
+const countAgent = pad2(FEATURED_WORKS.filter((w) => w.category === 'agent-harness').length);
+const countLocal = pad2(FEATURED_WORKS.filter((w) => w.category === 'local-first').length);
+const countEdge = pad2(FEATURED_WORKS.filter((w) => w.category === 'fullstack-edge').length);
 ---
 
 <main
@@ -62,6 +67,12 @@ const marqueeDoubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
                   <span class="relative inline-flex h-2 w-2 rounded-full bg-[var(--signal)]"></span>
                 </span>
                 <span>{PROFILE.statusText}</span>
+              </span>
+
+              <span class="studio-caption hidden sm:inline" aria-hidden="true">/</span>
+
+              <span class="font-mono-tech studio-caption text-[var(--fg-secondary)]">
+                {PROFILE.location}
               </span>
 
               <span class="studio-caption hidden sm:inline" aria-hidden="true">/</span>
@@ -149,6 +160,16 @@ const marqueeDoubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
           class="font-mono-tech inline-flex items-center gap-1.5 text-xs font-medium text-[var(--fg-secondary)] underline-offset-4 transition-colors hover:text-[var(--fg-primary)] hover:underline"
         >
           <span>github.com/{PROFILE.handle}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          href={PROFILE.x}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono-tech inline-flex items-center gap-1.5 text-xs font-medium text-[var(--fg-secondary)] underline-offset-4 transition-colors hover:text-[var(--fg-primary)] hover:underline"
+        >
+          <span>x.com/{PROFILE.xHandle}</span>
           <span aria-hidden="true">↗</span>
         </a>
 
@@ -255,7 +276,7 @@ const marqueeDoubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
             type="text"
             autocomplete="off"
             spellcheck="false"
-            placeholder="按 / 输入 help · stats · open uu-bridge · deck..."
+            placeholder="按 / 输入 help · stats · open lifeos-starter · deck..."
             class="font-mono-tech w-full rounded bg-transparent text-xs text-[var(--fg-primary)] placeholder:text-[var(--fg-caption)]"
           />
           <button
@@ -323,28 +344,28 @@ const marqueeDoubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
           data-work-filter="all"
           class="work-filter-btn font-mono-tech cursor-pointer rounded-md border border-[var(--fg-primary)] bg-[var(--fg-primary)] px-3 py-1.5 text-xs font-medium text-[var(--bg-canvas)] transition-all"
         >
-          全部 [06]
+          全部 [{countAll}]
         </button>
         <button
           type="button"
-          data-work-filter="agent-mcp"
+          data-work-filter="agent-harness"
           class="work-filter-btn font-mono-tech cursor-pointer rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs text-[var(--fg-secondary)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--fg-primary)]"
         >
-          Agent & 工作流 [03]
+          Agent & Harness [{countAgent}]
         </button>
         <button
           type="button"
-          data-work-filter="vision-3d"
+          data-work-filter="local-first"
           class="work-filter-btn font-mono-tech cursor-pointer rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs text-[var(--fg-secondary)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--fg-primary)]"
         >
-          视觉、3D & 硬件 [02]
+          Local-First 造物 [{countLocal}]
         </button>
         <button
           type="button"
-          data-work-filter="apps-tools"
+          data-work-filter="fullstack-edge"
           class="work-filter-btn font-mono-tech cursor-pointer rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs text-[var(--fg-secondary)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--fg-primary)]"
         >
-          原生与日常小品 [01]
+          全栈与端侧多模态 [{countEdge}]
         </button>
       </div>
     </div>
@@ -360,7 +381,7 @@ const marqueeDoubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
               data-category={work.category}
               data-default-span={work.spanClass}
               class:list={[
-                'group/card bento-surface bento-card-interactive reveal-on-scroll flex min-w-0 flex-col justify-between rounded-2xl p-6 sm:p-7',
+                '@container group/card bento-surface bento-card-interactive reveal-on-scroll flex min-w-0 flex-col justify-between rounded-2xl p-6 sm:p-7',
                 work.spanClass,
               ]}
             >
@@ -375,8 +396,8 @@ const marqueeDoubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
                 </div>
 
                 {isWideShowcase ? (
-                  <div class="mt-4 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-                    <div class="lg:col-span-6">
+                  <div class="mt-4 grid grid-cols-1 items-center gap-6 @3xl:grid-cols-12">
+                    <div class="@3xl:col-span-6">
                       <h3 class="font-display text-2xl font-bold text-[var(--fg-primary)] sm:text-[28px] sm:leading-tight">
                         {work.title}
                       </h3>
@@ -397,7 +418,7 @@ const marqueeDoubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
                       </ul>
                     </div>
 
-                    <div class="lg:col-span-6">
+                    <div class="@3xl:col-span-6">
                       <ProjectPreview variant={work.id} />
                     </div>
                   </div>
@@ -658,7 +679,7 @@ const marqueeDoubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
             {PROFILE.name} · <span class="text-[var(--accent)]">@{PROFILE.handle}</span>
           </div>
           <p class="font-mono-tech mt-0.5 text-xs text-[var(--fg-muted)]">
-            {PROFILE.email} · Shortcuts: [⌘K] 命令 · [D] 演示 · [T] 主题 · [/] 终端
+            {PROFILE.locationLabel} · Shortcuts: [⌘K] 命令 · [D] 演示 · [T] 主题 · [/] 终端
           </p>
         </div>
       </div>
@@ -678,6 +699,14 @@ const marqueeDoubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
         >
           复制邮箱 · {PROFILE.email}
         </button>
+        <a
+          href={PROFILE.x}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono-tech text-xs text-[var(--fg-secondary)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline"
+        >
+          X @{PROFILE.xHandle} ↗
+        </a>
         <a
           href={`${PROFILE.github}?tab=repositories`}
           target="_blank"

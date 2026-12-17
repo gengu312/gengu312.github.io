@@ -2,6 +2,7 @@
 import {
   TERMINAL_PRESETS,
   PROFILE,
+  DECK_SLIDES,
   FEATURED_WORKS,
   MORE_EXPERIMENTS,
 } from '../data/portfolio';
@@ -92,15 +93,11 @@ const serializedControllerData = JSON.stringify({
   presets: enrichedPresets,
   statsLines: liveStatsLines,
   repoCatalog: commandRepos,
-  titles: [
-    'Hello · 关于 GenGu',
-    'Focus · 折腾方向',
-    'Agent · 协同与工作流',
-    'Labs · 视觉、3D 与应用',
-    'Connect · 保持联系',
-  ],
+  titles: DECK_SLIDES.map((s) => s.title),
   userEmail: PROFILE.email,
   githubUrl: PROFILE.github,
+  xUrl: PROFILE.x,
+  xHandle: PROFILE.xHandle,
 }).replace(/</g, '\\u003c');
 ---
 
@@ -122,6 +119,8 @@ const serializedControllerData = JSON.stringify({
       titles,
       userEmail,
       githubUrl,
+      xUrl,
+      xHandle,
     } = JSON.parse(dataEl.textContent);
     const html = document.documentElement;
 
@@ -350,15 +349,18 @@ const serializedControllerData = JSON.stringify({
         const arg = raw.slice(4).trim();
         if (!arg) {
           renderTerminalOutput(raw, [
-            'USAGE: open <repo-name>',
+            'USAGE: open <repo-name | github | x>',
             'EXAMPLES:',
-            '  open uu-bridge          · open openchamber-cpa-quota',
-            '  open cross-cam-reid     · open knowledge-cloud-3d',
-            '  open heart-stars        · open github',
+            '  open lifeos-starter     · open l2-verifier',
+            '  open deepseek-live-caption · open video-director',
+            '  open uu-bridge          · open x',
           ]);
         } else if (arg.toLowerCase() === 'github' || arg.toLowerCase() === 'profile') {
           window.open(githubUrl, '_blank', 'noopener,noreferrer');
           renderTerminalOutput(raw, [`[OPENED] ${githubUrl} ↗`]);
+        } else if (arg.toLowerCase() === 'x' || arg.toLowerCase() === 'twitter') {
+          window.open(xUrl, '_blank', 'noopener,noreferrer');
+          renderTerminalOutput(raw, [`[OPENED] ${xUrl} ↗`]);
         } else {
           const matched = findRepoByQuery(arg);
           if (matched) {
@@ -391,11 +393,15 @@ const serializedControllerData = JSON.stringify({
         toggleTheme();
       } else if (lower === 'contact' || lower === 'email') {
         copyEmail(userEmail);
-        renderTerminalOutput(raw, ['[COPIED] ' + userEmail + ' · GitHub: ' + githubUrl]);
+        renderTerminalOutput(raw, [
+          `[COPIED] ${userEmail}`,
+          `GITHUB   ${githubUrl}`,
+          `X        ${xUrl}`,
+        ]);
       } else {
         renderTerminalOutput(raw, [
           `zsh: command '${raw}' not found.`,
-          `Try 'help', 'stats', 'open uu-bridge', 'ls', 'deck', or 'theme'.`,
+          `Try 'help', 'stats', 'open lifeos-starter', 'open x', 'ls', 'deck', or 'theme'.`,
         ]);
       }
     });
@@ -505,6 +511,14 @@ const serializedControllerData = JSON.stringify({
           showToast(`已打开仓库：${repo.name}`);
         },
       })),
+      {
+        group: '开源仓库直达 // REPOSITORIES',
+        title: `X / Twitter (@${xHandle})`,
+        subtitle: xUrl,
+        badge: 'X ↗',
+        keywords: `x twitter social ${xHandle} 推特 互关 联系`,
+        run: () => window.open(xUrl, '_blank', 'noopener,noreferrer'),
+      },
       {
         group: '开源仓库直达 // REPOSITORIES',
         title: 'GitHub 主页 (@gengu312)',

@@ -58,8 +58,11 @@ const LANGUAGE_COLORS: Record<string, string> = {
   Code: '#8b93a6',
 };
 
-/** Domain-accurate fallback language tags when GitHub linguist returns null */
+/** Domain-accurate fallback language tags when GitHub linguist returns null or demo HTML */
 const REPO_LANGUAGE_HINTS: Record<string, string> = {
+  'l2-verifier': 'Skill',
+  'poteto-delusional': 'Skill',
+  'workflow-replay-skills': 'Skill',
   'buy-research': 'Skill',
   'idea-plugin-chencontrast': 'Java',
   'heart-stars-journal': 'ArkTS',
@@ -73,10 +76,73 @@ const FALLBACK_REPOS: Array<{
   description: string;
 }> = [
   {
+    name: 'video-director',
+    language: 'Python',
+    stars: 0,
+    pushedAt: '2026-12-17',
+    description: '带本地自学习、分镜规划、渲染验收与可编辑 Remotion 样例的 AI 视频制作 Skill',
+  },
+  {
+    name: 'MouseChord',
+    language: 'C#',
+    stars: 0,
+    pushedAt: '2026-12-16',
+    description: '轻量 macOS 菜单栏工具 · 中键双模式语音快捷键与按应用配置的侧键导航',
+  },
+  {
+    name: 'lifeos-starter',
+    language: 'Python',
+    stars: 0,
+    pushedAt: '2026-12-14',
+    description: '纯 Markdown 本地优先个人上下文操作系统（Telos + LLM Wiki + Exocortex + Bootstrap Skill）',
+  },
+  {
+    name: 'l2-verifier',
+    language: 'Skill',
+    stars: 0,
+    pushedAt: '2026-12-14',
+    description: '分级独立验收通用 Agent Skill：浏览器 Fuzz + 异构 Diff 审查、P0/P1 阻断与硬 2 轮熔断',
+  },
+  {
+    name: 'poteto-delusional',
+    language: 'Skill',
+    stars: 0,
+    pushedAt: '2026-12-14',
+    description: '高杠杆工程诊断与实证优先反偏见工程护栏 Agent Skill',
+  },
+  {
+    name: 'workflow-replay-skills',
+    language: 'Skill',
+    stars: 0,
+    pushedAt: '2026-12-13',
+    description: '离线回看操作录屏、生成回归用例和可追溯会议决策图的中文 Agent Skills',
+  },
+  {
+    name: 'magpie-agy-usage',
+    language: 'JavaScript',
+    stars: 0,
+    pushedAt: '2026-12-12',
+    description: '基于官方 agy usage --json 的轻量只读 Magpie 额度侧边栏插件',
+  },
+  {
+    name: 'stashzero',
+    language: 'Python',
+    stars: 0,
+    pushedAt: '2026-12-12',
+    description: '跨平台收藏夹 Inbox Zero 本地优先 CLI 与 AI Agent Skill（Obsidian / Markdown / Notion）',
+  },
+  {
+    name: 'deepseek-live-caption',
+    language: 'Python',
+    stars: 0,
+    pushedAt: '2026-12-10',
+    description: 'macOS 原生 CoreAudio Process Tap + 本地 MLX Qwen3-ASR + DeepSeek 实时双语字幕与隐身模式',
+  },
+  {
     name: 'uu-bridge',
     language: 'JavaScript',
-    stars: 1,
-    pushedAt: '2026-11-25',
+    stars: 2,
+    pushedAt: '2026-11-28',
     description: '面向网易 UU 远程的本地浏览器控制桥接与 MCP Server',
   },
   {
@@ -433,7 +499,7 @@ async function loadGitHubSnapshot(username: string): Promise<GitHubSnapshot> {
     };
   }
 
-  let originalReposCount = 29;
+  let originalReposCount = 38;
   const liveOriginalList: RepoLiveMeta[] = [];
 
   if (Array.isArray(reposRes) && reposRes.length > 0) {
@@ -486,7 +552,7 @@ async function loadGitHubSnapshot(username: string): Promise<GitHubSnapshot> {
 
   return {
     username,
-    publicRepos: userRes?.public_repos ?? (Array.isArray(reposRes) ? reposRes.length : 37),
+    publicRepos: userRes?.public_repos ?? (Array.isArray(reposRes) ? reposRes.length : 40),
     originalRepos: originalReposCount,
     followers: userRes?.followers ?? 6,
     totalContributionsLastYear,
