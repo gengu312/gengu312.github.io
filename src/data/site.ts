@@ -39,16 +39,16 @@ export const SITE = {
   xUrl: 'https://x.com/gengu_312',
   xHandle: '@gengu_312',
   brand: {
-    zh: '郭子恒 · Ethan Guo',
-    en: 'Ethan Guo',
+    zh: 'Ziheng Guo · Ethan',
+    en: 'Ziheng Guo · Ethan',
   },
   metaTitle: {
-    zh: '郭子恒 · Ethan Guo — AI Agent 工程与一线落地实践者 (FDE)',
-    en: 'Ethan Guo — AI Agent Engineer & FDE Practitioner',
+    zh: 'Ziheng Guo · Ethan — AI Agent 工程与一线落地实践者 (FDE)',
+    en: 'Ziheng Guo · Ethan — AI Agent Engineer & FDE Practitioner',
   },
   metaDescription: {
-    zh: '郭子恒（Ethan Guo），常驻宁波的 AI Agent 工程与一线落地实践者（FDE），专注确定性 Harness 护栏、Fail-Closed 审批边界与 Local-First 工具。',
-    en: 'Ethan Guo (郭子恒), an AI Agent engineer and Forward Deployed Engineering (FDE) practitioner in Ningbo, focused on deterministic harnesses, fail-closed write boundaries, and local-first tools.',
+    zh: 'Ziheng Guo（Ethan），常驻宁波的 AI Agent 工程与一线落地实践者（FDE），专注确定性 Harness 护栏、Fail-Closed 审批边界与 Local-First 工具。',
+    en: 'Ziheng Guo (Ethan), an AI Agent engineer and Forward Deployed Engineering (FDE) practitioner in Ningbo, focused on deterministic harnesses, fail-closed write boundaries, and local-first tools.',
   },
   location: {
     zh: '中国 · 宁波',
@@ -326,8 +326,8 @@ export const SITE = {
     },
     bioParagraphs: [
       {
-        zh: '我是郭子恒（Ethan Guo），常驻宁波的 AI Agent 工程与一线落地实践者。日常以 Python、TypeScript、Swift 与 Java 构建确定性工具链与业务系统，相信“好工程先守住边界，再谈自动化”。',
-        en: 'I am Ethan Guo (郭子恒), an AI Agent engineer and Forward Deployed Engineering practitioner based in Ningbo, China. Working daily with Python, TypeScript, Swift, and Java, I focus on systems that establish hard engineering boundaries before chasing autonomy.',
+        zh: '我是 Ziheng Guo（Ethan），常驻宁波的 AI Agent 工程与一线落地实践者。日常以 Python、TypeScript、Swift 与 Java 构建确定性工具链与业务系统，相信“好工程先守住边界，再谈自动化”。',
+        en: 'I am Ziheng Guo (Ethan), an AI Agent engineer and Forward Deployed Engineering practitioner based in Ningbo, China. Working daily with Python, TypeScript, Swift, and Java, I focus on systems that establish hard engineering boundaries before chasing autonomy.',
       },
       {
         zh: '目前在宁波夕昱科技（NOXDI）从事一线制造与外贸方向的 AI Agent 落地工程，负责从业务现场诊断、确定性规则抽象到系统集成上线的端到端交付。工作之外，长期维护本地优先（Local-First）开源项目与 Agent Harness 规范。',

@@ -2,7 +2,7 @@
 
 [English](./README.md) · [简体中文](./README.zh-CN.md)
 
-**郭子恒 · Ethan Guo**（`@gengu312`）的个人主页与工程笔记站点。
+**Ziheng Guo · Ethan**（`@gengu312`）的个人主页与工程笔记站点。
 
 - **线上访问**：https://gengu312.github.io
 - **首发工程笔记**：https://gengu312.github.io/notes/three-harness-rules/
