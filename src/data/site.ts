@@ -36,19 +36,19 @@ export const SITE = {
   avatar: '/avatar.jpg',
   email: 'gzh31266@gmail.com',
   githubUrl: 'https://github.com/gengu312',
-  xUrl: 'https://x.com/gengu_312',
-  xHandle: '@gengu_312',
+  xUrl: 'https://x.com/EthanGuo312',
+  xHandle: '@EthanGuo312',
   brand: {
     zh: 'Ziheng Guo · Ethan',
     en: 'Ziheng Guo · Ethan',
   },
   metaTitle: {
-    zh: 'Ziheng Guo · Ethan — AI Agent 工程与一线落地实践者 (FDE)',
-    en: 'Ziheng Guo · Ethan — AI Agent Engineer & FDE Practitioner',
+    zh: 'Ziheng Guo · Ethan — AI Agent 工程师 · 一线落地（FDE）',
+    en: 'Ziheng Guo · Ethan — AI Agent Engineer · FDE',
   },
   metaDescription: {
-    zh: 'Ziheng Guo（Ethan），常驻宁波的 AI Agent 工程与一线落地实践者（FDE），专注确定性 Harness 护栏、Fail-Closed 审批边界与 Local-First 工具。',
-    en: 'Ziheng Guo (Ethan), an AI Agent engineer and Forward Deployed Engineering (FDE) practitioner in Ningbo, focused on deterministic harnesses, fail-closed write boundaries, and local-first tools.',
+    zh: 'Ziheng Guo（Ethan），常驻宁波的 AI Agent 工程师，专注一线落地（FDE）、确定性 Harness 护栏、Fail-Closed 审批边界与 Local-First 工具。',
+    en: 'Ziheng Guo (Ethan) is an AI Agent engineer working in Forward Deployed Engineering (FDE) in Ningbo, focused on deterministic harnesses, fail-closed write boundaries, and local-first tools.',
   },
   location: {
     zh: '中国 · 宁波',
@@ -60,8 +60,8 @@ export const SITE = {
       en: 'NINGBO, CHINA · AI AGENT ENGINEERING & FDE',
     },
     role: {
-      zh: 'AI Agent 工程与一线落地实践者（FDE）',
-      en: 'AI Agent Engineer & Forward Deployed Engineering (FDE) Practitioner',
+      zh: 'AI Agent 工程师 · 一线落地（FDE）',
+      en: 'AI Agent Engineer · Forward Deployed Engineering (FDE)',
     },
     lead: {
       zh: '我在宁波做制造与外贸一线的 AI Agent 工程（FDE），也维护 Local-First 开源工具。我关心的是，怎样让 Agent 算对报价、写准订单，在信息不足时停下来。',
@@ -76,8 +76,8 @@ export const SITE = {
       en: 'Engineering Notes',
     },
     tertiaryCta: {
-      zh: '交流合作',
-      en: 'Collaborate',
+      zh: '联系我',
+      en: 'Get in Touch',
     },
     talkNoticeLabel: {
       zh: '2026.12.20 · Grok Bot Meetup Ningbo 工程笔记',
@@ -89,7 +89,7 @@ export const SITE = {
     },
   },
   nav: [
-    { id: 'focus', label: { zh: '能力与合作', en: 'Focus' } },
+    { id: 'focus', label: { zh: '专注与合作', en: 'Focus' } },
     { id: 'work', label: { zh: '精选作品', en: 'Work' } },
     { id: 'notes', label: { zh: '工程笔记', en: 'Notes' } },
     { id: 'about', label: { zh: '关于与联系', en: 'About' } },
@@ -97,12 +97,12 @@ export const SITE = {
   focusSection: {
     eyebrow: '01 / FOCUS & COLLABORATION',
     title: {
-      zh: '我在做什么，以及如何合作',
-      en: 'What I Work On & How We Can Collaborate',
+      zh: '专注方向与合作方式',
+      en: 'What I Do & How We Can Work Together',
     },
     intro: {
-      zh: '日常工作是一线 AI Agent 落地；个人时间做开源与工作流实验。欢迎同行就开源项目、Agent 工作流与工程护栏交流，或做轻量协作。',
-      en: 'Day job: frontline AI Agent deployment. Personal time: open source and workflow experiments. Happy to compare notes on open-source projects, agent workflows, and engineering guardrails, or to collaborate on small builds.',
+      zh: '我的日常工作，是在宁波做制造与外贸一线的 AI Agent 落地；业余时间投入 Local-First 开源工具与工作流实践。无论你是想交流技术、参与开源，还是正在考虑把 AI 用到企业业务里，都欢迎联系我。',
+      en: 'My day job is frontline AI Agent deployment for manufacturing and trade in Ningbo. Outside work, I build local-first open-source tools and workflow experiments. Whether you would like to exchange ideas, contribute to open source, or explore bringing AI into your business, you are welcome to reach out.',
     },
     pillars: [
       {
@@ -326,16 +326,16 @@ export const SITE = {
     },
     bioParagraphs: [
       {
-        zh: '我是 Ziheng Guo（Ethan），常驻宁波的 AI Agent 工程与一线落地实践者。日常以 Python、TypeScript、Swift 与 Java 构建确定性工具链与业务系统，相信“好工程先守住边界，再谈自动化”。',
+        zh: '我是 Ziheng Guo（Ethan），常驻宁波的 AI Agent 工程师，做一线落地（FDE）。日常以 Python、TypeScript、Swift 与 Java 构建确定性工具链与业务系统，相信“好工程先守住边界，再谈自动化”。',
         en: 'I am Ziheng Guo (Ethan), an AI Agent engineer and Forward Deployed Engineering practitioner based in Ningbo, China. Working daily with Python, TypeScript, Swift, and Java, I focus on systems that establish hard engineering boundaries before chasing autonomy.',
       },
       {
-        zh: '工作之外，长期维护本地优先（Local-First）开源项目与个人 Agent 工作流。',
-        en: 'Outside work, I maintain local-first open-source tools and personal agent workflows.',
+        zh: '工作之外，长期维护本地优先（Local-First）开源项目，也持续打磨自己的 Agent 工作流。',
+        en: 'Outside work, I maintain local-first open-source tools and keep refining my own agent workflows.',
       },
       {
-        zh: '这个站点只代表我个人：开源项目、工程笔记和工作流实验。',
-        en: 'This site represents me personally: open-source projects, engineering notes, and workflow experiments.',
+        zh: '这里记录着我的开源项目、工程笔记与工作流实践，欢迎随便看看；有共鸣的话题，欢迎直接联系我。',
+        en: 'Here I share my open-source projects, engineering notes, and workflow experiments. Take a look around — and if something resonates, feel free to reach out.',
       },
     ],
     stackLabel: {
@@ -345,26 +345,26 @@ export const SITE = {
     stackLine:
       'Python · TypeScript · Swift · Java · Astro / React · Agent Harness & MCP · Local-First CLI · Apple Silicon MLX',
     contactNote: {
-      zh: '邮件或 X 都可以；在宁波线下活动遇到，也欢迎直接聊。',
-      en: 'Email or X both work — or say hello in person at meetups in Ningbo.',
+      zh: '欢迎通过邮件或 X 联系我；在宁波的线下活动遇见，也可以直接过来聊聊。',
+      en: 'Email or X works best — or just come say hi at meetups in Ningbo.',
     },
     collabLabel: {
-      zh: '可以聊什么',
-      en: 'What We Can Talk About',
+      zh: '合作与交流',
+      en: 'Collaborate & Connect',
     },
     collabItems: [
       {
-        zh: '个人开源项目：使用反馈、Issue 与 PR',
-        en: 'My open-source projects: feedback, issues, and PRs',
+        zh: '开源项目：欢迎 Star、反馈、Issue 与 PR',
+        en: 'Open source: stars, feedback, issues, and PRs are all welcome',
       },
       {
-        zh: 'Agent 工作流与工程护栏的技术交流，或小范围轻量协作',
-        en: 'Agent workflows and guardrails: technical exchange or small collaborations',
+        zh: 'Agent 工作流与工程护栏：欢迎技术交流，也接受咨询与小范围项目协作',
+        en: 'Agent workflows and guardrails: technical exchange, consulting, and focused project collaborations',
       },
     ],
     teamNote: {
-      zh: '企业 AI 落地合作，可引荐给我所在的团队 NOXDI',
-      en: 'For enterprise AI deployment, I can introduce you to my team at NOXDI',
+      zh: '企业 AI 落地：我目前在 NOXDI 任职，团队专注企业级 AI 落地，欢迎联系我或访问',
+      en: 'Enterprise AI deployment: I work at NOXDI, where the team helps companies put AI into production. If you are exploring something similar, reach out or visit',
     },
     teamUrl: 'https://www.noxdi.ai/',
     copyLabel: {
