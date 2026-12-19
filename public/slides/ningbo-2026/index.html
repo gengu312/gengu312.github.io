@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3 条 Harness 铁律 — Ziheng Guo · Ethan</title>
-  <meta name="description" content="Grok Bot Meetup Ningbo (2026.12.20) 4 分钟闪电分享极简演示稿：从本地优先到云端常驻，把 AI Agent 放进制造与外贸一线的 3 条 Harness 铁律。" />
+  <title>3 条 Harness 原则 — Ziheng Guo · Ethan</title>
+  <meta name="description" content="Grok Bot Meetup Ningbo (2026.12.20) 4 分钟闪电分享极简演示稿：从本地优先到云端常驻，把 AI Agent 放进制造与外贸一线的 3 条 Harness 原则。" />
   <style>
     /* =====================================================================
        Swiss Editorial Monochrome · 1920×1080 Fixed-Stage Deck
@@ -675,7 +675,7 @@
 </head>
 <body>
   <div class="viewport">
-    <main class="deck" id="deck" aria-label="3 Harness Rules — Grok Bot Meetup Ningbo">
+    <main class="deck" id="deck" aria-label="3 Harness Principles — Grok Bot Meetup Ningbo">
 
       <!-- SLIDE 1: Stark Cover -->
       <section class="slide active" data-slide="1" style="--progress: 20%;">
@@ -688,10 +688,10 @@
           <div class="s1-eyebrow">LOCAL-FIRST × CLOUD AGENT</div>
           <h1 class="s1-title">
             把 AI Agent 放进制造与外贸一线
-            <span class="accent">3 条 Harness 铁律</span>
+            <span class="accent">3 条 Harness 原则</span>
           </h1>
           <div class="s1-rule"></div>
-          <p class="s1-lead">模型很聪明，但<strong>敢上岗靠工程护栏</strong>。</p>
+          <p class="s1-lead">从一张报价单说起：模型很聪明，<strong>放心上岗靠工程护栏</strong>。</p>
         </div>
 
         <footer class="bottom-bar">
@@ -703,20 +703,20 @@
       <!-- SLIDE 2: Rule 01 -->
       <section class="slide" data-slide="2" style="--progress: 40%;">
         <header class="top-bar">
-          <span><span class="tag">RULE 01 / 03</span> · DETERMINISTIC CORE</span>
+          <span><span class="tag">PRINCIPLE 01 / 03</span> · 询价 → 报价</span>
           <span>02 / 05</span>
         </header>
 
-        <h2 class="headline">算术与规则，坚决不交给 <span class="accent">LLM</span></h2>
+        <h2 class="headline">报价里的算术，交给<span class="accent">确定性脚本</span></h2>
 
         <div class="s2-stage">
           <article class="node-box">
             <div>
               <div class="node-kicker">PROBABILISTIC</div>
               <div class="node-name">LLM</div>
-              <div class="node-sub">理解模糊意图 · 拆解参数</div>
+              <div class="node-sub">读懂询价 · 提取字段</div>
             </div>
-            <div class="node-badge">只负责听懂人话</div>
+            <div class="node-badge">擅长听懂人话</div>
           </article>
 
           <div class="s2-bridge" aria-hidden="true">
@@ -731,33 +731,33 @@
             <div>
               <div class="node-kicker">DETERMINISTIC</div>
               <div class="node-name">确定性脚本</div>
-              <div class="node-sub">报价 · 汇率 · 平账校验</div>
+              <div class="node-sub">单价 · 汇率 · 箱规校验</div>
             </div>
-            <div class="node-badge">0 Token · 0 幻觉</div>
+            <div class="node-badge">可测试 · 可复现</div>
           </article>
         </div>
 
         <footer class="bottom-bar">
-          <p class="quote"><span class="q">“</span>模型理解模糊，代码守住账本。”</p>
-          <span class="mono-meta">0-TOKEN CORE</span>
+          <p class="quote"><span class="q">“</span>模型理解模糊的需求，代码守住确定的账本。”</p>
+          <span class="mono-meta">DETERMINISTIC CORE</span>
         </footer>
       </section>
 
       <!-- SLIDE 3: Rule 02 -->
       <section class="slide" data-slide="3" style="--progress: 60%;">
         <header class="top-bar">
-          <span><span class="tag">RULE 02 / 03</span> · FAIL-CLOSED GATE</span>
+          <span><span class="tag">PRINCIPLE 02 / 03</span> · 报价 → 订单</span>
           <span>03 / 05</span>
         </header>
 
-        <h2 class="headline">高危写回，默认关门<span class="mono-sub">Fail-Closed</span></h2>
+        <h2 class="headline">转订单前，先预览、再确认<span class="mono-sub">Fail-Closed</span></h2>
 
         <div class="s3-stage">
           <svg class="s3-svg" viewBox="0 0 1688 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fail-Closed 两段式门禁图">
             <!-- 1. Preview -->
             <rect x="0" y="52" width="352" height="164" rx="20" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2" />
             <text x="40" y="106" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="24" font-weight="700">01 · DRY-RUN</text>
-            <text x="40" y="168" fill="var(--ink)" font-family="var(--font-sans)" font-size="40" font-weight="800">变更预览</text>
+            <text x="40" y="168" fill="var(--ink)" font-family="var(--font-sans)" font-size="40" font-weight="800">订单预览</text>
 
             <line x1="358" y1="134" x2="434" y2="134" stroke="var(--ink-muted)" stroke-width="4" stroke-linecap="round" />
             <polyline points="420,120 440,134 420,148" stroke="var(--ink-muted)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
@@ -765,7 +765,7 @@
             <!-- 2. Code Gate -->
             <rect x="446" y="52" width="352" height="164" rx="20" fill="var(--surface)" stroke="var(--accent-border)" stroke-width="2.5" />
             <text x="486" y="106" fill="var(--accent)" font-family="var(--font-mono)" font-size="24" font-weight="700">02 · CODE GATE</text>
-            <text x="486" y="168" fill="var(--ink)" font-family="var(--font-sans)" font-size="40" font-weight="800">代码硬预检</text>
+            <text x="486" y="168" fill="var(--ink)" font-family="var(--font-sans)" font-size="40" font-weight="800">代码预检</text>
 
             <line x1="804" y1="134" x2="880" y2="134" stroke="var(--ok)" stroke-width="4" stroke-linecap="round" />
             <polyline points="866,120 886,134 866,148" stroke="var(--ok)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
@@ -773,7 +773,7 @@
             <!-- 3. Human Approval -->
             <rect x="892" y="52" width="352" height="164" rx="20" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2" />
             <text x="932" y="106" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="24" font-weight="700">03 · APPROVAL</text>
-            <text x="932" y="168" fill="var(--ink)" font-family="var(--font-sans)" font-size="40" font-weight="800">人工放行</text>
+            <text x="932" y="168" fill="var(--ink)" font-family="var(--font-sans)" font-size="40" font-weight="800">人工确认</text>
 
             <line x1="1250" y1="134" x2="1326" y2="134" stroke="var(--ok)" stroke-width="4" stroke-linecap="round" />
             <polyline points="1312,120 1332,134 1312,148" stroke="var(--ok)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
@@ -781,7 +781,7 @@
             <!-- 4. Safe Commit -->
             <rect x="1338" y="52" width="350" height="164" rx="20" fill="var(--ok-soft)" stroke="var(--ok-border)" stroke-width="2.5" />
             <text x="1378" y="106" fill="var(--ok)" font-family="var(--font-mono)" font-size="24" font-weight="700">COMMIT</text>
-            <text x="1378" y="168" fill="var(--ink)" font-family="var(--font-sans)" font-size="40" font-weight="800">安全写回</text>
+            <text x="1378" y="168" fill="var(--ink)" font-family="var(--font-sans)" font-size="40" font-weight="800">写入订单</text>
 
             <!-- Fail-Closed drop branches -->
             <path d="M 622 220 L 622 332" stroke="var(--accent)" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round" />
@@ -794,12 +794,12 @@
 
             <!-- Fail-Closed Lock Box -->
             <rect x="446" y="352" width="798" height="114" rx="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5" />
-            <text x="845" y="422" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="36" font-weight="800">×  FAIL-CLOSED · 默认锁门</text>
+            <text x="845" y="422" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="36" font-weight="800">×  FAIL-CLOSED · 停下交人</text>
           </svg>
         </div>
 
         <footer class="bottom-bar">
-          <p class="quote"><span class="q">“</span>宁可等十秒，绝不写脏一条数据。”</p>
+          <p class="quote"><span class="q">“</span>宁可停下等一等，也别悄悄写错一条数据。”</p>
           <span class="mono-meta">CODE GATE &gt; PROMPT</span>
         </footer>
       </section>
@@ -807,7 +807,7 @@
       <!-- SLIDE 4: Rule 03 -->
       <section class="slide" data-slide="4" style="--progress: 80%;">
         <header class="top-bar">
-          <span><span class="tag">RULE 03 / 03</span> · INDEPENDENT VERIFIER</span>
+          <span><span class="tag">PRINCIPLE 03 / 03</span> · 改规则 → 验收</span>
           <span>04 / 05</span>
         </header>
 
@@ -819,7 +819,7 @@
               <div class="tier-code">L1</div>
               <h3 class="tier-title">确定性机验</h3>
             </div>
-            <p class="tier-desc">类型 · Lint · 单测<br />能机验绝不靠嘴聊</p>
+            <p class="tier-desc">类型 · Lint · 单测<br />机器能判的先判</p>
           </article>
 
           <div class="tier-arrow" aria-hidden="true">
@@ -833,7 +833,7 @@
               <div class="tier-code">L2</div>
               <h3 class="tier-title">独立干净验收</h3>
             </div>
-            <p class="tier-desc">干净上下文 · 只读审查<br />切断开发“自我说服”</p>
+            <p class="tier-desc">干净上下文 · 只读审查<br />避免“自我说服”</p>
           </article>
 
           <div class="tier-arrow" aria-hidden="true">
@@ -845,15 +845,15 @@
           <article class="tier-box fuse">
             <div>
               <div class="tier-code">FUSE</div>
-              <h3 class="tier-title">硬 2 轮熔断</h3>
+              <h3 class="tier-title">两轮就停</h3>
             </div>
-            <p class="tier-desc">仅拦 P0 / P1<br />两轮未绿立刻交人</p>
+            <p class="tier-desc">只拦 P0 / P1<br />两轮未过交给人</p>
           </article>
         </div>
 
         <footer class="bottom-bar">
-          <p class="quote"><span class="q">“</span>不让选手兼裁判，给自动修复装刹车片。”</p>
-          <span class="mono-pill">OSS · l2-verifier</span>
+          <p class="quote"><span class="q">“</span>别让选手兼裁判，给自动修复留个刹车。”</p>
+          <span class="mono-pill">个人经验 · l2-verifier</span>
         </footer>
       </section>
 
@@ -881,11 +881,11 @@
             <div class="split-box cloud">
               <div class="split-kicker">CLOUD COMPUTER · Grok Bot</div>
               <div class="split-title">云端常驻</div>
-              <div class="split-line">7×24 巡检 · 跨平台自动化 · 多 Bot 协同</div>
+              <div class="split-line">7×24 值守 · 跨平台跟进 · 草稿与提醒</div>
             </div>
           </div>
 
-          <aside class="s5-qr-card" aria-label="扫码查看首屏置顶全文与开源项目">
+          <aside class="s5-qr-card" aria-label="扫码访问个人主页">
             <div class="qr-white" title="https://gengu312.github.io">
               <svg viewBox="-3 -3 35 35" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR Code for https://gengu312.github.io">
                 <rect x="-3" y="-3" width="35" height="35" fill="#ffffff" />
@@ -893,15 +893,15 @@
               </svg>
             </div>
             <div>
-              <div class="qr-label">扫码看首屏置顶全文</div>
+              <div class="qr-label">笔记 · 开源 · 联系方式</div>
               <div class="qr-domain">gengu312.github.io</div>
-              <div class="qr-handles">GitHub @gengu312 · X @gengu_312</div>
+              <div class="qr-handles">会后欢迎来聊你的切分方式</div>
             </div>
           </aside>
         </div>
 
         <footer class="bottom-bar">
-          <div class="s1-foot-author">Ziheng Guo · Ethan <span>Ningbo · 茶歇场边见</span></div>
+          <div class="s1-foot-author">Ziheng Guo · Ethan <span>Ningbo · 会后场边见</span></div>
           <span class="mono-meta">THANK YOU</span>
         </footer>
       </section>

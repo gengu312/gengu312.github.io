@@ -64,8 +64,8 @@ export const SITE = {
       en: 'AI Agent Engineer & Forward Deployed Engineering (FDE) Practitioner',
     },
     lead: {
-      zh: '专注确定性 Harness 护栏、Fail-Closed 审批边界与 Local-First 工具。把 AI Agent 从演示原型推进到制造、外贸与日常工作流里的可靠交付。',
-      en: 'Focused on deterministic harnesses, fail-closed write boundaries, and local-first tools — turning AI Agent prototypes into dependable systems for frontline operations and daily workflows.',
+      zh: '我在宁波做制造与外贸一线的 AI Agent 工程（FDE），也维护 Local-First 开源工具。我关心的是，怎样让 Agent 算对报价、写准订单，在信息不足时停下来。',
+      en: 'I build AI agents for manufacturing and trade in Ningbo and maintain local-first open-source tools. My focus is helping agents calculate quotes, record orders accurately, and stop when information is missing.',
     },
     primaryCta: {
       zh: '精选作品',
@@ -80,12 +80,12 @@ export const SITE = {
       en: 'Collaborate',
     },
     talkNoticeLabel: {
-      zh: '2026.12.20 · Grok Bot Meetup Ningbo 分享全文',
+      zh: '2026.12.20 · Grok Bot Meetup Ningbo 工程笔记',
       en: '2026.12.20 · Grok Bot Meetup Ningbo Note',
     },
     talkNoticeTitle: {
-      zh: '《从本地优先到云端常驻：把 AI Agent 放进制造与外贸一线的 3 条 Harness 铁律》',
-      en: 'From Local-First to Cloud-Resident: 3 Harness Rules for Production AI Agents',
+      zh: '《从本地优先到云端常驻：把 AI Agent 放进制造与外贸一线的 3 条 Harness 原则》',
+      en: 'From Local-First to Cloud-Resident: 3 Harness Principles for Frontline AI Agents',
     },
   },
   nav: [
@@ -101,8 +101,8 @@ export const SITE = {
       en: 'What I Work On & How We Can Collaborate',
     },
     intro: {
-      zh: '开放合作（Open to Collaborations）：覆盖大/中/小企业一线 AI Agent 落地与 FDE 工程交付，也欢迎技术同行、朋友与个人团队就轻量工具、架构复盘或确定性工作流展开合作。',
-      en: 'Open to Collaborations: working across enterprise frontline AI deployment (FDE) as well as selective lightweight engineering builds, architecture reviews, and technical advisory with peers and founders.',
+      zh: '日常工作是一线 AI Agent 落地；个人时间做开源与工作流实验。欢迎同行就开源项目、Agent 工作流与工程护栏交流，或做轻量协作。',
+      en: 'Day job: frontline AI Agent deployment. Personal time: open source and workflow experiments. Happy to compare notes on open-source projects, agent workflows, and engineering guardrails, or to collaborate on small builds.',
     },
     pillars: [
       {
@@ -113,12 +113,12 @@ export const SITE = {
           en: 'Frontline Enterprise AI Deployment (FDE)',
         },
         description: {
-          zh: '深入真实业务流程做现场诊断、工作流拆解与 PoC 验证，打通现有业务系统与数据边界，不交付停留在幻灯片上的概念 Demo。',
-          en: 'From on-site workflow discovery and rapid PoC validation to production integration with existing systems — anchored on measurable operational outcomes rather than slideware demos.',
+          zh: '从真实业务流程出发拆解工作流、做小步验证，再接入现有系统；比起演示效果，更在意上线后能不能稳定用下去。',
+          en: 'Start from real workflows, validate in small steps, then integrate with existing systems — caring more about day-to-day reliability after launch than demo polish.',
         },
         deliverables: {
-          zh: '业务诊断 · PoC 验证 · 系统集成与上线交付',
-          en: 'Discovery · PoC Validation · Production Integration',
+          zh: '工作流拆解 · 小步验证 · 系统集成',
+          en: 'Workflow Mapping · Small-Step Validation · Integration',
         },
       },
       {
@@ -129,28 +129,28 @@ export const SITE = {
           en: 'Deterministic Harnesses & Guardrails',
         },
         description: {
-          zh: '把高频算术、汇率与单据校验下沉为 0-Token 确定性脚本；为高危写回建立代码级 Fail-Closed 两段式门禁，并以独立验收加硬 2 轮熔断兜底。',
-          en: 'Sink arithmetic and strict business rules into 0-token scripts, enforce code-level fail-closed two-phase writes for sensitive mutations, and verify changes with clean-context checks and hard 2-round fuses.',
+          zh: '把算术、汇率与单据校验交给确定性脚本；高风险写回先预览、再确认，信息不全就停下；改动用独立上下文验收，修不好两轮就交给人判断。',
+          en: 'Hand arithmetic, FX, and document checks to deterministic scripts; preview before high-risk writes and stop when information is incomplete; review changes in a clean context and escalate to a human after two failed rounds.',
         },
         deliverables: {
-          zh: '0-Token 规则脚本 · Fail-Closed 审批 · 分层验收协议',
-          en: '0-Token Scripts · Fail-Closed Gates · Tiered Verification',
+          zh: '确定性脚本 · 写回前确认 · 独立验收',
+          en: 'Deterministic Scripts · Confirm Before Write · Independent Review',
         },
       },
       {
         index: '03',
-        eyebrow: 'LOCAL-FIRST · CUSTOM BUILD',
+        eyebrow: 'LOCAL-FIRST · OPEN SOURCE',
         title: {
-          zh: 'Local-First 工具与定制工程协作',
-          en: 'Local-First Tools & Custom Engineering',
+          zh: 'Local-First 开源工具',
+          en: 'Local-First Open-Source Tools',
         },
         description: {
-          zh: '设计数据留存本地、无厂商锁定的 Markdown 上下文体系、确定性 CLI、Agent Skills 与端侧原生工具，兼顾企业内部效率工具与个人/朋友轻量项目协作。',
-          en: 'Build zero-lock-in Markdown context systems, deterministic CLIs, Agent skills, and native on-device utilities — serving both internal enterprise teams and lightweight peer collaborations.',
+          zh: '做数据留在本地、不绑定厂商的 Markdown 上下文体系、确定性 CLI、Agent Skills 与端侧原生工具，以开源形式分享。',
+          en: 'Build plain-Markdown context systems, deterministic CLIs, Agent skills, and on-device utilities that keep data local and avoid vendor lock-in — shared as open source.',
         },
         deliverables: {
-          zh: 'Agent Skills · 本地 CLI / 桌面工具 · 架构咨询',
-          en: 'Agent Skills · Local CLIs & Native Apps · Advisory',
+          zh: 'Agent Skills · 本地 CLI · 桌面工具',
+          en: 'Agent Skills · Local CLIs · Native Apps',
         },
       },
     ] as FocusPillar[],
@@ -176,7 +176,7 @@ export const SITE = {
           en: 'Tiered Independent Verification & Hard 2-Round Fuse',
         },
         description: {
-          zh: '解决复杂 Agent 工程中最常见的两类失控：同上下文“自我说服”放行，以及自动修复死循环空转。坚持先机验、后对抗，高危改动拉干净独立上下文验收，只拦截 P0/P1，两轮未绿即刻熔断交人裁决。',
+          zh: '针对 Agent 工程里常见的两类失控：同上下文“自我说服”放行，以及自动修复反复空转。先跑机器检查，再对高风险改动做干净上下文的独立验收；只拦 P0/P1，两轮仍未通过就停下交人判断（来自个人工作流的经验做法）。',
           en: 'Addresses two core failure modes in autonomous coding workflows: same-context self-persuasion and runaway retry loops. Runs deterministic L1 checks before clean-context L2 browser fuzzing or heterogeneous read-only diff review, blocking only on P0/P1 with a hard 2-round circuit breaker.',
         },
         highlights: [
@@ -288,8 +288,8 @@ export const SITE = {
           en: 'Three-Layer Guardrail Architecture for Quoting, Document QA & Master-Data Writes',
         },
         description: {
-          zh: '从宁波制造与外贸一线真实交付中抽象出的通用工程骨架（不含任何具体企业或敏感数据）：将系统严格拆分为「LLM 模糊意图解析层 → 0-Token 确定性核算与规则层 → 代码级 Fail-Closed 两段式写回门禁」，并辅以独立上下文验收与完整审计追踪，确保换模型不丢底线、出异常默认锁门。',
-          en: 'A vendor-neutral, fully anonymized blueprint distilled from frontline manufacturing and foreign trade deployments: strictly separates (1) LLM fuzzy intent parsing, (2) 0-token deterministic pricing/validation scripts, and (3) code-level fail-closed two-phase write gates with full audit trails — ensuring model swaps never compromise operational invariants.',
+          zh: '一份通用、已脱敏的工程骨架（不含任何具体企业或业务数据）：把系统拆成「LLM 理解意图 → 确定性脚本核算与校验 → 写回前预览与确认」三层，配合独立验收与操作留痕，让换模型时核心规则不跟着漂移，出异常时默认先停。',
+          en: 'A generic, anonymized blueprint (no company or business data): split the system into (1) LLM intent parsing, (2) deterministic scripts for pricing and validation, and (3) preview-and-confirm before writes, plus independent review and audit trails — so core rules stay put when models change, and anomalies stop the flow by default.',
         },
         highlights: [
           { zh: '意图理解与确定性账本彻底解耦', en: 'Strict separation between fuzzy intent and deterministic ledgers' },
@@ -330,12 +330,12 @@ export const SITE = {
         en: 'I am Ziheng Guo (Ethan), an AI Agent engineer and Forward Deployed Engineering practitioner based in Ningbo, China. Working daily with Python, TypeScript, Swift, and Java, I focus on systems that establish hard engineering boundaries before chasing autonomy.',
       },
       {
-        zh: '目前在宁波夕昱科技（NOXDI）从事一线制造与外贸方向的 AI Agent 落地工程，负责从业务现场诊断、确定性规则抽象到系统集成上线的端到端交付。工作之外，长期维护本地优先（Local-First）开源项目与 Agent Harness 规范。',
-        en: 'I currently work on frontline AI Agent deployment for manufacturing and foreign trade operations at NOXDI (Ningbo), covering on-site discovery, deterministic workflow design, and production system integration. Outside work, I maintain local-first tools and open-source Agent harness workflows.',
+        zh: '工作之外，长期维护本地优先（Local-First）开源项目与个人 Agent 工作流。',
+        en: 'Outside work, I maintain local-first open-source tools and personal agent workflows.',
       },
       {
-        zh: '保持开放合作心态：无论是大/中/小企业的 AI 一线落地、FDE 试点与工程护栏建设，还是同行、朋友与个人团队的轻量项目协作与技术咨询，都欢迎直接联系交流。',
-        en: 'Open to Collaborations — whether exploring enterprise AI deployment, FDE pilots, and production harness architecture, or collaborating with peers and founders on focused engineering builds and technical advisory.',
+        zh: '这个站点只代表我个人：开源项目、工程笔记和工作流实验。',
+        en: 'This site represents me personally: open-source projects, engineering notes, and workflow experiments.',
       },
     ],
     stackLabel: {
@@ -345,9 +345,28 @@ export const SITE = {
     stackLine:
       'Python · TypeScript · Swift · Java · Astro / React · Agent Harness & MCP · Local-First CLI · Apple Silicon MLX',
     contactNote: {
-      zh: '欢迎通过邮件联系合作或技术交流；如果在宁波线下技术活动偶遇，也欢迎茶歇直接聊。',
-      en: 'Feel free to reach out via email for collaborations or engineering discussions — or say hello in person at local meetups in Ningbo.',
+      zh: '邮件或 X 都可以；在宁波线下活动遇到，也欢迎直接聊。',
+      en: 'Email or X both work — or say hello in person at meetups in Ningbo.',
     },
+    collabLabel: {
+      zh: '可以聊什么',
+      en: 'What We Can Talk About',
+    },
+    collabItems: [
+      {
+        zh: '个人开源项目：使用反馈、Issue 与 PR',
+        en: 'My open-source projects: feedback, issues, and PRs',
+      },
+      {
+        zh: 'Agent 工作流与工程护栏的技术交流，或小范围轻量协作',
+        en: 'Agent workflows and guardrails: technical exchange or small collaborations',
+      },
+    ],
+    teamNote: {
+      zh: '企业 AI 落地合作，可引荐给我所在的团队 NOXDI',
+      en: 'For enterprise AI deployment, I can introduce you to my team at NOXDI',
+    },
+    teamUrl: 'https://www.noxdi.ai/',
     copyLabel: {
       zh: '复制邮箱',
       en: 'Copy',

@@ -25,79 +25,79 @@ export const FEATURED_ESSAY = {
   href: '/notes/three-harness-rules/',
   date: '2026-12-20',
   event: {
-    zh: 'Grok Bot Meetup Ningbo · 现场分享整理版',
-    en: 'Grok Bot Meetup Ningbo · Extended Talk Note',
+    zh: 'Grok Bot Meetup Ningbo · 工程笔记',
+    en: 'Grok Bot Meetup Ningbo · Engineering Note',
   },
   readTime: {
     zh: '阅读约 6 分钟',
     en: '6 min read',
   },
   title: {
-    zh: '从本地优先到云端常驻：把 AI Agent 放进制造与外贸一线的 3 条 Harness 铁律',
-    en: 'From Local-First to Cloud-Resident: 3 Harness Rules for Deploying AI Agents in Frontline Manufacturing & Trade',
+    zh: '从本地优先到云端常驻：把 AI Agent 放进制造与外贸一线的 3 条 Harness 原则',
+    en: 'From Local-First to Cloud-Resident: 3 Harness Principles for Frontline AI Agents in Manufacturing & Trade',
   },
   summary: {
-    zh: '做 Demo 卷的是模型有多聪明；但进到制造和外贸一线，老板和工程师真正担心的，是算错账、写乱库，出事没人兜底。不管 Agent 跑在家里常开的 Mac mini 还是云端常驻电脑，决定它能不能真正上岗的，是外面那层确定性 Harness 工程护栏。',
-    en: 'Demos compete on how clever a model looks; frontline manufacturing and trade operations worry about miscalculated quotes, corrupted ledgers, and silent failures with no fallback. Whether an Agent runs on a local Mac mini or a 24/7 cloud computer, what determines production readiness is the deterministic Harness wrapped around it.',
+    zh: '做 Demo 比的是模型有多聪明；进到制造和外贸一线，大家更担心的是算错账、写乱库，出了问题没人兜底。以一张从询价到下单的报价单为线索，我想分享 3 条个人实践中的 Harness（工程护栏）原则——不管 Agent 跑在本地 Mac mini 还是云端常驻电脑，它们都适用。',
+    en: 'Demos compete on how clever a model looks; frontline manufacturing and trade teams worry more about wrong numbers, messy records, and nobody catching the failure. Following one generic quote-to-order flow, here are three Harness (engineering guardrail) principles from my own practice — they apply whether the Agent runs on a local Mac mini or a 24/7 cloud computer.',
   },
   keyTakeaways: [
     {
-      zh: '铁律 01：算术与高频确定性规则下沉为 0-Token 脚本',
-      en: 'Rule 01: Sink arithmetic and rigid business rules into 0-token deterministic scripts',
+      zh: '原则 01：报价里的算术与规则，交给确定性脚本',
+      en: 'Principle 01: Hand quote arithmetic and rules to deterministic scripts',
     },
     {
-      zh: '铁律 02：高危写回两段式，代码级 Fail-Closed 默认锁门',
-      en: 'Rule 02: Enforce two-phase writes with code-level Fail-Closed approval gates',
+      zh: '原则 02：转订单前先预览、再确认，信息不全就停（Fail-Closed）',
+      en: 'Principle 02: Preview and confirm before turning a quote into an order; stop when unsure (Fail-Closed)',
     },
     {
-      zh: '铁律 03：干活的模型不验收自己，独立上下文验收 + 硬 2 轮熔断',
-      en: 'Rule 03: Never let the builder grade its own work — clean-context verification + hard 2-round fuse',
+      zh: '原则 03：干活的模型不验收自己；我的习惯是独立验收、两轮不过就交人',
+      en: 'Principle 03: The builder should not grade its own work — my habit is independent review and a two-round stop',
     },
   ],
   introParagraphs: [
     {
-      zh: '今天很多讨论都在聚焦云端常驻 Agent——给模型一台 7×24 小时在线的电脑，让它跨平台替人巡检、收发信息、自动执行任务。我本人长期是重度 Local-First 实践者，平时把个人上下文和核心脚本留在本地 Mac mini 节点上运行；而在宁波一线帮制造与外贸团队落地 AI Agent 的过程中，我们反复确认了一件与“本地还是云端”无关的底层事实：',
-      en: 'Much of today’s conversation centers on cloud-resident Agents — giving a model a 24/7 remote computer to monitor channels, coordinate workflows, and execute tasks autonomously. Personally, I have long been a Local-First builder running personal context and deterministic workflows on a local Mac mini. Yet through frontline AI Agent deployments for manufacturing and foreign trade teams in Ningbo, one invariant keeps surfacing regardless of where the Agent runs:',
+      zh: '今天很多讨论都在聚焦云端常驻 Agent——给模型一台 7×24 小时在线的电脑，让它跨平台替人巡检、收发信息、自动执行任务。我本人长期是重度 Local-First 实践者，平时把个人上下文和核心脚本留在本地 Mac mini 节点上运行；而在宁波做制造与外贸方向的 AI Agent 落地时，我反复感受到一件和“本地还是云端”关系不大的事：',
+      en: 'Much of today’s conversation centers on cloud-resident Agents — giving a model a 24/7 remote computer to monitor channels, coordinate workflows, and execute tasks autonomously. Personally, I have long been a Local-First builder running personal context and deterministic workflows on a local Mac mini. Yet working on AI Agent deployments for manufacturing and trade workflows in Ningbo, one thing keeps coming up regardless of where the Agent runs:',
     },
     {
-      zh: '在展示间里做 Demo，比拼的是模型够不够聪明、回复够不够惊艳；但真正进到工厂与外贸一线，业务负责人和工程团队最担心的从来不是“模型文采好不好”，而是——算错一笔报价、写脏一条单据、发错一份对外确认，省下来的十天效率瞬间清零，而且出事没人兜底。',
-      en: 'In a demo room, teams compete on how impressive a model sounds. On the factory floor or an export desk, owners and engineers rarely worry about eloquence. Their real fear is concrete: a miscalculated quote, a corrupted ERP record, or an unintended external confirmation that wipes out ten days of saved effort with no clear accountability.',
+      zh: '在展示间里做 Demo，比的是模型够不够聪明；但在工厂与外贸一线，大家更在意的往往不是“回答漂不漂亮”，而是——一张报价算错了单价，一份订单写错了数量，一封确认发给了不该发的人。省下来的时间，可能一次出错就抵消了。',
+      en: 'In a demo room, teams compete on how impressive a model sounds. On a factory floor or an export desk, people care less about eloquence and more about concrete mistakes: a wrong unit price on a quote, a wrong quantity on an order, a confirmation sent to the wrong person. One such mistake can cancel out the time an Agent saved.',
     },
     {
-      zh: '模型能力决定上限，但决定一个 Agent 能不能真正“上岗”的，是包在模型外面的那层 Harness（工程护栏）。以下是在真实一线交付里踩坑沉淀下来的 3 条硬原则。',
-      en: 'Model intelligence sets the ceiling, but what determines whether an Agent can actually hold a production job is the Harness wrapped around it. Below are three hard-won engineering rules distilled from frontline delivery.',
+      zh: '模型能力决定上限，而 Agent 能不能放心“上岗”，很大程度取决于包在模型外面的那层 Harness（工程护栏）。下面用一个泛化的例子串起来：客户发来一段询价，Agent 生成报价，客户确认后转成订单。围绕这条链路，是我目前觉得最有用的 3 条原则。',
+      en: 'Model capability sets the ceiling; whether an Agent can be trusted on the job depends largely on the Harness wrapped around it. I will use one generic example throughout: a customer sends an inquiry, the Agent drafts a quote, and once confirmed it becomes an order. Along that flow, these are the three principles I currently find most useful.',
     },
   ],
   sections: [
     {
       id: 'rule-01',
-      eyebrow: 'RULE 01 / 03 · DETERMINISTIC CORE',
+      eyebrow: 'PRINCIPLE 01 / 03 · DETERMINISTIC CORE',
       heading: {
-        zh: '铁律一：算术与高频确定性规则，坚决不交给大模型，下沉成 0-Token 脚本',
-        en: 'Rule 01: Keep Arithmetic and Rigid Business Rules Out of the LLM — Sink Them into 0-Token Scripts',
+        zh: '原则一：报价里的算术与规则，交给确定性脚本',
+        en: 'Principle 01: Hand Quote Arithmetic and Rules to Deterministic Scripts',
       },
       paragraphs: [
         {
-          zh: '外贸与制造业务里充斥着规则刚性极高的工作：阶梯报价核算、汇率与税费换算、箱规体积与毛净重折算、SKU 编码与单据字段完整性校验。这类任务没有任何“创意空间”——对就是对，差一个小数点就是真金白银的损失。',
-          en: 'Manufacturing and foreign trade workflows are dense with zero-tolerance rules: tiered quoting, FX and tax conversions, carton volume and gross/net weight calculations, SKU format validation, and mandatory document field checks. These tasks have no room for probabilistic creativity — a single decimal slip translates directly into financial loss.',
+          zh: '回到报价这个例子：一段询价里可能有数量、规格、币种和交期，生成报价时要做阶梯价、汇率换算、箱规与重量折算、字段完整性校验。这些步骤规则明确，答案只有对和错，差一个小数点就是实际损失。',
+          en: 'Back to the quote example: an inquiry may include quantity, specs, currency, and delivery date. Producing the quote means tiered pricing, FX conversion, carton and weight calculations, and required-field checks. These steps have clear rules and a right answer — one decimal slip is a real loss.',
         },
         {
-          zh: '把这些规则塞进系统提示词（System Prompt）让大模型靠概率“心算”，不仅消耗 Token、拉高延迟，更会在上下文变长、多币种混排或表格列序微调时偶发幻觉。更稳妥的工程分工是彻底解耦：大模型只负责听懂非结构化人话、拆解业务意图、提取并拼装结构化参数；一旦进入计算、查表与校验环节，一律调用本地或服务端确定性脚本执行。',
-          en: 'Stuffing those formulas into a System Prompt and hoping an LLM does reliable mental math wastes tokens, adds latency, and inevitably hallucinates under long contexts or shifted table columns. The dependable engineering boundary is strict separation: let the LLM parse unstructured human intent and assemble structured parameters, then hand every calculation, lookup, and validation to deterministic code.',
+          zh: '把这些规则写进提示词、让大模型“心算”，会多耗 Token、拉高延迟，也更容易在上下文变长、多币种混排或表格列序变化时出错。我更倾向的分工是：大模型负责读懂询价、提取字段、拼成结构化参数；计算、查表与校验交给确定性脚本。',
+          en: 'Putting those rules into a prompt and asking the model to do mental math costs tokens and latency, and becomes error-prone with long contexts, mixed currencies, or shifted table columns. The split I prefer: the LLM reads the inquiry, extracts fields, and builds structured parameters; calculation, lookup, and validation go to deterministic scripts.',
         },
       ],
       bullets: [
         {
-          zh: '同一输入 100% 可复现，回归测试可以像传统后端一样用单元测试钉死；',
-          en: '100% reproducible outputs for identical inputs, testable with standard unit and property tests;',
+          zh: '同样的输入得到同样的结果，可以像普通后端一样写单元测试；',
+          en: 'Same input, same output — testable with ordinary unit and property tests;',
         },
         {
-          zh: 'Token 消耗、推理延迟与算术幻觉同步归零；',
-          en: 'Zero token overhead, near-zero execution latency, and zero arithmetic hallucination;',
+          zh: '计算这一步不消耗 Token，速度快，也不依赖模型“算对”；',
+          en: 'The calculation step costs no tokens, runs fast, and does not depend on the model getting the math right;',
         },
         {
-          zh: '底层模型更换或升级时，核心业务账本逻辑不受提示词漂移影响。',
-          en: 'Upgrading or swapping the underlying model never introduces prompt-drift regressions into core ledgers.',
+          zh: '换模型或升级模型时，报价规则本身不跟着漂移。',
+          en: 'Swapping or upgrading the model does not move the pricing rules themselves.',
         },
       ],
       diagram: {
@@ -115,7 +115,7 @@ export const FEATURED_ESSAY = {
                ▼
 ┌──────────────────────────────┐
 │  确定性脚本（守住确定账本）    │  报价 / 汇率 / 单位换算 / 单据规则校验
-└──────────────────────────────┘  [ 0 Token · 0 幻觉 · 100% 可复现 ]`,
+└──────────────────────────────┘  [ 不耗 Token · 可测试 · 可复现 ]`,
         en: `Natural Language / Unstructured Sheets / Email Attachments
         │
         ▼
@@ -126,28 +126,28 @@ export const FEATURED_ESSAY = {
                     ▼
 ┌────────────────────────────────────────┐
 │  Deterministic Scripts (Fixed Ledger)  │  Pricing / FX / Units / Document Invariants
-└────────────────────────────────────────┘  [ 0 Tokens · 0 Hallucination · 100% Reproducible ]`,
+└────────────────────────────────────────┘  [ No Tokens · Testable · Reproducible ]`,
       },
       quote: {
-        zh: '“大模型负责理解模糊的世界，代码负责守住确定的账本。”',
+        zh: '“模型理解模糊的需求，代码守住确定的账本。”',
         en: '“Let LLMs interpret the fuzzy world; let deterministic code guard the ledger.”',
       },
     },
     {
       id: 'rule-02',
-      eyebrow: 'RULE 02 / 03 · FAIL-CLOSED GATE',
+      eyebrow: 'PRINCIPLE 02 / 03 · FAIL-CLOSED GATE',
       heading: {
-        zh: '铁律二：高危写回走两段式，代码级默认关门（Fail-Closed）',
-        en: 'Rule 02: Enforce Two-Phase High-Risk Writes with Code-Level Fail-Closed Gates',
+        zh: '原则二：转订单前先预览、再确认，信息不全就停（Fail-Closed）',
+        en: 'Principle 02: Preview and Confirm Before a Quote Becomes an Order — Stop When Unsure (Fail-Closed)',
       },
       paragraphs: [
         {
-          zh: '当 Agent 开始接入 ERP、订单库、报价单发送或关键状态流转，靠在 Prompt 里反复叮嘱“请务必谨慎核对，未经确认不要提交”，在工程上等同于祈祷。只要运行轮次足够多，模型终究会在某个边界场景下越权直写。',
-          en: 'Once an Agent touches ERP records, order tables, external quote dispatch, or critical state transitions, writing “please double-check carefully before submitting” in the prompt is engineering wishful thinking. Over enough runs, an autonomous loop will eventually bypass soft instructions.',
+          zh: '报价被客户确认后，下一步是写入订单、对外发送确认。到了这一步，只在提示词里写“请谨慎核对，未经确认不要提交”是不够的——运行次数一多，总有边界情况会绕过软性约束。',
+          en: 'Once the customer accepts the quote, the next step writes an order and sends a confirmation. At that point, a prompt saying “please double-check before submitting” is not enough — over enough runs, some edge case will slip past soft instructions.',
         },
         {
-          zh: '所有会产生外部副作用或修改主数据的写回操作，必须在代码层强制拆成两段式流水线：第一步仅允许生成结构化变更预览（Diff）与前置预检清单，完全无副作用；第二步必须携带校验通过后的确认令牌或人工审批回执，才开放真正写回。只要出现必填字段缺失、上游超时、主数据冲突或语义歧义，门禁代码默认锁门（Fail-Closed），绝不猜着往下填。',
-          en: 'Every action with external side effects or master-data mutations must be split into two code-enforced phases: Phase 1 produces a side-effect-free structured change preview (diff) and preflight checklist; Phase 2 executes the write only with a validated approval token or explicit human confirmation. On any missing required field, upstream timeout, conflict, or ambiguity, the gate defaults to locked (Fail-Closed) rather than guessing.',
+          zh: '我的做法是在代码层把写回拆成两步：第一步只生成订单预览和检查清单，没有任何副作用；第二步拿到人工确认（或校验通过的确认令牌）后才真正写入。遇到必填字段缺失、上游超时、数据冲突或语义不清时，默认停下来交给人（Fail-Closed），而不是猜着往下填。',
+          en: 'My approach is to split the write into two code-enforced steps: step one only produces an order preview and checklist, with no side effects; step two writes only after human confirmation (or a validated approval token). On missing fields, upstream timeouts, conflicts, or ambiguity, the default is to stop and hand off to a person (Fail-Closed) rather than guess.',
         },
       ],
       diagram: {
@@ -169,16 +169,16 @@ export const FEATURED_ESSAY = {
                       (Abort write · Preserve context · Escalate)`,
       },
       quote: {
-        zh: '“宁可停下来等十秒，也绝不悄悄写脏一条数据。”',
-        en: '“Better to pause ten seconds for approval than silently corrupt a single record.”',
+        zh: '“宁可停下来等一等，也别悄悄写错一条数据。”',
+        en: '“Better to pause for a moment than to silently write a wrong record.”',
       },
     },
     {
       id: 'rule-03',
-      eyebrow: 'RULE 03 / 03 · INDEPENDENT VERIFICATION',
+      eyebrow: 'PRINCIPLE 03 / 03 · INDEPENDENT VERIFICATION',
       heading: {
-        zh: '铁律三：干活的模型绝不验收自己——分层独立验收 + 硬 2 轮熔断',
-        en: 'Rule 03: Never Let the Builder Grade Its Own Work — Tiered Verification & Hard 2-Round Fuse',
+        zh: '原则三：干活的模型不验收自己——我的独立验收与两轮停止习惯',
+        en: 'Principle 03: The Builder Should Not Grade Its Own Work — My Habit of Independent Review and a Two-Round Stop',
       },
       paragraphs: [
         {
@@ -186,27 +186,27 @@ export const FEATURED_ESSAY = {
           en: 'Whether an Agent writes production code or runs multi-step automation, two failure modes sit at opposite extremes. On one end is same-context self-review: because the model’s own justification is still in context, it tends to rationalize its mistakes and rubber-stamp the output. On the other end is an unbounded auto-fix loop: when hitting an ambiguous requirement or flaky dependency, a background job spins overnight, burning tokens without converging.',
         },
         {
-          zh: '我把这套团队高频使用的防坑协议抽离开源为 l2-verifier，核心只围绕三条纪律：',
-          en: 'I distilled our verification workflow into an open-source skill, l2-verifier, organized around three strict disciplines:',
+          zh: '比如让 Agent 改报价脚本的一条规则：改完自己说“已检查通过”，并不可靠。我把个人工作流里的验收习惯整理开源成了 l2-verifier，主要是三点（是经验做法，不是标准答案）：',
+          en: 'Say an Agent changes a rule in the quoting script: its own “checked, looks good” is not reliable. I packaged the review habit from my personal workflow as an open-source skill, l2-verifier. It comes down to three points (a working habit, not a standard):',
         },
       ],
       bullets: [
         {
-          zh: '先机验、后对抗：L1 确定性门禁（类型检查、Lint、单测、契约校验）必须先全绿，机器能判定的绝不浪费模型嘴聊；',
-          en: 'Machine checks before adversarial review: L1 deterministic gates (types, lint, unit/contract tests) must pass first; never spend tokens debating what code can assert;',
+          zh: '先机器检查：类型检查、Lint、单测等 L1 检查先跑通，机器能判断的不交给模型讨论；',
+          en: 'Machine checks first: L1 checks (types, lint, unit/contract tests) pass before anything else; what code can assert is not left to model debate;',
         },
         {
-          zh: '干净独立上下文做 L2 验收：涉及核心交互、权限、资金或写回链路时，拉起不继承开发过程偏见的独立 Verifier（前端做真实浏览器探索式 Fuzz，高危后端做异构只读 Diff 审查）；',
-          en: 'Clean-context L2 verification: for critical UI flows, auth, billing, or write paths, launch an independent verifier without the builder’s reasoning history (exploratory browser testing or heterogeneous read-only diff review);',
+          zh: '干净上下文做 L2 验收：涉及核心交互、权限、资金或写回链路时，换一个不带开发过程记忆的独立 Verifier 来看（前端做真实浏览器探索测试，后端做只读 Diff 审查）；',
+          en: 'Clean-context L2 review: for critical UI flows, auth, billing, or write paths, use an independent verifier without the builder’s history (exploratory browser testing or read-only diff review);',
         },
         {
-          zh: '仅 P0/P1 阻断 + 硬 2 轮熔断：次要风格建议记录不阻断；如果修复进入第 2 轮仍未全绿，强制停机并把根因与观察证据交给人裁决，严禁无限续跑。',
-          en: 'Block only on P0/P1 + hard 2-round fuse: minor polish notes never block release; if round 2 still fails to clear P0/P1, stop immediately and hand concrete evidence to a human decision-maker.',
+          zh: '只拦 P0/P1，两轮停止：次要建议记录下来但不阻断；修到第 2 轮仍未通过，就停下来把证据交给人判断，避免自动修复一直空转。',
+          en: 'Block only on P0/P1, stop after two rounds: minor notes are recorded but do not block; if round two still fails, stop and hand the evidence to a person rather than letting auto-fix spin.',
         },
       ],
       quote: {
-        zh: '“别让选手兼裁判，也别让自动修复没有刹车片。”',
-        en: '“Don’t let the player referee the match, and never ship an auto-fix loop without brakes.”',
+        zh: '“别让选手兼裁判，也给自动修复留一个刹车。”',
+        en: '“Don’t let the player referee the match, and give auto-fix loops a brake.”',
       },
     },
   ] as EssaySection[],
@@ -263,7 +263,7 @@ export const FEATURED_ESSAY = {
     ] as BoundaryRow[],
   },
   closing: {
-    zh: '文中提到的独立验收协议 l2-verifier 与本地上下文系统 lifeos-starter 均已开源。如果你也在探索制造/外贸一线 AI Agent 落地、企业 FDE 实践，或对本地优先与云端常驻架构有不同经验，欢迎随时通过邮件或线下活动交流。',
-    en: 'Both l2-verifier and lifeos-starter are open source on GitHub. If you are working on frontline AI Agent deployments, enterprise FDE engineering, or hybrid local-first/cloud-resident architectures, feel free to write or say hello in person.',
+    zh: '文中提到的 l2-verifier 与 lifeos-starter 均已开源。以上都是个人实践中的经验，不同场景会有不同取舍；如果你对 Agent 工作流、工程护栏或本地优先与云端常驻的切分有不同经验，欢迎邮件或线下交流。',
+    en: 'Both l2-verifier and lifeos-starter are open source. These are lessons from my own practice, and different settings call for different trade-offs. If you see Agent workflows, guardrails, or the local-first/cloud split differently, I would love to compare notes by email or in person.',
   },
 } as const;

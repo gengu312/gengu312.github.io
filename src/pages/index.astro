@@ -87,6 +87,15 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
           <span class="lang-en">Read note →</span>
         </span>
       </a>
+      <div class="mt-2.5 flex justify-end">
+        <a
+          href="/slides/ningbo-2026/"
+          class="font-mono-code text-xs text-[#525252] underline decoration-[#d4d4d4] underline-offset-4 transition-colors hover:text-[#111111] hover:decoration-[#111111]"
+        >
+          <span class="lang-zh">查看 5 页演示稿 ↗</span>
+          <span class="lang-en">5-slide talk deck ↗</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -354,11 +363,18 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
             <span class="tag-pill">Local-First</span>
           </div>
 
-          <a href={FEATURED_ESSAY.href} data-preserve-lang class="btn-primary">
-            <span class="lang-zh">阅读全文</span>
-            <span class="lang-en">Read full note</span>
-            <span aria-hidden="true">→</span>
-          </a>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="/slides/ningbo-2026/" class="btn-secondary">
+              <span class="lang-zh">5 页演示稿</span>
+              <span class="lang-en">5-slide deck</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href={FEATURED_ESSAY.href} data-preserve-lang class="btn-primary">
+              <span class="lang-zh">阅读全文</span>
+              <span class="lang-en">Read full note</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </article>
     </div>
@@ -482,7 +498,38 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
               </div>
             </dl>
 
-            <p class="mt-2 border-t border-[#e5e5e5] pt-4 text-[0.84rem] leading-[1.68] text-[#525252]">
+            <div class="mt-2 border-t border-[#e5e5e5] pt-4">
+              <div class="font-mono-code text-[0.72rem] uppercase tracking-[0.06em] text-[#737373]">
+                <span class="lang-zh">{SITE.aboutSection.collabLabel.zh}</span>
+                <span class="lang-en">{SITE.aboutSection.collabLabel.en}</span>
+              </div>
+              <ul class="mt-2.5 space-y-1.5 text-[0.84rem] leading-[1.6] text-[#404040]">
+                {SITE.aboutSection.collabItems.map((item) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-[0.5rem] h-1 w-1 shrink-0 rounded-full bg-[#737373]" aria-hidden="true"></span>
+                    <span>
+                      <span class="lang-zh">{item.zh}</span>
+                      <span class="lang-en">{item.en}</span>
+                    </span>
+                  </li>
+                ))}
+                <li class="flex items-start gap-2">
+                  <span class="mt-[0.5rem] h-1 w-1 shrink-0 rounded-full bg-[#737373]" aria-hidden="true"></span>
+                  <span>
+                    <span class="lang-zh">{SITE.aboutSection.teamNote.zh}</span>
+                    <span class="lang-en">{SITE.aboutSection.teamNote.en}</span>
+                    <a
+                      href={SITE.aboutSection.teamUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ml-1 font-mono-code text-xs text-[#525252] underline decoration-[#d4d4d4] underline-offset-4 hover:text-[#111111] hover:decoration-[#111111]"
+                    >noxdi.ai ↗</a>
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <p class="mt-4 border-t border-[#e5e5e5] pt-4 text-[0.84rem] leading-[1.68] text-[#525252]">
               <span class="lang-zh">{SITE.aboutSection.contactNote.zh}</span>
               <span class="lang-en">{SITE.aboutSection.contactNote.en}</span>
             </p>
