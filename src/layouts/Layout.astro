@@ -123,29 +123,27 @@ const personSchema = JSON.stringify({
     data-desc-en={descriptionEn}
     data-email={SITE.email}
   >
-    <!-- Immersive fixed scene: calm blue glow + flowing currents across the whole site -->
+    <!-- Lightweight fixed backdrop: neutral light + one slowly drifting line field -->
     <div class="scene" aria-hidden="true">
-      <div class="glow g1"></div>
-      <div class="glow g2"></div>
-      <div class="glow g3"></div>
       <div class="currents">
-        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <g class="current-g">
-            <path class="c-line soft" d="M -180 760 C 110 600 290 690 500 470 S 960 170 1800 10" />
-            <path class="c-line" d="M -180 870 C 140 710 330 790 560 570 S 1020 270 1800 110" />
-            <path class="c-line mid" d="M -180 980 C 170 820 380 900 620 680 S 1080 370 1800 210" />
-            <path class="c-line" d="M -180 1090 C 200 930 430 1010 680 790 S 1140 470 1800 310" />
-            <path class="c-line warm" d="M -180 1200 C 230 1040 480 1110 740 900 S 1200 570 1800 410" />
-            <path class="c-line soft" d="M -180 1310 C 260 1150 530 1210 800 1010 S 1260 670 1800 510" />
-          </g>
-          <path class="trace" d="M -180 980 C 170 820 380 900 620 680 S 1080 370 1800 210" />
-          <path class="trace t2" d="M -180 1090 C 200 930 430 1010 680 790 S 1140 470 1800 310" />
-          <circle class="glint" cx="1040" cy="410" r="2.2" />
-          <circle class="glint g2" cx="640" cy="700" r="1.8" />
-        </svg>
+        <div class="currents-drift">
+          <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <g>
+              <path class="c-line soft" d="M -180 760 C 110 600 290 690 500 470 S 960 170 1800 10" />
+              <path class="c-line" d="M -180 870 C 140 710 330 790 560 570 S 1020 270 1800 110" />
+              <path class="c-line mid" d="M -180 980 C 170 820 380 900 620 680 S 1080 370 1800 210" />
+              <path class="c-line" d="M -180 1090 C 200 930 430 1010 680 790 S 1140 470 1800 310" />
+              <path class="c-line warm" d="M -180 1200 C 230 1040 480 1110 740 900 S 1200 570 1800 410" />
+              <path class="c-line soft" d="M -180 1310 C 260 1150 530 1210 800 1010 S 1260 670 1800 510" />
+            </g>
+            <path class="trace" d="M -180 980 C 170 820 380 900 620 680 S 1080 370 1800 210" />
+            <path class="trace t2" d="M -180 1090 C 200 930 430 1010 680 790 S 1140 470 1800 310" />
+            <circle class="glint" cx="1040" cy="410" r="2.2" />
+            <circle class="glint g2" cx="640" cy="700" r="1.8" />
+          </svg>
+        </div>
       </div>
     </div>
-    <div class="grain" aria-hidden="true"></div>
 
     <a href="#main-content" class="skip-link">
       <span class="lang-zh">跳至正文</span>
@@ -449,20 +447,6 @@ const personSchema = JSON.stringify({
             }
           }
         });
-      })();
-    </script>
-    <script is:inline>
-      (function () {
-        try {
-          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-          var root = document.documentElement;
-          window.addEventListener('pointermove', function (e) {
-            var x = (e.clientX / window.innerWidth - 0.5) * 2;
-            var y = (e.clientY / window.innerHeight - 0.5) * 2;
-            root.style.setProperty('--px', x.toFixed(3));
-            root.style.setProperty('--py', y.toFixed(3));
-          }, { passive: true });
-        } catch (_) {}
       })();
     </script>
   </body>
