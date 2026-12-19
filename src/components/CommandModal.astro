@@ -165,18 +165,18 @@ const GROUP_LABELS = {
 >
   <h1 id="cmd-dialog-title" class="sr-only">Quick Command Menu</h1>
 
-  <div class="flex items-center gap-3 border-b border-[#e5e5e5] bg-white px-4 py-3">
+  <div class="cmd-top">
     <svg
-      width="16"
-      height="16"
+      width="15"
+      height="15"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#737373"
+      stroke="currentColor"
       stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
       aria-hidden="true"
-      class="shrink-0"
+      class="shrink-0 text-[#6d8497]"
     >
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-3.5-3.5" />
@@ -191,12 +191,12 @@ const GROUP_LABELS = {
       data-placeholder-zh="搜索板块、工程笔记或核心仓库…"
       data-placeholder-en="Jump to section, note, or repository…"
       aria-label="Filter commands"
-      class="w-full border-0 bg-transparent text-[0.9rem] text-[#111111] placeholder:text-[#8a8a8a] focus:outline-none"
+      class="cmd-input"
     />
     <form method="dialog" class="shrink-0">
       <button
         type="submit"
-        class="kbd-cap cursor-pointer hover:border-[#b8b8b8] hover:text-[#111111]"
+        class="kbd-cap cursor-pointer hover:text-[#eef4f8]"
         aria-label="Close command menu"
       >
         ESC
@@ -204,12 +204,12 @@ const GROUP_LABELS = {
     </form>
   </div>
 
-  <div id="cmd-list" class="overflow-y-auto bg-white p-2" role="listbox" aria-label="Commands">
+  <div id="cmd-list" class="cmd-list" role="listbox" aria-label="Commands">
     {(['nav', 'action', 'repo'] as const).map((groupKey) => {
       const groupItems = COMMANDS.filter((item) => item.group === groupKey);
       return (
         <div class="cmd-group mb-2 last:mb-0" data-cmd-group={groupKey}>
-          <div class="px-2.5 pb-1 pt-2 font-mono-code text-[0.68rem] font-medium uppercase tracking-[0.06em] text-[#767676]">
+          <div class="cmd-group-label">
             <span class="lang-zh">{GROUP_LABELS[groupKey].zh}</span>
             <span class="lang-en">{GROUP_LABELS[groupKey].en}</span>
           </div>
@@ -226,16 +226,16 @@ const GROUP_LABELS = {
                 data-cmd-keywords={`${cmd.zhLabel} ${cmd.enLabel} ${cmd.zhSub} ${cmd.enSub} ${cmd.keywords}`.toLowerCase()}
               >
                 <span class="min-w-0">
-                  <span class="block truncate text-[0.875rem] font-medium text-[#111111]">
+                  <span class="cmd-item-title">
                     <span class="lang-zh">{cmd.zhLabel}</span>
                     <span class="lang-en">{cmd.enLabel}</span>
                   </span>
-                  <span class="block truncate text-xs text-[#6e6e6e]">
+                  <span class="cmd-item-sub">
                     <span class="lang-zh">{cmd.zhSub}</span>
                     <span class="lang-en">{cmd.enSub}</span>
                   </span>
                 </span>
-                <span class="shrink-0 font-mono-code text-[0.72rem] text-[#767676]">
+                <span class="cmd-item-key">
                   {cmd.shortcut
                     ? cmd.shortcut
                     : cmd.actionType === 'external'
@@ -249,25 +249,25 @@ const GROUP_LABELS = {
       );
     })}
 
-    <p id="cmd-empty" hidden class="px-3 py-8 text-center text-sm text-[#767676]">
+    <p id="cmd-empty" class="cmd-empty" hidden>
       <span class="lang-zh">没有匹配的指令</span>
       <span class="lang-en">No matching commands</span>
     </p>
   </div>
 
-  <div class="flex items-center justify-between border-t border-[#e5e5e5] bg-[#fafafa] px-4 py-2 text-[0.72rem] text-[#6e6e6e]">
-    <div class="flex items-center gap-3">
-      <span class="inline-flex items-center gap-1">
+  <div class="cmd-foot">
+    <div class="cmd-foot-group">
+      <span>
         <span class="kbd-cap">↑↓</span>
         <span class="lang-zh">选择</span>
         <span class="lang-en">Navigate</span>
       </span>
-      <span class="inline-flex items-center gap-1">
+      <span>
         <span class="kbd-cap">↵</span>
         <span class="lang-zh">执行</span>
         <span class="lang-en">Run</span>
       </span>
     </div>
-    <span class="font-mono-code text-[#767676]">@{SITE.handle}</span>
+    <span class="font-mono-code text-[10px] text-[#6d8497]">@{SITE.handle}</span>
   </div>
 </dialog>

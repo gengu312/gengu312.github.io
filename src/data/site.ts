@@ -69,7 +69,7 @@ export const SITE = {
     },
     status: {
       label: { zh: '当前状态', en: 'Current Status' },
-      value: { zh: '开放交流与合作。', en: 'Open to collaboration.' },
+      value: { zh: '开放交流与合作', en: 'Open to collaboration' },
     },
     chips: [
       { zh: 'FDE 一线落地', en: 'FDE · Enterprise Delivery' },

@@ -3,41 +3,23 @@ import { SITE } from '../data/site';
 ---
 
 <footer class="site-footer">
-  <div class="page-container py-10 sm:py-12">
-    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-      <div class="space-y-1">
-        <div class="text-[0.9375rem] font-medium text-[#f4f4f4]">
-          <span>{SITE.brand.en}</span>
-          <span class="font-mono-code ml-2 text-xs text-[#8a8a8e]">@{SITE.handle}</span>
-        </div>
-        <p class="text-xs text-[#a3a3a3]">
-          <span class="lang-zh">中国 · 宁波 · AI Agent 工程师 · 一线落地（FDE）</span>
-          <span class="lang-en">Ningbo, China · AI Agent Engineer &amp; FDE</span>
-        </p>
+  <div class="page-container site-footer-inner">
+    <div>
+      <div class="footer-brand">
+        Ziheng Guo · Ethan
+        <span class="footer-handle">@{SITE.handle}</span>
       </div>
+      <p class="footer-role">
+        <span class="lang-zh">中国 · 宁波 · AI Agent 工程师 · 一线落地（FDE）</span>
+        <span class="lang-en">Ningbo, China · AI Agent Engineer &amp; FDE</span>
+      </p>
+    </div>
 
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#c2c2c6]">
-        <a href={`mailto:${SITE.email}`} class="transition-colors hover:text-white">
-          Email
-        </a>
-        <a
-          href={SITE.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="transition-colors hover:text-white"
-        >
-          GitHub
-        </a>
-        <a
-          href={SITE.xUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="transition-colors hover:text-white"
-        >
-          X ({SITE.xHandle})
-        </a>
-        <span class="font-mono-code text-[#77777c]">© 2026</span>
-      </div>
+    <div class="footer-links">
+      <a href={`mailto:${SITE.email}`}>Email</a>
+      <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={SITE.xUrl} target="_blank" rel="noopener noreferrer">X ({SITE.xHandle})</a>
+      <span class="footer-copy">© 2026</span>
     </div>
   </div>
 </footer>

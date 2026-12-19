@@ -9,210 +9,111 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
 ---
 
 <Layout>
-  <!-- 1. Hero -->
-  <section class="hero-shell">
-    <div class="hero-grid">
-      <!-- Dark editorial visual panel -->
-      <div class="hero-visual">
-        <svg
-          class="hero-lines"
-          viewBox="0 0 900 1100"
-          preserveAspectRatio="xMidYMid slice"
-          aria-hidden="true"
-        >
-          <g class="hero-lines-static" fill="none" stroke-linecap="round">
-            <path d="M-60 870 C 120 690 250 820 380 610 S 610 330 960 180" />
-            <path d="M-80 930 C 150 760 290 880 430 660 S 680 380 980 250" />
-            <path d="M-40 780 C 140 640 250 720 370 520 S 600 240 900 90" />
-            <path d="M-100 1010 C 160 870 340 960 500 760 S 760 520 1000 420" />
-            <path d="M40 1100 C 180 920 360 980 520 820 S 790 600 1020 560" />
-            <path d="M-60 640 C 100 560 220 590 330 430 S 560 170 860 30" />
-          </g>
-          <g class="hero-lines-flow" fill="none" stroke-linecap="round">
-            <path d="M-60 870 C 120 690 250 820 380 610 S 610 330 960 180" />
-            <path d="M-100 1010 C 160 870 340 960 500 760 S 760 520 1000 420" />
-            <path d="M-80 930 C 150 760 290 880 430 660 S 680 380 980 250" />
-          </g>
-          <g class="hero-dots">
-            <circle cx="380" cy="610" r="3" />
-            <circle cx="430" cy="660" r="2.2" />
-            <circle cx="500" cy="760" r="3.4" />
-            <circle cx="330" cy="430" r="2.2" />
-            <circle cx="520" cy="820" r="2" />
-          </g>
-        </svg>
-
-        <div class="hero-visual-inner">
-          <div class="hero-visual-top">
-            <span class="hero-kicker">{SITE.hero.statement.kicker}</span>
-            <span class="hero-kicker">NB · UTC+8</span>
+  <!-- 1. Hero · immersive flow, quiet typography -->
+  <section class="hero">
+    <div class="page-container">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span class="lang-zh">AI Agent 工程师 · 一线落地（FDE）</span>
+            <span class="lang-en">AI Agent Engineer · Forward Deployed Engineering</span>
           </div>
 
-          <div>
-            <p class="hero-statement">
-              {SITE.hero.statement.line1}<br />
-              <em>{SITE.hero.statement.line2Lead} {SITE.hero.statement.line2Rest}</em>
-            </p>
-            <p class="hero-statement-sub">
-              <span class="lang-zh">{SITE.hero.statement.sub.zh}</span>
-              <span class="lang-en">{SITE.hero.statement.sub.en}</span>
-            </p>
-          </div>
+          <h1 class="hero-name">Ziheng Guo · <em>Ethan</em></h1>
 
-          <div class="hero-visual-foot">
-            <span>{SITE.hero.statement.footLeft}</span>
-            <span>{SITE.hero.statement.footRight}</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Light editorial content -->
-      <div class="hero-main">
-        <div class="hero-main-inner">
-          <div class="flex flex-wrap items-center gap-3">
-            <img
-              src={SITE.avatar}
-              alt="Ziheng Guo · Ethan"
-              width="40"
-              height="40"
-              class="h-10 w-10 rounded-full border border-[#e5e5e5] object-cover"
-            />
-            <span class="eyebrow">
-              <span class="lang-zh">{SITE.hero.eyebrow.zh}</span>
-              <span class="lang-en">{SITE.hero.eyebrow.en}</span>
-            </span>
-          </div>
-
-          <h1 class="hero-title hero-title-display mt-5 text-[#111111]">
-            Ziheng Guo · Ethan
-          </h1>
-
-          <p class="mt-3 font-mono-code text-[0.8125rem] text-[#6e6e6e]">
-            <span class="lang-zh">{SITE.hero.role.zh} · @{SITE.handle}</span>
-            <span class="lang-en">{SITE.hero.role.en} · @{SITE.handle}</span>
+          <p class="hero-tagline">
+            <span class="lang-zh">先守住边界，<span class="ice">再让智能运转。</span></span>
+            <span class="lang-en">Guard the boundary, <span class="ice">then automate.</span></span>
           </p>
 
-          <p class="hero-lead mt-5 max-w-[54ch] text-[#404040]">
-            <span class="lang-zh">{SITE.hero.lead.zh}</span>
-            <span class="lang-en">{SITE.hero.lead.en}</span>
+          <p class="hero-lead">
+            <span class="lang-zh">
+              我是 Ziheng Guo（Ethan），在宁波做制造与外贸一线的 AI Agent 落地，也维护 Local-First 开源工具。我关心的是：怎样让 Agent <span class="k">算对报价</span>、<span class="k">写准订单</span>，并在信息不足时<span class="k">停下来</span>。
+            </span>
+            <span class="lang-en">
+              I'm Ziheng Guo (Ethan). I build AI agents for manufacturing and trade in Ningbo and maintain local-first open-source tools. My focus: helping agents <span class="k">calculate quotes accurately</span>, <span class="k">record orders correctly</span>, and <span class="k">stop when information is missing</span>.
+            </span>
           </p>
 
-          <div class="hero-status mt-6">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span class="font-mono-code text-[0.72rem] uppercase tracking-[0.05em] text-[#737373]">
-              <span class="lang-zh">{SITE.hero.status.label.zh}</span>
-              <span class="lang-en">{SITE.hero.status.label.en}</span>
-            </span>
-            <span class="font-medium text-[#111111]">
+          <div class="hero-actions">
+            <span class="hero-status">
+              <span class="dot" aria-hidden="true"></span>
               <span class="lang-zh">{SITE.hero.status.value.zh}</span>
               <span class="lang-en">{SITE.hero.status.value.en}</span>
             </span>
-          </div>
-
-          <div class="mt-6">
-            <div class="hero-chips">
-              {SITE.hero.chips.map((chip, idx) => (
-                <a href="#focus" class="hero-chip">
-                  <span>
-                    <span class="lang-zh">{chip.zh}</span>
-                    <span class="lang-en">{chip.en}</span>
-                  </span>
-                  <span class="hero-chip-idx" aria-hidden="true">0{idx + 1}</span>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <a href="#about" class="btn-primary">
-              <span class="lang-zh">联系我</span>
-              <span class="lang-en">Get in Touch</span>
-              <span aria-hidden="true">↓</span>
-            </a>
-            <a href="#work" class="hero-text-link">
-              <span class="lang-zh">精选作品</span>
-              <span class="lang-en">Selected Work</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="#notes" class="hero-text-link">
-              <span class="lang-zh">工程笔记</span>
-              <span class="lang-en">Writing</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-
-          <!-- Meetup note entry (above-the-fold for QR scans) -->
-          <div class="hero-note mt-8">
-            <div class="font-mono-code text-[0.7rem] text-[#9a3d1e]">
-              <span class="lang-zh">{SITE.hero.talkNoticeLabel.zh}</span>
-              <span class="lang-en">{SITE.hero.talkNoticeLabel.en}</span>
-            </div>
-            <a href={FEATURED_ESSAY.href} data-preserve-lang class="group block">
-              <div class="text-[0.9rem] font-medium leading-snug text-[#111111] transition-colors group-hover:text-[#000000]">
-                <span class="lang-zh">{SITE.hero.talkNoticeTitle.zh}</span>
-                <span class="lang-en">{SITE.hero.talkNoticeTitle.en}</span>
-              </div>
-            </a>
-            <div class="flex items-center justify-between gap-3 font-mono-code text-xs">
-              <a
-                href="/slides/ningbo-2026/"
-                class="text-[#525252] underline decoration-[#d4d4d4] underline-offset-4 transition-colors hover:text-[#111111] hover:decoration-[#111111]"
-              >
-                <span class="lang-zh">查看 8 页演示稿 ↗</span>
-                <span class="lang-en">8-slide deck ↗</span>
+            <div class="hero-ctas">
+              <a href="#about" class="btn-primary">
+                <span class="lang-zh">联系我</span>
+                <span class="lang-en">Get in Touch</span>
+                <span aria-hidden="true">→</span>
               </a>
-              <a
-                href={FEATURED_ESSAY.href}
-                data-preserve-lang
-                class="group inline-flex items-center gap-1 font-medium text-[#111111]"
-              >
-                <span class="lang-zh">阅读笔记</span>
-                <span class="lang-en">Read note</span>
-                <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+              <a href="#work" class="link-quiet">
+                <span class="lang-zh">精选作品</span>
+                <span class="lang-en">Selected Work</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="#notes" class="link-quiet">
+                <span class="lang-zh">工程笔记</span>
+                <span class="lang-en">Writing</span>
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
+        </div>
+
+        <div class="hero-foot">
+          <a href={FEATURED_ESSAY.href} data-preserve-lang class="note-link">
+            <span class="tag">
+              2026.12.20 ·
+              <span class="lang-zh"> MEETUP 笔记</span>
+              <span class="lang-en"> MEETUP NOTE</span>
+            </span>
+            <span class="lang-zh">{SITE.hero.talkNoticeTitle.zh}</span>
+            <span class="lang-en">{SITE.hero.talkNoticeTitle.en}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <span class="handles">
+            <a href={SITE.xUrl} target="_blank" rel="noopener noreferrer">X {SITE.xHandle}</a>
+            <span aria-hidden="true"> · </span>
+            <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub @{SITE.handle}</a>
+          </span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. Focus & Collaboration -->
-  <section id="focus" class="bg-white">
-    <div class="page-container py-16 sm:py-20">
-      <div class="max-w-2xl">
-        <span class="eyebrow">{SITE.focusSection.eyebrow}</span>
-        <h2 class="section-heading mt-2.5">
-          <span class="lang-zh">{SITE.focusSection.title.zh}</span>
-          <span class="lang-en">{SITE.focusSection.title.en}</span>
-        </h2>
-        <p class="mt-3.5 text-[0.95rem] leading-[1.75] text-[#525252]">
-          <span class="lang-zh">{SITE.focusSection.intro.zh}</span>
-          <span class="lang-en">{SITE.focusSection.intro.en}</span>
-        </p>
+  <!-- 2. Focus -->
+  <section id="focus" class="site-section">
+    <div class="page-container">
+      <div class="sec-head">
+        <div class="sec-num">01</div>
+        <div>
+          <h2 class="section-heading">
+            <span class="lang-zh">{SITE.focusSection.title.zh}</span>
+            <span class="lang-en">{SITE.focusSection.title.en}</span>
+          </h2>
+          <div class="sec-en">FOCUS &amp; COLLABORATION</div>
+          <p class="sec-intro">
+            <span class="lang-zh">{SITE.focusSection.intro.zh}</span>
+            <span class="lang-en">{SITE.focusSection.intro.en}</span>
+          </p>
+        </div>
       </div>
 
-      <div class="mt-10 grid gap-5 md:grid-cols-3">
+      <div class="focus-pillars">
         {SITE.focusSection.pillars.map((pillar) => (
-          <article class="editorial-card editorial-card-hover flex flex-col justify-between bg-[#fafafa] p-6">
-            <div>
-              <div class="flex items-center justify-between gap-2 border-b border-[#f0f0f0] pb-3.5">
-                <span class="font-mono-code text-[0.72rem] tracking-[0.05em] text-[#737373]">
-                  {pillar.eyebrow}
-                </span>
-                <span class="font-mono-code text-xs text-[#a3a3a3]">{pillar.index}</span>
-              </div>
-              <h3 class="mt-4 text-[1.0625rem] font-semibold text-[#111111]">
-                <span class="lang-zh">{pillar.title.zh}</span>
-                <span class="lang-en">{pillar.title.en}</span>
-              </h3>
-              <p class="mt-2.5 text-[0.9rem] leading-[1.72] text-[#525252]">
-                <span class="lang-zh">{pillar.description.zh}</span>
-                <span class="lang-en">{pillar.description.en}</span>
-              </p>
-            </div>
-
-            <div class="mt-5 border-t border-[#f0f0f0] pt-3.5 font-mono-code text-[0.74rem] text-[#6e6e6e]">
+          <article class="focus-pillar">
+            <div class="code">{pillar.eyebrow}</div>
+            <h3>
+              <span class="lang-zh">{pillar.title.zh}</span>
+              <span class="lang-en">{pillar.title.en}</span>
+            </h3>
+            <p>
+              <span class="lang-zh">{pillar.description.zh}</span>
+              <span class="lang-en">{pillar.description.en}</span>
+            </p>
+            <div class="meta">
               <span class="lang-zh">{pillar.deliverables.zh}</span>
               <span class="lang-en">{pillar.deliverables.en}</span>
             </div>
@@ -223,16 +124,17 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
   </section>
 
   <!-- 3. Selected Work -->
-  <section id="work" class="bg-white">
-    <div class="page-container py-16 sm:py-20">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div class="max-w-2xl">
-          <span class="eyebrow">{SITE.workSection.eyebrow}</span>
-          <h2 class="section-heading mt-2.5">
+  <section id="work" class="site-section">
+    <div class="page-container">
+      <div class="sec-head sec-head-with-link">
+        <div class="sec-num">02</div>
+        <div>
+          <h2 class="section-heading">
             <span class="lang-zh">{SITE.workSection.title.zh}</span>
             <span class="lang-en">{SITE.workSection.title.en}</span>
           </h2>
-          <p class="mt-3 text-[0.95rem] leading-[1.75] text-[#525252]">
+          <div class="sec-en">SELECTED WORK</div>
+          <p class="sec-intro">
             <span class="lang-zh">{SITE.workSection.intro.zh}</span>
             <span class="lang-en">{SITE.workSection.intro.en}</span>
           </p>
@@ -241,46 +143,41 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
           href={SITE.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="shrink-0 font-mono-code text-xs text-[#525252] underline decoration-[#d4d4d4] underline-offset-4 transition-colors hover:text-[#111111] hover:decoration-[#111111]"
+          class="sec-link"
         >
           <span class="lang-zh">全部公开仓库 ↗</span>
           <span class="lang-en">All repositories ↗</span>
         </a>
       </div>
 
-      <!-- 2x2 Curated Open Source Grid -->
-      <div class="mt-10 grid gap-5 md:grid-cols-2">
+      <div class="works-grid">
         {standardWorks.map((work) => (
-          <article class="editorial-card editorial-card-hover work-card flex flex-col">
+          <article class="work-card">
             <WorkSchematic variant={work.id} />
 
-            <div class="flex flex-1 flex-col justify-between p-6">
+            <div class="work-body">
               <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono-code text-[0.72rem] text-[#6e6e6e]">
+                <div class="work-top">
+                  <span class="work-kind">
                     <span class="lang-zh">{work.kind.zh}</span>
                     <span class="lang-en">{work.kind.en}</span>
                   </span>
-                  <span class="font-mono-code text-xs text-[#a3a3a3]">{work.index}</span>
+                  <span class="work-index">{work.index}</span>
                 </div>
 
-                <h3 class="mt-2.5 font-mono-code text-[1.125rem] font-semibold tracking-[-0.02em] text-[#111111]">
-                  {work.title.en}
-                </h3>
-                <p class="mt-1 text-[0.875rem] font-medium text-[#404040]">
+                <h3 class="work-title">{work.title.en}</h3>
+                <p class="work-subtitle">
                   <span class="lang-zh">{work.subtitle.zh}</span>
                   <span class="lang-en">{work.subtitle.en}</span>
                 </p>
-
-                <p class="mt-3 text-[0.89rem] leading-[1.72] text-[#525252]">
+                <p class="work-desc">
                   <span class="lang-zh">{work.description.zh}</span>
                   <span class="lang-en">{work.description.en}</span>
                 </p>
 
-                <ul class="mt-4 space-y-1.5 border-t border-[#f0f0f0] pt-3.5 text-[0.82rem] text-[#4a4a4a]">
+                <ul class="work-highlights">
                   {work.highlights.map((hl) => (
-                    <li class="flex items-start gap-2">
-                      <span class="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-[#737373]" aria-hidden="true"></span>
+                    <li>
                       <span>
                         <span class="lang-zh">{hl.zh}</span>
                         <span class="lang-en">{hl.en}</span>
@@ -290,20 +187,19 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
                 </ul>
               </div>
 
-              <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#f0f0f0] pt-4">
-                <div class="flex flex-wrap gap-1.5">
+              <div class="work-foot">
+                <div class="work-tags">
                   {work.tags.map((tag) => (
                     <span class="tag-pill">{tag}</span>
                   ))}
                 </div>
-                <div class="flex flex-wrap items-center gap-4">
+                <div class="work-links">
                   {work.links.map((link) => (
                     <a
                       href={link.href}
                       target={link.external ? '_blank' : undefined}
                       rel={link.external ? 'noopener noreferrer' : undefined}
                       data-preserve-lang={!link.external ? '' : undefined}
-                      class="font-mono-code text-xs font-medium text-[#111111] underline decoration-[#d4d4d4] underline-offset-4 transition-colors hover:decoration-[#111111]"
                     >
                       <span class="lang-zh">{link.label.zh}</span>
                       <span class="lang-en">{link.label.en}</span>
@@ -317,40 +213,38 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
         ))}
       </div>
 
-      <!-- Full-Width Anonymized Production Architecture Blueprint -->
       {blueprintWork && (
-        <article class="editorial-card editorial-card-hover work-card mt-5 overflow-hidden">
+        <article class="work-card blueprint-card">
           <WorkSchematic variant={blueprintWork.id} />
 
-          <div class="grid gap-6 p-6 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-10">
+          <div class="blueprint-body">
             <div>
-              <div class="flex items-center gap-3">
-                <span class="font-mono-code text-[0.72rem] text-[#9a3d1e]">
+              <div class="work-top">
+                <span class="work-kind warm">
                   <span class="lang-zh">{blueprintWork.kind.zh}</span>
                   <span class="lang-en">{blueprintWork.kind.en}</span>
+                  <span class="text-[#6d8497]"> · {blueprintWork.index}</span>
                 </span>
-                <span class="font-mono-code text-xs text-[#a3a3a3]">{blueprintWork.index}</span>
               </div>
 
-              <h3 class="mt-2.5 text-[1.1875rem] font-semibold text-[#111111]">
+              <h3 class="blueprint-title">
                 <span class="lang-zh">{blueprintWork.title.zh}</span>
                 <span class="lang-en">{blueprintWork.title.en}</span>
               </h3>
-              <p class="mt-1 text-[0.875rem] font-medium text-[#404040]">
+              <p class="work-subtitle">
                 <span class="lang-zh">{blueprintWork.subtitle.zh}</span>
                 <span class="lang-en">{blueprintWork.subtitle.en}</span>
               </p>
-              <p class="mt-3 max-w-[66ch] text-[0.9rem] leading-[1.75] text-[#525252]">
+              <p class="work-desc">
                 <span class="lang-zh">{blueprintWork.description.zh}</span>
                 <span class="lang-en">{blueprintWork.description.en}</span>
               </p>
             </div>
 
-            <div class="flex flex-col justify-between gap-5 border-t border-[#f0f0f0] pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-              <ul class="space-y-2 text-[0.84rem] text-[#4a4a4a]">
+            <div class="blueprint-side">
+              <ul class="work-highlights no-border">
                 {blueprintWork.highlights.map((hl) => (
-                  <li class="flex items-start gap-2">
-                    <span class="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-[#111111]" aria-hidden="true"></span>
+                  <li>
                     <span>
                       <span class="lang-zh">{hl.zh}</span>
                       <span class="lang-en">{hl.en}</span>
@@ -359,22 +253,20 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
                 ))}
               </ul>
 
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap gap-1.5">
+              <div class="work-foot">
+                <div class="work-tags">
                   {blueprintWork.tags.map((tag) => (
                     <span class="tag-pill">{tag}</span>
                   ))}
                 </div>
-                {blueprintWork.links.map((link) => (
-                  <a
-                    href={link.href}
-                    data-preserve-lang
-                    class="font-mono-code text-xs font-medium text-[#111111] underline decoration-[#d4d4d4] underline-offset-4 transition-colors hover:decoration-[#111111]"
-                  >
-                    <span class="lang-zh">{link.label.zh} →</span>
-                    <span class="lang-en">{link.label.en} →</span>
-                  </a>
-                ))}
+                <div class="work-links">
+                  {blueprintWork.links.map((link) => (
+                    <a href={link.href} data-preserve-lang>
+                      <span class="lang-zh">{link.label.zh} →</span>
+                      <span class="lang-en">{link.label.en} →</span>
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -384,25 +276,28 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
   </section>
 
   <!-- 4. Notes / Writing -->
-  <section id="notes" class="bg-white">
-    <div class="page-container py-16 sm:py-20">
-      <div class="max-w-2xl">
-        <span class="eyebrow">{SITE.notesSection.eyebrow}</span>
-        <h2 class="section-heading mt-2.5">
-          <span class="lang-zh">{SITE.notesSection.title.zh}</span>
-          <span class="lang-en">{SITE.notesSection.title.en}</span>
-        </h2>
-        <p class="mt-3 text-[0.95rem] leading-[1.75] text-[#525252]">
-          <span class="lang-zh">{SITE.notesSection.intro.zh}</span>
-          <span class="lang-en">{SITE.notesSection.intro.en}</span>
-        </p>
+  <section id="notes" class="site-section">
+    <div class="page-container">
+      <div class="sec-head">
+        <div class="sec-num">03</div>
+        <div>
+          <h2 class="section-heading">
+            <span class="lang-zh">{SITE.notesSection.title.zh}</span>
+            <span class="lang-en">{SITE.notesSection.title.en}</span>
+          </h2>
+          <div class="sec-en">NOTES &amp; WRITING</div>
+          <p class="sec-intro">
+            <span class="lang-zh">{SITE.notesSection.intro.zh}</span>
+            <span class="lang-en">{SITE.notesSection.intro.en}</span>
+          </p>
+        </div>
       </div>
 
-      <article class="editorial-card editorial-card-hover mt-9 bg-[#fafafa] p-6 sm:p-8">
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-code text-xs text-[#6e6e6e]">
+      <article class="note-card">
+        <div class="note-meta">
           <time datetime={FEATURED_ESSAY.date}>{FEATURED_ESSAY.date}</time>
           <span aria-hidden="true">·</span>
-          <span class="text-[#9a3d1e]">
+          <span class="event">
             <span class="lang-zh">{FEATURED_ESSAY.event.zh}</span>
             <span class="lang-en">{FEATURED_ESSAY.event.en}</span>
           </span>
@@ -413,35 +308,35 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
           </span>
         </div>
 
-        <h3 class="mt-3.5 text-[1.25rem] font-semibold leading-[1.35] text-[#111111] sm:text-[1.5rem]">
-          <a href={FEATURED_ESSAY.href} data-preserve-lang class="hover:underline decoration-[#c8c8c8] underline-offset-4">
+        <h3 class="note-title">
+          <a href={FEATURED_ESSAY.href} data-preserve-lang>
             <span class="lang-zh">{FEATURED_ESSAY.title.zh}</span>
             <span class="lang-en">{FEATURED_ESSAY.title.en}</span>
           </a>
         </h3>
 
-        <p class="mt-3.5 max-w-[66ch] text-[0.95rem] leading-[1.78] text-[#4a4a4a]">
+        <p class="note-summary">
           <span class="lang-zh">{FEATURED_ESSAY.summary.zh}</span>
           <span class="lang-en">{FEATURED_ESSAY.summary.en}</span>
         </p>
 
-        <ul class="mt-5 grid gap-2.5 border-y border-[#efefef] py-4 text-[0.875rem] text-[#333333] sm:grid-cols-3 sm:gap-5">
+        <ul class="note-takeaways">
           {FEATURED_ESSAY.keyTakeaways.map((point) => (
-            <li class="leading-[1.6]">
+            <li>
               <span class="lang-zh">{point.zh}</span>
               <span class="lang-en">{point.en}</span>
             </li>
           ))}
         </ul>
 
-        <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <div class="flex flex-wrap gap-1.5">
+        <div class="note-foot">
+          <div class="work-tags">
             <span class="tag-pill">Harness</span>
             <span class="tag-pill">Fail-Closed</span>
             <span class="tag-pill">Local-First</span>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3">
+          <div class="note-actions">
             <a href="/slides/ningbo-2026/" class="btn-secondary">
               <span class="lang-zh">8 页演示稿</span>
               <span class="lang-en">8-slide deck</span>
@@ -459,160 +354,128 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
   </section>
 
   <!-- 5. About & Contact -->
-  <section id="about" class="bg-white">
-    <div class="page-container py-16 sm:py-20">
-      <div class="grid gap-12 lg:grid-cols-[1.25fr_0.9fr] lg:gap-16">
-        <!-- Left: Bio & Experience -->
+  <section id="about" class="site-section">
+    <div class="page-container">
+      <div class="sec-head">
+        <div class="sec-num">04</div>
         <div>
-          <span class="eyebrow">{SITE.aboutSection.eyebrow}</span>
-          <h2 class="section-heading mt-2.5">
+          <h2 class="section-heading">
             <span class="lang-zh">{SITE.aboutSection.title.zh}</span>
             <span class="lang-en">{SITE.aboutSection.title.en}</span>
           </h2>
+          <div class="sec-en">ABOUT &amp; CONTACT</div>
+        </div>
+      </div>
 
-          <div class="mt-6 space-y-4 text-[0.95rem] leading-[1.8] text-[#404040]">
-            {SITE.aboutSection.bioParagraphs.map((para) => (
-              <p>
-                <span class="lang-zh">{para.zh}</span>
-                <span class="lang-en">{para.en}</span>
-              </p>
-            ))}
-          </div>
+      <div class="about-grid">
+        <div class="about-bio">
+          {SITE.aboutSection.bioParagraphs.map((para) => (
+            <p>
+              <span class="lang-zh">{para.zh}</span>
+              <span class="lang-en">{para.en}</span>
+            </p>
+          ))}
 
-          <div class="mt-7 border-t border-[#e5e5e5] pt-5">
-            <div class="font-mono-code text-[0.72rem] uppercase tracking-[0.06em] text-[#737373]">
+          <div class="about-stack">
+            <div class="label">
               <span class="lang-zh">{SITE.aboutSection.stackLabel.zh}</span>
               <span class="lang-en">{SITE.aboutSection.stackLabel.en}</span>
             </div>
-            <p class="mt-2 font-mono-code text-[0.8125rem] leading-[1.7] text-[#333333]">
-              {SITE.aboutSection.stackLine}
-            </p>
+            <p class="stack-line">{SITE.aboutSection.stackLine}</p>
           </div>
         </div>
 
-        <!-- Right: Direct Contact Channels -->
-        <div class="lg:pt-8">
-          <div class="editorial-card bg-[#fafafa] p-6">
-            <div class="flex items-center justify-between border-b border-[#e5e5e5] pb-3.5">
-              <span class="font-mono-code text-[0.72rem] uppercase tracking-[0.06em] text-[#6e6e6e]">
-                DIRECT CHANNELS
-              </span>
-              <span class="inline-flex items-center gap-2 font-mono-code text-[0.72rem] text-[#15803d]">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>Ningbo, UTC+8</span>
-              </span>
+        <aside class="contact-card">
+          <div class="contact-head">
+            <span>DIRECT CHANNELS</span>
+            <span class="place">
+              <span class="status-dot" aria-hidden="true"></span>
+              Ningbo, UTC+8
+            </span>
+          </div>
+
+          <dl class="contact-list">
+            <div class="contact-row">
+              <div class="min-w-0">
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                </dd>
+              </div>
+              <button type="button" data-copy-email class="copy-btn shrink-0">
+                <span class="lang-zh">{SITE.aboutSection.copyLabel.zh}</span>
+                <span class="lang-en">{SITE.aboutSection.copyLabel.en}</span>
+              </button>
             </div>
 
-            <dl class="divide-y divide-[#e5e5e5] text-sm">
-              <div class="flex items-center justify-between gap-3 py-4">
-                <div class="min-w-0">
-                  <dt class="font-mono-code text-[0.72rem] uppercase tracking-[0.04em] text-[#737373]">
-                    Email
-                  </dt>
-                  <dd class="mt-0.5 truncate font-mono-code text-[0.875rem] text-[#111111]">
-                    <a href={`mailto:${SITE.email}`} class="hover:underline underline-offset-4">
-                      {SITE.email}
-                    </a>
-                  </dd>
-                </div>
-                <button
-                  type="button"
-                  data-copy-email
-                  class="btn-secondary min-h-[34px] shrink-0 px-3 py-1 text-xs"
-                >
-                  <span class="lang-zh">{SITE.aboutSection.copyLabel.zh}</span>
-                  <span class="lang-en">{SITE.aboutSection.copyLabel.en}</span>
-                </button>
+            <div class="contact-row">
+              <div>
+                <dt>GitHub</dt>
+                <dd>
+                  <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+                    github.com/{SITE.handle}
+                  </a>
+                </dd>
               </div>
+              <span class="ext" aria-hidden="true">↗</span>
+            </div>
 
-              <div class="flex items-center justify-between gap-3 py-4">
-                <div>
-                  <dt class="font-mono-code text-[0.72rem] uppercase tracking-[0.04em] text-[#737373]">
-                    GitHub
-                  </dt>
-                  <dd class="mt-0.5 font-mono-code text-[0.875rem] text-[#111111]">
-                    <a
-                      href={SITE.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="hover:underline underline-offset-4"
-                    >
-                      github.com/{SITE.handle}
-                    </a>
-                  </dd>
-                </div>
-                <span class="font-mono-code text-xs text-[#737373]" aria-hidden="true">↗</span>
+            <div class="contact-row">
+              <div>
+                <dt>X (Twitter)</dt>
+                <dd>
+                  <a href={SITE.xUrl} target="_blank" rel="noopener noreferrer">
+                    {SITE.xHandle}
+                  </a>
+                </dd>
               </div>
+              <span class="ext" aria-hidden="true">↗</span>
+            </div>
 
-              <div class="flex items-center justify-between gap-3 py-4">
-                <div>
-                  <dt class="font-mono-code text-[0.72rem] uppercase tracking-[0.04em] text-[#737373]">
-                    X (Twitter)
-                  </dt>
-                  <dd class="mt-0.5 font-mono-code text-[0.875rem] text-[#111111]">
-                    <a
-                      href={SITE.xUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="hover:underline underline-offset-4"
-                    >
-                      {SITE.xHandle}
-                    </a>
-                  </dd>
-                </div>
-                <span class="font-mono-code text-xs text-[#737373]" aria-hidden="true">↗</span>
+            <div class="contact-row">
+              <div>
+                <dt>Location</dt>
+                <dd class="!font-sans !text-[13.5px]">
+                  <span class="lang-zh">{SITE.location.zh}（支持远程与现场沟通）</span>
+                  <span class="lang-en">{SITE.location.en} (Remote &amp; On-site)</span>
+                </dd>
               </div>
+            </div>
+          </dl>
 
-              <div class="flex items-center justify-between gap-3 py-4">
-                <div>
-                  <dt class="font-mono-code text-[0.72rem] uppercase tracking-[0.04em] text-[#737373]">
-                    Location
-                  </dt>
-                  <dd class="mt-0.5 text-[0.875rem] text-[#111111]">
-                    <span class="lang-zh">{SITE.location.zh}（支持远程与现场沟通）</span>
-                    <span class="lang-en">{SITE.location.en} (Remote &amp; On-site)</span>
-                  </dd>
-                </div>
-              </div>
-            </dl>
-
-            <div class="mt-2 border-t border-[#e5e5e5] pt-4">
-              <div class="font-mono-code text-[0.72rem] uppercase tracking-[0.06em] text-[#737373]">
-                <span class="lang-zh">{SITE.aboutSection.collabLabel.zh}</span>
-                <span class="lang-en">{SITE.aboutSection.collabLabel.en}</span>
-              </div>
-              <ul class="mt-2.5 space-y-1.5 text-[0.84rem] leading-[1.6] text-[#404040]">
-                {SITE.aboutSection.collabItems.map((item) => (
-                  <li class="flex items-start gap-2">
-                    <span class="mt-[0.5rem] h-1 w-1 shrink-0 rounded-full bg-[#737373]" aria-hidden="true"></span>
-                    <span>
-                      <span class="lang-zh">{item.zh}</span>
-                      <span class="lang-en">{item.en}</span>
-                    </span>
-                  </li>
-                ))}
-                <li class="flex items-start gap-2">
-                  <span class="mt-[0.5rem] h-1 w-1 shrink-0 rounded-full bg-[#737373]" aria-hidden="true"></span>
+          <div class="contact-collab">
+            <div class="label">
+              <span class="lang-zh">{SITE.aboutSection.collabLabel.zh}</span>
+              <span class="lang-en">{SITE.aboutSection.collabLabel.en}</span>
+            </div>
+            <ul>
+              {SITE.aboutSection.collabItems.map((item) => (
+                <li>
                   <span>
-                    <span class="lang-zh">{SITE.aboutSection.teamNote.zh}</span>
-                    <span class="lang-en">{SITE.aboutSection.teamNote.en}</span>
-                    <a
-                      href={SITE.aboutSection.teamUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="ml-1 font-mono-code text-xs text-[#525252] underline decoration-[#d4d4d4] underline-offset-4 hover:text-[#111111] hover:decoration-[#111111]"
-                    >noxdi.ai ↗</a>
+                    <span class="lang-zh">{item.zh}</span>
+                    <span class="lang-en">{item.en}</span>
                   </span>
                 </li>
-              </ul>
-            </div>
-
-            <p class="mt-4 border-t border-[#e5e5e5] pt-4 text-[0.84rem] leading-[1.68] text-[#525252]">
-              <span class="lang-zh">{SITE.aboutSection.contactNote.zh}</span>
-              <span class="lang-en">{SITE.aboutSection.contactNote.en}</span>
-            </p>
+              ))}
+              <li>
+                <span>
+                  <span class="lang-zh">{SITE.aboutSection.teamNote.zh}</span>
+                  <span class="lang-en">{SITE.aboutSection.teamNote.en}</span>
+                  <a
+                    href={SITE.aboutSection.teamUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >noxdi.ai ↗</a>
+                </span>
+              </li>
+            </ul>
           </div>
-        </div>
+
+          <p class="contact-note">
+            <span class="lang-zh">{SITE.aboutSection.contactNote.zh}</span>
+            <span class="lang-en">{SITE.aboutSection.contactNote.en}</span>
+          </p>
+        </aside>
       </div>
     </div>
   </section>
