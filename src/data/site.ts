@@ -64,8 +64,26 @@ export const SITE = {
       en: 'AI Agent Engineer · Forward Deployed Engineering (FDE)',
     },
     lead: {
-      zh: '我在宁波做制造与外贸一线的 AI Agent 工程（FDE），也维护 Local-First 开源工具。我关心的是，怎样让 Agent 算对报价、写准订单，在信息不足时停下来。',
-      en: 'I build AI agents for manufacturing and trade in Ningbo and maintain local-first open-source tools. My focus is helping agents calculate quotes, record orders accurately, and stop when information is missing.',
+      zh: '我在宁波做制造与外贸一线的 AI Agent 落地，也维护 Local-First 开源工具。我关心的是：怎样让 Agent 算对报价、写准订单，并在信息不足时停下来。',
+      en: 'I build AI agents for manufacturing and trade in Ningbo and maintain local-first open-source tools. My focus: helping agents calculate quotes accurately, record orders correctly, and stop when information is missing.',
+    },
+    status: {
+      label: { zh: '当前状态', en: 'Current Status' },
+      value: { zh: '开放交流与合作。', en: 'Open to collaboration.' },
+    },
+    chips: [
+      { zh: 'FDE 一线落地', en: 'FDE · Enterprise Delivery' },
+      { zh: '确定性 Harness', en: 'Deterministic Harness' },
+      { zh: 'Local-First 开源', en: 'Local-First Open Source' },
+    ],
+    statement: {
+      kicker: 'AI AGENT ENGINEERING · FDE',
+      line1: 'Guard the boundary.',
+      line2Lead: 'Then',
+      line2Rest: 'automate.',
+      sub: { zh: '好工程先守住边界，再谈自动化。', en: 'Hard boundaries first. Autonomy second.' },
+      footLeft: 'NINGBO, CHINA',
+      footRight: 'FDE / HARNESS / LOCAL-FIRST',
     },
     primaryCta: {
       zh: '精选作品',

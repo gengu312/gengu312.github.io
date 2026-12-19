@@ -7,7 +7,7 @@
   <meta name="description" content="Grok Bot Meetup Ningbo (2026.12.20) 4 分钟闪电分享极简演示稿：从本地优先到云端常驻，把 AI Agent 放进制造与外贸一线的 3 条 Harness 原则。" />
   <style>
     /* =====================================================================
-       Swiss Editorial Monochrome · 1920×1080 Fixed-Stage Deck
+       Swiss Editorial Monochrome · 1920×1080 Fixed-Stage Deck (8 Slides)
        Synced with gengu312.github.io (Dark LED default + Light Editorial)
        100% standalone offline HTML — zero external CDN dependencies.
     ===================================================================== */
@@ -126,7 +126,7 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--progress, 20%), transparent var(--progress, 20%));
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--progress, 12.5%), transparent var(--progress, 12.5%));
     }
 
     /* Header & Footer */
@@ -211,6 +211,115 @@
     }
 
     /* =====================================================================
+       MOTION SYSTEM — entrance & ambient animations
+       All disabled for print / ?export=1 / prefers-reduced-motion.
+    ===================================================================== */
+    @keyframes riseIn {
+      from { opacity: 0; transform: translate3d(0, 26px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideRightIn {
+      from { opacity: 0; transform: translate3d(-34px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes slideLeftIn {
+      from { opacity: 0; transform: translate3d(34px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes growX {
+      from { opacity: 0.4; transform: scaleX(0); }
+      to { opacity: 1; transform: scaleX(1); }
+    }
+
+    @keyframes svgDraw {
+      from { stroke-dashoffset: 1; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes softGlow {
+      0%, 100% { box-shadow: 0 0 0 0 transparent; }
+      50% { box-shadow: 0 0 0 10px var(--accent-soft); }
+    }
+
+    @keyframes markerPop {
+      from { opacity: 0; transform: translate(-50%, -50%) scale(0.86); }
+      to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    @keyframes markerPing {
+      0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.55; }
+      100% { transform: translate(-50%, -50%) scale(1.75); opacity: 0; }
+    }
+
+    @keyframes flowNudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(7px); }
+    }
+
+    .anim, .anim-fade, .anim-pop, .anim-left, .anim-right, .anim-grow-x {
+      opacity: 0;
+    }
+
+    .slide.active .anim {
+      animation: riseIn 0.62s var(--ease) both;
+      animation-delay: var(--d, 0s);
+    }
+
+    .slide.active .anim-fade {
+      animation: fadeIn 0.6s ease-out both;
+      animation-delay: var(--d, 0s);
+    }
+
+    .slide.active .anim-pop {
+      animation: popIn 0.56s var(--ease) both;
+      animation-delay: var(--d, 0s);
+    }
+
+    .slide.active .anim-left {
+      animation: slideRightIn 0.64s var(--ease) both;
+      animation-delay: var(--d, 0s);
+    }
+
+    .slide.active .anim-right {
+      animation: slideLeftIn 0.64s var(--ease) both;
+      animation-delay: var(--d, 0s);
+    }
+
+    .slide.active .anim-grow-x {
+      transform-origin: left center;
+      animation: growX 0.7s var(--ease) both;
+      animation-delay: var(--d, 0s);
+    }
+
+    .slide.active .s7-marker.anim-pop {
+      animation-name: markerPop;
+    }
+
+    .slide.active .draw {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: svgDraw 0.55s var(--ease) both;
+      animation-delay: var(--d, 0.4s);
+    }
+
+    .slide.active .flow-nudge {
+      animation: flowNudge 1.9s ease-in-out infinite;
+    }
+
+    /* =====================================================================
        SLIDE 1: Stark Editorial Cover (Zero Clutter)
     ===================================================================== */
     .s1-center {
@@ -218,7 +327,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      max-width: 1520px;
+      max-width: 1560px;
     }
 
     .s1-eyebrow {
@@ -279,7 +388,111 @@
     }
 
     /* =====================================================================
-       SLIDE 2: Rule 01 — 2-Node Split
+       SLIDE 2: Why It Matters — Demo vs Frontline
+    ===================================================================== */
+    .flow-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      margin-top: 30px;
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--ink-secondary);
+    }
+
+    .flow-strip .flow-arrow {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .flow-strip .flow-last {
+      color: var(--accent);
+    }
+
+    .s-pain-stage {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      align-items: stretch;
+      margin-block: 36px 30px;
+      max-height: 440px;
+    }
+
+    .risk-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 48px 44px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .risk-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 4px;
+      background: var(--accent);
+      transform-origin: left center;
+      animation: growX 0.7s var(--ease) both;
+      animation-delay: calc(var(--d, 0s) + 0.25s);
+    }
+
+    .risk-card.strong {
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, var(--surface) 0%, var(--accent-soft) 100%);
+    }
+
+    .risk-num {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .risk-title {
+      font-size: 66px;
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-top: 16px;
+    }
+
+    .risk-desc {
+      font-size: 33px;
+      font-weight: 550;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      margin-top: 22px;
+    }
+
+    .risk-card.strong .risk-desc {
+      color: var(--ink);
+    }
+
+    .risk-foot {
+      margin-top: auto;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       SLIDE 3: Rule 01 — 2-Node Split
     ===================================================================== */
     .s2-stage {
       flex: 1;
@@ -365,8 +578,13 @@
       letter-spacing: 0.08em;
     }
 
+    .s2-bridge svg .draw {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+
     /* =====================================================================
-       SLIDE 3: Rule 02 — Fail-Closed Flow
+       SLIDE 4: Rule 02 — Fail-Closed Flow
     ===================================================================== */
     .s3-stage {
       flex: 1;
@@ -383,8 +601,17 @@
       overflow: visible;
     }
 
+    .s3-svg .lock-box {
+      box-shadow: 0 0 0 0 transparent;
+    }
+
+    .slide.active .s3-svg .lock-box {
+      animation: softGlow 2.8s ease-in-out infinite;
+      animation-delay: 1.2s;
+    }
+
     /* =====================================================================
-       SLIDE 4: Rule 03 — 3-Column Strip
+       SLIDE 5: Rule 03 — 3-Column Strip
     ===================================================================== */
     .s4-stage {
       flex: 1;
@@ -408,6 +635,11 @@
     .tier-box.fuse {
       border: 2px solid var(--accent-border);
       background: linear-gradient(180deg, var(--surface) 0%, var(--accent-soft) 100%);
+    }
+
+    .slide.active .tier-box.fuse {
+      animation: riseIn 0.62s var(--ease) both, softGlow 2.8s ease-in-out infinite 1.6s;
+      animation-delay: var(--d, 0s), 1.6s;
     }
 
     .tier-code {
@@ -448,88 +680,310 @@
     }
 
     /* =====================================================================
-       SLIDE 5: Open Question + Giant QR
+       SLIDE 6: Boundary — Local-First x Cloud-Resident
     ===================================================================== */
-    .s5-stage {
+    .s6-stage {
       flex: 1;
       display: grid;
-      grid-template-columns: 1.26fr 0.74fr;
-      gap: 64px;
+      grid-template-columns: 1fr 112px 1fr;
+      align-items: stretch;
+      margin-block: 34px;
+    }
+
+    .compare-card {
+      border-radius: 24px;
+      padding: 52px 54px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 430px;
+    }
+
+    .compare-card.local {
+      border-color: var(--ok-border);
+      background: linear-gradient(140deg, var(--surface) 55%, var(--ok-soft) 100%);
+    }
+
+    .compare-card.cloud {
+      border-color: var(--cloud-border);
+      background: linear-gradient(140deg, var(--surface) 55%, var(--cloud-soft) 100%);
+    }
+
+    .compare-kicker {
+      font-family: var(--font-mono);
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .compare-card.local .compare-kicker { color: var(--ok); }
+    .compare-card.cloud .compare-kicker { color: var(--cloud); }
+
+    .compare-title {
+      font-size: 72px;
+      font-weight: 850;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin-top: 14px;
+    }
+
+    .compare-line {
+      font-size: 34px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-top: 12px;
+    }
+
+    .compare-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 18px;
+      margin-top: 34px;
+    }
+
+    .compare-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 31px;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+    }
+
+    .compare-chip i {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      flex: none;
+    }
+
+    .compare-card.local .compare-chip i { background: var(--ok); }
+    .compare-card.cloud .compare-chip i { background: var(--cloud); }
+
+    .compare-tag {
+      margin-top: auto;
+      padding-top: 28px;
+      font-family: var(--font-mono);
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+    }
+
+    .s6-mid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .s6-mid .dash-v {
+      flex: 1;
+      width: 0;
+      border-left: 3px dashed var(--accent);
+      opacity: 0.8;
+    }
+
+    .s6-mid .q-mark {
+      width: 78px;
+      height: 78px;
+      flex: none;
+      border-radius: 999px;
+      border: 2px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 42px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =====================================================================
+       SLIDE 7: Open Question — Where Is the Split?
+    ===================================================================== */
+    .s7-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 58px;
+      margin-block: 24px;
+    }
+
+    .s7-q {
+      font-size: 116px;
+      font-weight: 850;
+      letter-spacing: -0.04em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .s7-q .accent {
+      color: var(--accent);
+    }
+
+    .s7-sub {
+      max-width: 1420px;
+      margin-top: 28px;
+      font-size: 38px;
+      font-weight: 550;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    .s7-spectrum {
+      width: 100%;
+      max-width: 1520px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .s7-ends {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      font-family: var(--font-mono);
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .s7-ends .left { color: var(--ok); }
+    .s7-ends .right { color: var(--cloud); }
+
+    .s7-track-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 84px;
+    }
+
+    .s7-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: repeating-linear-gradient(90deg, var(--border-strong) 0 18px, transparent 18px 36px);
+    }
+
+    .s7-marker {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 82px;
+      height: 82px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 42px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .s7-marker::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 999px;
+      border: 2px solid var(--accent-border);
+      animation: markerPing 2.6s ease-out infinite;
+    }
+
+    /* =====================================================================
+       SLIDE 8: Thank You + Giant QR
+    ===================================================================== */
+    .s8-stage {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 80px;
       align-items: center;
       margin-block: 24px;
     }
 
-    .s5-left {
+    .s8-left {
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      align-items: flex-start;
     }
 
-    .split-box {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 20px;
-      padding: 44px 48px;
-    }
-
-    .split-box.local {
-      border-color: var(--ok-border);
-      background: linear-gradient(135deg, var(--surface) 58%, var(--ok-soft) 100%);
-    }
-
-    .split-box.cloud {
-      border-color: var(--cloud-border);
-      background: linear-gradient(135deg, var(--surface) 58%, var(--cloud-soft) 100%);
-    }
-
-    .split-kicker {
+    .s8-kicker {
       font-family: var(--font-mono);
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      margin-bottom: 14px;
+      letter-spacing: 0.1em;
+      color: var(--accent);
     }
 
-    .split-box.local .split-kicker { color: var(--ok); }
-    .split-box.cloud .split-kicker { color: var(--cloud); }
-
-    .split-title {
-      font-size: 46px;
-      font-weight: 800;
+    .s8-title {
+      font-size: 102px;
+      font-weight: 850;
+      letter-spacing: -0.04em;
+      line-height: 1.12;
       color: var(--ink);
-      margin-bottom: 14px;
+      margin-top: 24px;
     }
 
-    .split-line {
-      font-size: 30px;
+    .s8-title .accent {
+      color: var(--accent);
+    }
+
+    .s8-desc {
+      max-width: 850px;
+      margin-top: 26px;
+      font-size: 35px;
       font-weight: 550;
+      line-height: 1.62;
       color: var(--ink-secondary);
     }
 
-    .cut-row {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .cut-dash {
-      flex: 1;
-      border-top: 3px dashed var(--accent);
-      opacity: 0.85;
-    }
-
-    .cut-pill {
-      font-size: 36px;
+    .s8-url {
+      margin-top: 36px;
+      font-family: var(--font-mono);
+      font-size: 46px;
       font-weight: 800;
+      letter-spacing: -0.02em;
       color: var(--accent);
-      background: var(--accent-soft);
-      border: 2px solid var(--accent-border);
-      padding: 12px 34px;
-      border-radius: 999px;
-      white-space: nowrap;
     }
 
-    .s5-qr-card {
+    .s8-links {
+      width: 100%;
+      max-width: 860px;
+      margin-top: 26px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 27px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .s8-links span {
+      display: inline-block;
+      width: 124px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .s8-qr-card {
       background: var(--surface);
       border: 1.5px solid var(--border-strong);
       border-radius: 24px;
@@ -573,9 +1027,10 @@
 
     .qr-handles {
       font-family: var(--font-mono);
-      font-size: 24px;
+      font-size: 23px;
+      line-height: 1.45;
       color: var(--ink-muted);
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     /* =====================================================================
@@ -636,8 +1091,49 @@
       display: none !important;
     }
 
+    /* Export / reduced-motion: freeze everything in its final, visible state */
+    html[data-export="1"] .slide *,
+    html[data-export="1"] .slide *::before,
+    html[data-export="1"] .slide *::after {
+      animation: none !important;
+      opacity: 1 !important;
+    }
+
+    html[data-export="1"] .s7-marker {
+      transform: translate(-50%, -50%) !important;
+    }
+
+    html[data-export="1"] .slide .draw,
+    html[data-export="1"] .slide .s2-bridge .draw {
+      stroke-dashoffset: 0 !important;
+    }
+
+    html[data-export="1"] .s7-marker::after {
+      display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide *,
+      .slide *::before,
+      .slide *::after {
+        animation: none !important;
+      }
+
+      .anim, .anim-fade, .anim-pop, .anim-left, .anim-right, .anim-grow-x {
+        opacity: 1 !important;
+      }
+
+      .draw {
+        stroke-dashoffset: 0 !important;
+      }
+
+      .s7-marker::after {
+        display: none;
+      }
+    }
+
     /* =====================================================================
-       Print / PDF Export: Exact 5 pages of 1920×1080
+       Print / PDF Export: Exact 8 pages of 1920×1080
     ===================================================================== */
     @page {
       size: 1920px 1080px;
@@ -671,6 +1167,21 @@
         page-break-after: auto;
         break-after: auto;
       }
+
+      .slide *,
+      .slide *::before,
+      .slide *::after {
+        animation: none !important;
+        opacity: 1 !important;
+      }
+
+      .slide .draw {
+        stroke-dashoffset: 0 !important;
+      }
+
+      .s7-marker::after {
+        display: none !important;
+      }
     }
   </style>
 </head>
@@ -679,39 +1190,94 @@
     <main class="deck" id="deck" aria-label="3 Harness Principles — Grok Bot Meetup Ningbo">
 
       <!-- SLIDE 1: Stark Cover -->
-      <section class="slide active" data-slide="1" style="--progress: 20%;">
-        <header class="top-bar">
+      <section class="slide active" data-slide="1" style="--progress: 12.5%;">
+        <header class="top-bar anim-fade" style="--d: 0.45s;">
           <span><span class="tag">GROK BOT MEETUP NINGBO</span> · 2026.12.20</span>
-          <span>01 / 05</span>
+          <span>01 / 08</span>
         </header>
 
         <div class="s1-center">
-          <div class="s1-eyebrow">LOCAL-FIRST × CLOUD AGENT</div>
-          <h1 class="s1-title">
+          <div class="s1-eyebrow anim" style="--d: 0.06s;">LOCAL-FIRST × CLOUD AGENT</div>
+          <h1 class="s1-title anim" style="--d: 0.16s;">
             把 AI Agent 放进制造与外贸一线
             <span class="accent">3 条 Harness 原则</span>
           </h1>
-          <div class="s1-rule"></div>
-          <p class="s1-lead">从一张报价单说起：模型很聪明，<strong>放心上岗靠工程护栏</strong>。</p>
+          <div class="s1-rule anim-grow-x" style="--d: 0.42s;"></div>
+          <p class="s1-lead anim" style="--d: 0.52s;">从一张报价单说起：模型很聪明，<strong>放心上岗靠工程护栏</strong>。</p>
         </div>
 
-        <footer class="bottom-bar">
-          <div class="s1-foot-author">Ziheng Guo · Ethan <span>AI Agent 工程与一线落地 (FDE)</span></div>
+        <footer class="bottom-bar anim-fade" style="--d: 0.7s;">
+          <div class="s1-foot-author">Ziheng Guo · Ethan <span>AI Agent 工程师 · 一线落地（FDE）</span></div>
           <span class="mono-meta">NINGBO, CHINA</span>
         </footer>
       </section>
 
-      <!-- SLIDE 2: Rule 01 -->
-      <section class="slide" data-slide="2" style="--progress: 40%;">
-        <header class="top-bar">
-          <span><span class="tag">PRINCIPLE 01 / 03</span> · 询价 → 报价</span>
-          <span>02 / 05</span>
+      <!-- SLIDE 2: Why it matters -->
+      <section class="slide" data-slide="2" style="--progress: 25%;">
+        <header class="top-bar anim-fade">
+          <span><span class="tag">WHY IT MATTERS</span> · DEMO → 一线</span>
+          <span>02 / 08</span>
         </header>
 
-        <h2 class="headline">报价里的算术，交给<span class="accent">确定性脚本</span></h2>
+        <div>
+          <h2 class="headline anim" style="--d: 0.06s;">Demo 很惊艳，一线为什么<span class="accent">不敢用</span>？</h2>
+          <div class="flow-strip anim" style="--d: 0.2s;" aria-label="一张报价单的流程">
+            <span>客户询价</span>
+            <span class="flow-arrow flow-nudge" aria-hidden="true">→</span>
+            <span>Agent 报价</span>
+            <span class="flow-arrow flow-nudge" aria-hidden="true">→</span>
+            <span>确认转订单</span>
+            <span class="flow-arrow flow-nudge" aria-hidden="true">→</span>
+            <span class="flow-last">写库 / 外发</span>
+          </div>
+        </div>
+
+        <div class="s-pain-stage">
+          <article class="risk-card anim" style="--d: 0.24s;">
+            <div>
+              <div class="risk-num">RISK · 01</div>
+              <h3 class="risk-title">算错账</h3>
+              <p class="risk-desc">阶梯价、汇率、箱规——差一个小数点，就是实际损失。</p>
+            </div>
+            <div class="risk-foot">ARITHMETIC</div>
+          </article>
+
+          <article class="risk-card anim" style="--d: 0.38s;">
+            <div>
+              <div class="risk-num">RISK · 02</div>
+              <h3 class="risk-title">写错单</h3>
+              <p class="risk-desc">数量、单价、发货对象——一步写错，就可能发出去。</p>
+            </div>
+            <div class="risk-foot">SIDE EFFECT</div>
+          </article>
+
+          <article class="risk-card strong anim" style="--d: 0.52s;">
+            <div>
+              <div class="risk-num">RISK · 03</div>
+              <h3 class="risk-title">没人兜底</h3>
+              <p class="risk-desc">7×24 自动在跑，出了异常，谁来喊停？</p>
+            </div>
+            <div class="risk-foot">NO SAFETY NET</div>
+          </article>
+        </div>
+
+        <footer class="bottom-bar anim-fade" style="--d: 0.85s;">
+          <p class="quote"><span class="q">“</span>模型能力决定上限，能不能放心上岗，看外面那层 Harness。</p>
+          <span class="mono-meta">DEMO ≠ PRODUCTION</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 3: Rule 01 -->
+      <section class="slide" data-slide="3" style="--progress: 37.5%;">
+        <header class="top-bar anim-fade">
+          <span><span class="tag">PRINCIPLE 01 / 03</span> · 询价 → 报价</span>
+          <span>03 / 08</span>
+        </header>
+
+        <h2 class="headline anim" style="--d: 0.06s;">报价里的算术，交给<span class="accent">确定性脚本</span></h2>
 
         <div class="s2-stage">
-          <article class="node-box">
+          <article class="node-box anim-left" style="--d: 0.16s;">
             <div>
               <div class="node-kicker">PROBABILISTIC</div>
               <div class="node-name">LLM</div>
@@ -720,15 +1286,15 @@
             <div class="node-badge">擅长听懂人话</div>
           </article>
 
-          <div class="s2-bridge" aria-hidden="true">
+          <div class="s2-bridge anim-fade" style="--d: 0.42s;" aria-hidden="true">
             <span>JSON</span>
             <svg width="150" height="44" viewBox="0 0 150 44" fill="none">
-              <line x1="8" y1="22" x2="128" y2="22" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" />
-              <polyline points="112,8 134,22 112,36" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <line class="draw" style="--d: 0.5s;" pathLength="1" x1="8" y1="22" x2="128" y2="22" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" />
+              <polyline class="draw" style="--d: 0.72s;" pathLength="1" points="112,8 134,22 112,36" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
 
-          <article class="node-box ok">
+          <article class="node-box ok anim-right" style="--d: 0.56s;">
             <div>
               <div class="node-kicker">DETERMINISTIC</div>
               <div class="node-name">确定性脚本</div>
@@ -738,84 +1304,102 @@
           </article>
         </div>
 
-        <footer class="bottom-bar">
-          <p class="quote"><span class="q">“</span>模型理解模糊的需求，代码守住确定的账本。”</p>
+        <footer class="bottom-bar anim-fade" style="--d: 0.95s;">
+          <p class="quote"><span class="q">“</span>模型理解模糊的需求，代码守住确定的账本。</p>
           <span class="mono-meta">DETERMINISTIC CORE</span>
         </footer>
       </section>
 
-      <!-- SLIDE 3: Rule 02 -->
-      <section class="slide" data-slide="3" style="--progress: 60%;">
-        <header class="top-bar">
+      <!-- SLIDE 4: Rule 02 -->
+      <section class="slide" data-slide="4" style="--progress: 50%;">
+        <header class="top-bar anim-fade">
           <span><span class="tag">PRINCIPLE 02 / 03</span> · 报价 → 订单</span>
-          <span>03 / 05</span>
+          <span>04 / 08</span>
         </header>
 
-        <h2 class="headline">转订单前，先预览、再确认<span class="mono-sub">Fail-Closed</span></h2>
+        <h2 class="headline anim" style="--d: 0.06s;">转订单前，先预览、再确认<span class="mono-sub">Fail-Closed</span></h2>
 
         <div class="s3-stage">
           <svg class="s3-svg" viewBox="0 0 1688 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fail-Closed 两段式门禁图">
             <!-- 1. Preview -->
-            <rect x="0" y="52" width="352" height="164" rx="20" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2" />
-            <text x="40" y="106" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="24" font-weight="700">01 · DRY-RUN</text>
-            <text x="40" y="168" fill="var(--ink)" font-family="var(--font-sans)" font-size="40" font-weight="800">订单预览</text>
+            <g class="anim" style="--d: 0.16s;">
+              <rect x="0" y="52" width="352" height="164" rx="20" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2" />
+              <text x="40" y="106" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="24" font-weight="700">01 · DRY-RUN</text>
+              <text x="40" y="168" fill="var(--ink)" font-family="var(--font-sans)" font-size="40" font-weight="800">订单预览</text>
+            </g>
 
-            <line x1="358" y1="134" x2="434" y2="134" stroke="var(--ink-muted)" stroke-width="4" stroke-linecap="round" />
-            <polyline points="420,120 440,134 420,148" stroke="var(--ink-muted)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <g class="anim-fade" style="--d: 0.42s;">
+              <line x1="358" y1="134" x2="434" y2="134" stroke="var(--ink-muted)" stroke-width="4" stroke-linecap="round" />
+              <polyline points="420,120 440,134 420,148" stroke="var(--ink-muted)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
 
             <!-- 2. Code Gate -->
-            <rect x="446" y="52" width="352" height="164" rx="20" fill="var(--surface)" stroke="var(--accent-border)" stroke-width="2.5" />
-            <text x="486" y="106" fill="var(--accent)" font-family="var(--font-mono)" font-size="24" font-weight="700">02 · CODE GATE</text>
-            <text x="486" y="168" fill="var(--ink)" font-family="var(--font-sans)" font-size="40" font-weight="800">代码预检</text>
+            <g class="anim" style="--d: 0.32s;">
+              <rect x="446" y="52" width="352" height="164" rx="20" fill="var(--surface)" stroke="var(--accent-border)" stroke-width="2.5" />
+              <text x="486" y="106" fill="var(--accent)" font-family="var(--font-mono)" font-size="24" font-weight="700">02 · CODE GATE</text>
+              <text x="486" y="168" fill="var(--ink)" font-family="var(--font-sans)" font-size="40" font-weight="800">代码预检</text>
+            </g>
 
-            <line x1="804" y1="134" x2="880" y2="134" stroke="var(--ok)" stroke-width="4" stroke-linecap="round" />
-            <polyline points="866,120 886,134 866,148" stroke="var(--ok)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <g class="anim-fade" style="--d: 0.6s;">
+              <line x1="804" y1="134" x2="880" y2="134" stroke="var(--ok)" stroke-width="4" stroke-linecap="round" />
+              <polyline points="866,120 886,134 866,148" stroke="var(--ok)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
 
             <!-- 3. Human Approval -->
-            <rect x="892" y="52" width="352" height="164" rx="20" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2" />
-            <text x="932" y="106" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="24" font-weight="700">03 · APPROVAL</text>
-            <text x="932" y="168" fill="var(--ink)" font-family="var(--font-sans)" font-size="40" font-weight="800">人工确认</text>
+            <g class="anim" style="--d: 0.48s;">
+              <rect x="892" y="52" width="352" height="164" rx="20" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2" />
+              <text x="932" y="106" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="24" font-weight="700">03 · APPROVAL</text>
+              <text x="932" y="168" fill="var(--ink)" font-family="var(--font-sans)" font-size="40" font-weight="800">人工确认</text>
+            </g>
 
-            <line x1="1250" y1="134" x2="1326" y2="134" stroke="var(--ok)" stroke-width="4" stroke-linecap="round" />
-            <polyline points="1312,120 1332,134 1312,148" stroke="var(--ok)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <g class="anim-fade" style="--d: 0.78s;">
+              <line x1="1250" y1="134" x2="1326" y2="134" stroke="var(--ok)" stroke-width="4" stroke-linecap="round" />
+              <polyline points="1312,120 1332,134 1312,148" stroke="var(--ok)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
 
             <!-- 4. Safe Commit -->
-            <rect x="1338" y="52" width="350" height="164" rx="20" fill="var(--ok-soft)" stroke="var(--ok-border)" stroke-width="2.5" />
-            <text x="1378" y="106" fill="var(--ok)" font-family="var(--font-mono)" font-size="24" font-weight="700">COMMIT</text>
-            <text x="1378" y="168" fill="var(--ink)" font-family="var(--font-sans)" font-size="40" font-weight="800">写入订单</text>
+            <g class="anim" style="--d: 0.66s;">
+              <rect x="1338" y="52" width="350" height="164" rx="20" fill="var(--ok-soft)" stroke="var(--ok-border)" stroke-width="2.5" />
+              <text x="1378" y="106" fill="var(--ok)" font-family="var(--font-mono)" font-size="24" font-weight="700">COMMIT</text>
+              <text x="1378" y="168" fill="var(--ink)" font-family="var(--font-sans)" font-size="40" font-weight="800">写入订单</text>
+            </g>
 
             <!-- Fail-Closed drop branches -->
-            <path d="M 622 220 L 622 332" stroke="var(--accent)" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round" />
-            <polyline points="608,320 622,340 636,320" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <g class="anim-fade" style="--d: 0.92s;">
+              <path d="M 622 220 L 622 332" stroke="var(--accent)" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round" />
+              <polyline points="608,320 622,340 636,320" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
 
-            <path d="M 1068 220 L 1068 332" stroke="var(--accent)" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round" />
-            <polyline points="1054,320 1068,340 1082,320" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 1068 220 L 1068 332" stroke="var(--accent)" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round" />
+              <polyline points="1054,320 1068,340 1082,320" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
 
-            <text x="845" y="294" text-anchor="middle" fill="var(--accent)" font-family="var(--font-sans)" font-size="28" font-weight="700">缺失 · 超时 · 歧义</text>
+              <text x="845" y="294" text-anchor="middle" fill="var(--accent)" font-family="var(--font-sans)" font-size="28" font-weight="700">缺失 · 超时 · 歧义</text>
+            </g>
 
             <!-- Fail-Closed Lock Box -->
-            <rect x="446" y="352" width="798" height="114" rx="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5" />
-            <text x="845" y="422" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="36" font-weight="800">×  FAIL-CLOSED · 停下交人</text>
+            <g class="anim-pop" style="--d: 1.06s;">
+              <rect class="lock-box" x="446" y="352" width="798" height="114" rx="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5" />
+              <text x="845" y="422" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="36" font-weight="800">×  FAIL-CLOSED · 停下交人</text>
+            </g>
           </svg>
         </div>
 
-        <footer class="bottom-bar">
-          <p class="quote"><span class="q">“</span>宁可停下等一等，也别悄悄写错一条数据。”</p>
+        <footer class="bottom-bar anim-fade" style="--d: 1.2s;">
+          <p class="quote"><span class="q">“</span>宁可停下等一等，也别悄悄写错一条数据。</p>
           <span class="mono-meta">CODE GATE &gt; PROMPT</span>
         </footer>
       </section>
 
-      <!-- SLIDE 4: Rule 03 -->
-      <section class="slide" data-slide="4" style="--progress: 80%;">
-        <header class="top-bar">
+      <!-- SLIDE 5: Rule 03 -->
+      <section class="slide" data-slide="5" style="--progress: 62.5%;">
+        <header class="top-bar anim-fade">
           <span><span class="tag">PRINCIPLE 03 / 03</span> · 改规则 → 验收</span>
-          <span>04 / 05</span>
+          <span>05 / 08</span>
         </header>
 
-        <h2 class="headline">干活的模型，不验收自己</h2>
+        <h2 class="headline anim" style="--d: 0.06s;">干活的模型，不验收自己</h2>
 
         <div class="s4-stage">
-          <article class="tier-box">
+          <article class="tier-box anim" style="--d: 0.16s;">
             <div>
               <div class="tier-code">L1</div>
               <h3 class="tier-title">确定性机验</h3>
@@ -823,13 +1407,13 @@
             <p class="tier-desc">类型 · Lint · 单测<br />机器能判的先判</p>
           </article>
 
-          <div class="tier-arrow" aria-hidden="true">
+          <div class="tier-arrow anim-fade" style="--d: 0.36s;" aria-hidden="true">
             <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
               <polyline points="12,8 24,18 12,28" stroke="var(--ink-muted)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
 
-          <article class="tier-box">
+          <article class="tier-box anim" style="--d: 0.44s;">
             <div>
               <div class="tier-code">L2</div>
               <h3 class="tier-title">独立干净验收</h3>
@@ -837,13 +1421,13 @@
             <p class="tier-desc">干净上下文 · 只读审查<br />避免“自我说服”</p>
           </article>
 
-          <div class="tier-arrow" aria-hidden="true">
+          <div class="tier-arrow anim-fade" style="--d: 0.64s;" aria-hidden="true">
             <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
               <polyline points="12,8 24,18 12,28" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
 
-          <article class="tier-box fuse">
+          <article class="tier-box fuse anim" style="--d: 0.72s;">
             <div>
               <div class="tier-code">FUSE</div>
               <h3 class="tier-title">两轮就停</h3>
@@ -852,41 +1436,115 @@
           </article>
         </div>
 
-        <footer class="bottom-bar">
-          <p class="quote"><span class="q">“</span>别让选手兼裁判，给自动修复留个刹车。”</p>
+        <footer class="bottom-bar anim-fade" style="--d: 1s;">
+          <p class="quote"><span class="q">“</span>别让选手兼裁判，给自动修复留个刹车。</p>
           <span class="mono-pill">个人经验 · l2-verifier</span>
         </footer>
       </section>
 
-      <!-- SLIDE 5: Open Question + Giant QR -->
-      <section class="slide" data-slide="5" style="--progress: 100%;">
-        <header class="top-bar">
-          <span><span class="tag">OPEN QUESTION</span> · LOCAL-FIRST ↔ CLOUD</span>
-          <span>05 / 05</span>
+      <!-- SLIDE 6: Boundary -->
+      <section class="slide" data-slide="6" style="--progress: 75%;">
+        <header class="top-bar anim-fade">
+          <span><span class="tag">BOUNDARY</span> · LOCAL-FIRST ↔ CLOUD-RESIDENT</span>
+          <span>06 / 08</span>
         </header>
 
-        <div class="s5-stage">
-          <div class="s5-left">
-            <div class="split-box local">
-              <div class="split-kicker">LOCAL-FIRST · lifeos-starter</div>
-              <div class="split-title">本地优先</div>
-              <div class="split-line">核心主数据 · 确定性校验 · 敏感凭证</div>
-            </div>
+        <h2 class="headline anim" style="--d: 0.06s;">哪些留在本地，哪些<span class="accent">交给云端</span>？</h2>
 
-            <div class="cut-row">
-              <div class="cut-dash"></div>
-              <div class="cut-pill">最佳切分线画在哪？</div>
-              <div class="cut-dash"></div>
+        <div class="s6-stage">
+          <article class="compare-card local anim-left" style="--d: 0.16s;">
+            <div>
+              <div class="compare-kicker">LOCAL-FIRST · lifeos-starter</div>
+              <h3 class="compare-title">本地优先</h3>
+              <p class="compare-line">把底牌留在自己手里</p>
+              <div class="compare-list">
+                <span class="compare-chip"><i></i>核心主数据</span>
+                <span class="compare-chip"><i></i>确定性校验</span>
+                <span class="compare-chip"><i></i>敏感凭证</span>
+              </div>
             </div>
+            <div class="compare-tag">纯 Markdown · 个人上下文留在本地</div>
+          </article>
 
-            <div class="split-box cloud">
-              <div class="split-kicker">CLOUD COMPUTER · Grok Bot</div>
-              <div class="split-title">云端常驻</div>
-              <div class="split-line">7×24 值守 · 跨平台跟进 · 草稿与提醒</div>
+          <div class="s6-mid" aria-hidden="true">
+            <div class="dash-v"></div>
+            <div class="q-mark anim-pop" style="--d: 0.5s;">?</div>
+            <div class="dash-v"></div>
+          </div>
+
+          <article class="compare-card cloud anim-right" style="--d: 0.3s;">
+            <div>
+              <div class="compare-kicker">CLOUD COMPUTER · Grok Bot</div>
+              <h3 class="compare-title">云端常驻</h3>
+              <p class="compare-line">把 7×24 的跟进交出去</p>
+              <div class="compare-list">
+                <span class="compare-chip"><i></i>7×24 值守</span>
+                <span class="compare-chip"><i></i>跨平台跟进</span>
+                <span class="compare-chip"><i></i>草稿与提醒</span>
+              </div>
+            </div>
+            <div class="compare-tag">一台常驻云端的电脑 · 跨平台自动执行</div>
+          </article>
+        </div>
+
+        <footer class="bottom-bar anim-fade" style="--d: 0.78s;">
+          <p class="quote"><span class="q">“</span>不是非此即彼，而是一套混合系统的前后两层。</p>
+          <span class="mono-meta">HYBRID BY DESIGN</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 7: Open Question -->
+      <section class="slide" data-slide="7" style="--progress: 87.5%;">
+        <header class="top-bar anim-fade">
+          <span><span class="tag">OPEN QUESTION</span> · 想请教全场</span>
+          <span>07 / 08</span>
+        </header>
+
+        <div class="s7-stage">
+          <div>
+            <h2 class="s7-q anim" style="--d: 0.06s;">最佳切分线，<span class="accent">画在哪？</span></h2>
+            <p class="s7-sub anim" style="--d: 0.24s;">哪些数据和校验该留在本地？<br />哪些 7×24 的跟进，最适合交给云端常驻电脑？</p>
+          </div>
+
+          <div class="s7-spectrum">
+            <div class="s7-ends anim-fade" style="--d: 0.46s;">
+              <span class="left">LOCAL-FIRST · 数据与校验留在本地</span>
+              <span class="right">云端常驻 · 7×24 自动化交给云端</span>
+            </div>
+            <div class="s7-track-wrap">
+              <div class="s7-track anim-grow-x" style="--d: 0.42s;"></div>
+              <div class="s7-marker anim-pop" style="--d: 0.75s;">?</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="bottom-bar anim-fade" style="--d: 0.95s;">
+          <div class="s1-foot-author">Ziheng Guo · Ethan <span>Ningbo · 会后场边见</span></div>
+          <span class="mono-meta">YOUR TURN</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 8: Thank You + Giant QR -->
+      <section class="slide" data-slide="8" style="--progress: 100%;">
+        <header class="top-bar anim-fade">
+          <span><span class="tag">THANK YOU</span> · 会后场边见</span>
+          <span>08 / 08</span>
+        </header>
+
+        <div class="s8-stage">
+          <div class="s8-left">
+            <div class="s8-kicker anim" style="--d: 0.06s;">THANK YOU · 谢谢大家</div>
+            <h2 class="s8-title anim" style="--d: 0.14s;">会后欢迎<span class="accent">来聊。</span></h2>
+            <p class="s8-desc anim" style="--d: 0.24s;">完整笔记、开源项目与联系方式都在个人主页。如果你对 Agent 工作流、工程护栏，或本地与云端怎么切有自己的做法，欢迎来找我。</p>
+            <div class="s8-url anim" style="--d: 0.34s;">gengu312.github.io</div>
+            <div class="s8-links anim" style="--d: 0.44s;">
+              <div><span>文章</span>gengu312.github.io/notes/three-harness-rules/</div>
+              <div><span>X</span>@EthanGuo312</div>
+              <div><span>GitHub</span>@gengu312</div>
             </div>
           </div>
 
-          <aside class="s5-qr-card" aria-label="扫码访问个人主页">
+          <aside class="s8-qr-card anim-pop" style="--d: 0.34s;" aria-label="扫码访问个人主页">
             <div class="qr-white" title="https://gengu312.github.io">
               <svg viewBox="-3 -3 35 35" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR Code for https://gengu312.github.io">
                 <rect x="-3" y="-3" width="35" height="35" fill="#ffffff" />
@@ -896,14 +1554,14 @@
             <div>
               <div class="qr-label">笔记 · 开源 · 联系方式</div>
               <div class="qr-domain">gengu312.github.io</div>
-              <div class="qr-handles">会后欢迎来聊你的切分方式</div>
+              <div class="qr-handles">X @EthanGuo312 · GitHub @gengu312<br />会后欢迎来聊你的切分方式</div>
             </div>
           </aside>
         </div>
 
-        <footer class="bottom-bar">
-          <div class="s1-foot-author">Ziheng Guo · Ethan <span>Ningbo · 会后场边见</span></div>
-          <span class="mono-meta">THANK YOU</span>
+        <footer class="bottom-bar anim-fade" style="--d: 0.75s;">
+          <div class="s1-foot-author">Ziheng Guo · Ethan <span>AI Agent 工程师 · 一线落地（FDE）</span></div>
+          <span class="mono-meta">NINGBO, CHINA</span>
         </footer>
       </section>
 
@@ -914,7 +1572,7 @@
   <nav class="hud" aria-label="Slide Controls">
     <a href="https://gengu312.github.io/notes/three-harness-rules/" title="返回文字全文">全文</a>
     <button id="btnPrev" title="上一页 (←)">←</button>
-    <span class="hud-count" id="counter">1 / 5</span>
+    <span class="hud-count" id="counter">1 / 8</span>
     <button id="btnNext" title="下一页 (→ / Space)">→</button>
     <button id="btnTheme" title="切换暗色 / 浅色 (T)">暗色</button>
     <button id="btnFs" title="全屏 (F)">全屏</button>
@@ -944,7 +1602,15 @@
 
       function show(idx) {
         current = Math.max(0, Math.min(slides.length - 1, idx));
-        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        slides.forEach((s, i) => {
+          const wasActive = s.classList.contains('active');
+          const isActive = i === current;
+          s.classList.toggle('active', isActive);
+          // Restart entrance animations when revisiting a slide
+          if (isActive && !wasActive) {
+            void s.offsetWidth;
+          }
+        });
         counter.textContent = `${current + 1} / ${slides.length}`;
       }
 

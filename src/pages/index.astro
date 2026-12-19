@@ -10,97 +10,175 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
 
 <Layout>
   <!-- 1. Hero -->
-  <section class="border-b border-[#e5e5e5] bg-white">
-    <div class="page-container py-12 sm:py-20 lg:py-24">
-      <div class="max-w-3xl">
-        <div class="mb-6 flex flex-wrap items-center gap-3">
-          <img
-            src={SITE.avatar}
-            alt="Ziheng Guo · Ethan"
-            width="44"
-            height="44"
-            class="h-11 w-11 rounded-full border border-[#e5e5e5] object-cover"
-          />
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+  <section class="hero-shell">
+    <div class="hero-grid">
+      <!-- Dark editorial visual panel -->
+      <div class="hero-visual">
+        <svg
+          class="hero-lines"
+          viewBox="0 0 900 1100"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <g class="hero-lines-static" fill="none" stroke-linecap="round">
+            <path d="M-60 870 C 120 690 250 820 380 610 S 610 330 960 180" />
+            <path d="M-80 930 C 150 760 290 880 430 660 S 680 380 980 250" />
+            <path d="M-40 780 C 140 640 250 720 370 520 S 600 240 900 90" />
+            <path d="M-100 1010 C 160 870 340 960 500 760 S 760 520 1000 420" />
+            <path d="M40 1100 C 180 920 360 980 520 820 S 790 600 1020 560" />
+            <path d="M-60 640 C 100 560 220 590 330 430 S 560 170 860 30" />
+          </g>
+          <g class="hero-lines-flow" fill="none" stroke-linecap="round">
+            <path d="M-60 870 C 120 690 250 820 380 610 S 610 330 960 180" />
+            <path d="M-100 1010 C 160 870 340 960 500 760 S 760 520 1000 420" />
+            <path d="M-80 930 C 150 760 290 880 430 660 S 680 380 980 250" />
+          </g>
+          <g class="hero-dots">
+            <circle cx="380" cy="610" r="3" />
+            <circle cx="430" cy="660" r="2.2" />
+            <circle cx="500" cy="760" r="3.4" />
+            <circle cx="330" cy="430" r="2.2" />
+            <circle cx="520" cy="820" r="2" />
+          </g>
+        </svg>
+
+        <div class="hero-visual-inner">
+          <div class="hero-visual-top">
+            <span class="hero-kicker">{SITE.hero.statement.kicker}</span>
+            <span class="hero-kicker">NB · UTC+8</span>
+          </div>
+
+          <div>
+            <p class="hero-statement">
+              {SITE.hero.statement.line1}<br />
+              <em>{SITE.hero.statement.line2Lead} {SITE.hero.statement.line2Rest}</em>
+            </p>
+            <p class="hero-statement-sub">
+              <span class="lang-zh">{SITE.hero.statement.sub.zh}</span>
+              <span class="lang-en">{SITE.hero.statement.sub.en}</span>
+            </p>
+          </div>
+
+          <div class="hero-visual-foot">
+            <span>{SITE.hero.statement.footLeft}</span>
+            <span>{SITE.hero.statement.footRight}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Light editorial content -->
+      <div class="hero-main">
+        <div class="hero-main-inner">
+          <div class="flex flex-wrap items-center gap-3">
+            <img
+              src={SITE.avatar}
+              alt="Ziheng Guo · Ethan"
+              width="40"
+              height="40"
+              class="h-10 w-10 rounded-full border border-[#e5e5e5] object-cover"
+            />
             <span class="eyebrow">
               <span class="lang-zh">{SITE.hero.eyebrow.zh}</span>
               <span class="lang-en">{SITE.hero.eyebrow.en}</span>
             </span>
-            <span class="hidden text-[#d4d4d4] sm:inline" aria-hidden="true">/</span>
-            <span class="inline-flex items-center gap-2 font-mono-code text-[0.72rem] text-[#525252]">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span class="lang-zh">开放交流与合作</span>
-              <span class="lang-en">Open to Collaboration</span>
+          </div>
+
+          <h1 class="hero-title hero-title-display mt-5 text-[#111111]">
+            Ziheng Guo · Ethan
+          </h1>
+
+          <p class="mt-3 font-mono-code text-[0.8125rem] text-[#6e6e6e]">
+            <span class="lang-zh">{SITE.hero.role.zh} · @{SITE.handle}</span>
+            <span class="lang-en">{SITE.hero.role.en} · @{SITE.handle}</span>
+          </p>
+
+          <p class="hero-lead mt-5 max-w-[54ch] text-[#404040]">
+            <span class="lang-zh">{SITE.hero.lead.zh}</span>
+            <span class="lang-en">{SITE.hero.lead.en}</span>
+          </p>
+
+          <div class="hero-status mt-6">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="font-mono-code text-[0.72rem] uppercase tracking-[0.05em] text-[#737373]">
+              <span class="lang-zh">{SITE.hero.status.label.zh}</span>
+              <span class="lang-en">{SITE.hero.status.label.en}</span>
+            </span>
+            <span class="font-medium text-[#111111]">
+              <span class="lang-zh">{SITE.hero.status.value.zh}</span>
+              <span class="lang-en">{SITE.hero.status.value.en}</span>
             </span>
           </div>
-        </div>
 
-        <h1 class="hero-title text-[#111111]">
-          Ziheng Guo · Ethan
-        </h1>
-
-        <p class="mt-3 font-mono-code text-[0.8125rem] text-[#6e6e6e]">
-          <span class="lang-zh">{SITE.hero.role.zh} · @{SITE.handle}</span>
-          <span class="lang-en">{SITE.hero.role.en} · @{SITE.handle}</span>
-        </p>
-
-        <p class="mt-5 max-w-[60ch] text-[1.03125rem] leading-[1.75] text-[#404040] sm:text-[1.09375rem]">
-          <span class="lang-zh">{SITE.hero.lead.zh}</span>
-          <span class="lang-en">{SITE.hero.lead.en}</span>
-        </p>
-
-        <div class="mt-7 flex flex-wrap items-center gap-3">
-          <a href="#work" class="btn-primary">
-            <span class="lang-zh">{SITE.hero.primaryCta.zh}</span>
-            <span class="lang-en">{SITE.hero.primaryCta.en}</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-          <a href="#notes" class="btn-secondary">
-            <span class="lang-zh">{SITE.hero.secondaryCta.zh}</span>
-            <span class="lang-en">{SITE.hero.secondaryCta.en}</span>
-          </a>
-          <a href="#about" class="btn-secondary">
-            <span class="lang-zh">{SITE.hero.tertiaryCta.zh}</span>
-            <span class="lang-en">{SITE.hero.tertiaryCta.en}</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Understated 2026-12-20 Talk Note Entry (above-the-fold accessible for meetup QR scans) -->
-      <a
-        href={FEATURED_ESSAY.href}
-        data-preserve-lang
-        class="group mt-10 flex flex-col justify-between gap-2.5 rounded-lg border border-[#e5e5e5] bg-[#fafafa] px-4 py-3.5 transition-colors hover:border-[#b8b8b8] hover:bg-[#f5f5f4] sm:mt-12 sm:flex-row sm:items-center sm:px-5"
-      >
-        <div class="min-w-0 space-y-1">
-          <div class="flex items-center gap-2 font-mono-code text-[0.72rem] text-[#9a3d1e]">
-            <span class="lang-zh">{SITE.hero.talkNoticeLabel.zh}</span>
-            <span class="lang-en">{SITE.hero.talkNoticeLabel.en}</span>
+          <div class="mt-6">
+            <div class="hero-chips">
+              {SITE.hero.chips.map((chip, idx) => (
+                <a href="#focus" class="hero-chip">
+                  <span>
+                    <span class="lang-zh">{chip.zh}</span>
+                    <span class="lang-en">{chip.en}</span>
+                  </span>
+                  <span class="hero-chip-idx" aria-hidden="true">0{idx + 1}</span>
+                </a>
+              ))}
+            </div>
           </div>
-          <div class="text-[0.9375rem] font-medium text-[#111111]">
-            <span class="lang-zh">{SITE.hero.talkNoticeTitle.zh}</span>
-            <span class="lang-en">{SITE.hero.talkNoticeTitle.en}</span>
+
+          <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href="#about" class="btn-primary">
+              <span class="lang-zh">联系我</span>
+              <span class="lang-en">Get in Touch</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#work" class="hero-text-link">
+              <span class="lang-zh">精选作品</span>
+              <span class="lang-en">Selected Work</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#notes" class="hero-text-link">
+              <span class="lang-zh">工程笔记</span>
+              <span class="lang-en">Writing</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- Meetup note entry (above-the-fold for QR scans) -->
+          <div class="hero-note mt-8">
+            <div class="font-mono-code text-[0.7rem] text-[#9a3d1e]">
+              <span class="lang-zh">{SITE.hero.talkNoticeLabel.zh}</span>
+              <span class="lang-en">{SITE.hero.talkNoticeLabel.en}</span>
+            </div>
+            <a href={FEATURED_ESSAY.href} data-preserve-lang class="group block">
+              <div class="text-[0.9rem] font-medium leading-snug text-[#111111] transition-colors group-hover:text-[#000000]">
+                <span class="lang-zh">{SITE.hero.talkNoticeTitle.zh}</span>
+                <span class="lang-en">{SITE.hero.talkNoticeTitle.en}</span>
+              </div>
+            </a>
+            <div class="flex items-center justify-between gap-3 font-mono-code text-xs">
+              <a
+                href="/slides/ningbo-2026/"
+                class="text-[#525252] underline decoration-[#d4d4d4] underline-offset-4 transition-colors hover:text-[#111111] hover:decoration-[#111111]"
+              >
+                <span class="lang-zh">查看 8 页演示稿 ↗</span>
+                <span class="lang-en">8-slide deck ↗</span>
+              </a>
+              <a
+                href={FEATURED_ESSAY.href}
+                data-preserve-lang
+                class="group inline-flex items-center gap-1 font-medium text-[#111111]"
+              >
+                <span class="lang-zh">阅读笔记</span>
+                <span class="lang-en">Read note</span>
+                <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
         </div>
-        <span class="shrink-0 font-mono-code text-xs font-medium text-[#525252] transition-transform group-hover:translate-x-0.5 group-hover:text-[#111111]">
-          <span class="lang-zh">阅读笔记 →</span>
-          <span class="lang-en">Read note →</span>
-        </span>
-      </a>
-      <div class="mt-2.5 flex justify-end">
-        <a
-          href="/slides/ningbo-2026/"
-          class="font-mono-code text-xs text-[#525252] underline decoration-[#d4d4d4] underline-offset-4 transition-colors hover:text-[#111111] hover:decoration-[#111111]"
-        >
-          <span class="lang-zh">查看 5 页演示稿 ↗</span>
-          <span class="lang-en">5-slide talk deck ↗</span>
-        </a>
       </div>
     </div>
   </section>
 
   <!-- 2. Focus & Collaboration -->
-  <section id="focus" class="border-b border-[#e5e5e5] bg-[#fafafa]">
+  <section id="focus" class="bg-white">
     <div class="page-container py-16 sm:py-20">
       <div class="max-w-2xl">
         <span class="eyebrow">{SITE.focusSection.eyebrow}</span>
@@ -116,7 +194,7 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
 
       <div class="mt-10 grid gap-5 md:grid-cols-3">
         {SITE.focusSection.pillars.map((pillar) => (
-          <article class="editorial-card editorial-card-hover flex flex-col justify-between p-6">
+          <article class="editorial-card editorial-card-hover flex flex-col justify-between bg-[#fafafa] p-6">
             <div>
               <div class="flex items-center justify-between gap-2 border-b border-[#f0f0f0] pb-3.5">
                 <span class="font-mono-code text-[0.72rem] tracking-[0.05em] text-[#737373]">
@@ -145,7 +223,7 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
   </section>
 
   <!-- 3. Selected Work -->
-  <section id="work" class="border-b border-[#e5e5e5] bg-white">
+  <section id="work" class="bg-white">
     <div class="page-container py-16 sm:py-20">
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div class="max-w-2xl">
@@ -306,7 +384,7 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
   </section>
 
   <!-- 4. Notes / Writing -->
-  <section id="notes" class="border-b border-[#e5e5e5] bg-[#fafafa]">
+  <section id="notes" class="bg-white">
     <div class="page-container py-16 sm:py-20">
       <div class="max-w-2xl">
         <span class="eyebrow">{SITE.notesSection.eyebrow}</span>
@@ -320,7 +398,7 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
         </p>
       </div>
 
-      <article class="editorial-card editorial-card-hover mt-9 p-6 sm:p-8">
+      <article class="editorial-card editorial-card-hover mt-9 bg-[#fafafa] p-6 sm:p-8">
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-code text-xs text-[#6e6e6e]">
           <time datetime={FEATURED_ESSAY.date}>{FEATURED_ESSAY.date}</time>
           <span aria-hidden="true">·</span>
@@ -365,8 +443,8 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
 
           <div class="flex flex-wrap items-center gap-3">
             <a href="/slides/ningbo-2026/" class="btn-secondary">
-              <span class="lang-zh">5 页演示稿</span>
-              <span class="lang-en">5-slide deck</span>
+              <span class="lang-zh">8 页演示稿</span>
+              <span class="lang-en">8-slide deck</span>
               <span aria-hidden="true">↗</span>
             </a>
             <a href={FEATURED_ESSAY.href} data-preserve-lang class="btn-primary">
