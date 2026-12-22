@@ -47,8 +47,8 @@ export const SITE = {
     en: 'Ziheng Guo · Ethan — AI Agent Engineer · FDE',
   },
   metaDescription: {
-    zh: 'Ziheng Guo（Ethan），常驻宁波的 AI Agent 工程师，专注一线落地（FDE）、确定性 Harness 护栏、Fail-Closed 审批边界与 Local-First 工具。',
-    en: 'Ziheng Guo (Ethan) is an AI Agent engineer working in Forward Deployed Engineering (FDE) in Ningbo, focused on deterministic harnesses, fail-closed write boundaries, and local-first tools.',
+    zh: 'Ziheng Guo（Ethan），常驻宁波的 AI Agent 工程师，专注制造与外贸一线落地（FDE）、确定性 Harness 护栏、Fail-Closed 审批边界与 Local-First 开源工具。',
+    en: 'Ziheng Guo (Ethan) is an AI Agent engineer in Ningbo focused on frontline manufacturing and trade deployments (FDE), deterministic harnesses, fail-closed write boundaries, and local-first open-source tools.',
   },
   location: {
     zh: '中国 · 宁波',

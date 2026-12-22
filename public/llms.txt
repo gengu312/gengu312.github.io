@@ -1,0 +1,37 @@
+# Ziheng Guo · Ethan
+
+> AI Agent Engineer & Forward Deployed Engineering (FDE) practitioner based in Ningbo, China. Focuses on frontline AI Agent deployments in manufacturing and foreign trade, deterministic harnesses, fail-closed write/approval boundaries, and local-first open-source tools.
+
+- Canonical URL: https://ethanguo.dev/
+- GitHub: https://github.com/ethanguo312
+- X: https://x.com/EthanGuo312
+- Email: gzh31266@gmail.com
+- Location: Ningbo, China (UTC+8)
+
+## Core Focus
+
+- **Frontline AI Agent Deployment (FDE)**: Turning real manufacturing and foreign-trade workflows (quoting, document QA, ERP/MES/CRM writes) into deterministic, auditable, low-maintenance production systems.
+- **Deterministic Harness & Fail-Closed Guardrails**: Separating fuzzy LLM intent parsing from 0-token deterministic scripts for pricing/arithmetic, enforcing preview-and-confirm approval tokens before external writes, and stopping safely when inputs are incomplete.
+- **Local-First & On-Device Tools**: Building plain-Markdown personal context systems, deterministic CLIs, Agent Skills, and native Apple Silicon MLX utilities with zero vendor lock-in.
+
+## Engineering Notes
+
+- [From Local-First to Cloud-Resident: 3 Harness Principles for Frontline AI Agents in Manufacturing & Trade](https://ethanguo.dev/notes/three-harness-rules/) (2026-12-20)
+  - Principle 1 (0-Token Deterministic Core): Let LLMs parse ambiguous intent and structured schemas, but keep quoting math, unit conversions, and validation in deterministic code.
+  - Principle 2 (Fail-Closed Two-Stage Writes): Every external write or send requires a structured preview and explicit approval token/confirmation; missing data stops the run instead of guessing.
+  - Principle 3 (Independent Verification & 2-Round Breaker): Run deterministic L1 checks first, then clean-context L2 verification for high-risk changes, blocking only on P0/P1 with a hard 2-round human escalation fuse.
+
+## Selected Open Source & Architecture
+
+- [l2-verifier](https://github.com/ethanguo312/l2-verifier): Tiered independent verification protocol (L1 deterministic gates -> clean-context L2 browser fuzzing or heterogeneous read-only diff review) with a hard 2-round circuit breaker.
+- [lifeos-starter](https://github.com/ethanguo312/lifeos-starter): Local-first personal context OS stored in plain Markdown with a 30-minute bootstrap skill, portable across AI tools and models.
+- [stashzero](https://github.com/ethanguo312/stashzero): Deterministic cross-platform bookmark Inbox Zero CLI & Agent Skill with 10 platform connectors, human-in-the-loop review, multimodal extraction, and hard verification gates before syncing to Obsidian, Markdown, or Notion.
+- [workflow-replay-skills](https://github.com/ethanguo312/workflow-replay-skills): Offline deterministic replay and decision-trace workflows for Agent Skills.
+- [deepseek-live-caption](https://github.com/ethanguo312/deepseek-live-caption): Native macOS real-time bilingual meeting captioning using CoreAudio Process Tap and local Apple Silicon MLX ASR (Cohere 2.0 / Qwen3-ASR) with screen-share stealth overlay.
+- [Production AI Agent Blueprint for Manufacturing & Trade](https://ethanguo.dev/#work): Anonymized three-layer guardrail architecture (intent parsing -> deterministic ledger/checks -> preview-and-confirm writes).
+
+## Collaboration & Contact
+
+- Open source: issues, PRs, and feedback welcome on [GitHub](https://github.com/ethanguo312).
+- Agent workflows & engineering guardrails: open to technical exchange, consulting, and focused project collaboration via `gzh31266@gmail.com` or [X (@EthanGuo312)](https://x.com/EthanGuo312).
+- Enterprise AI deployment: currently working at NOXDI (https://www.noxdi.ai/), which focuses on production enterprise AI deployments.

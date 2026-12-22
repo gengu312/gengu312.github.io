@@ -16,6 +16,8 @@ interface Props {
   descriptionEn?: string;
   canonicalPath?: string;
   isNotePage?: boolean;
+  articleDate?: string;
+  articleKeywords?: string[];
 }
 
 const {
@@ -25,20 +27,32 @@ const {
   descriptionEn = SITE.metaDescription.en,
   canonicalPath = '/',
   isNotePage = false,
+  articleDate,
+  articleKeywords = [],
 } = Astro.props;
 
 const canonicalUrl = `${SITE.url}${canonicalPath}`;
 const ogImageUrl = `${SITE.url}/og-image.png`;
+const personId = `${SITE.url}/#person`;
 
 const personSchema = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': personId,
   name: 'Ziheng Guo',
   alternateName: ['Ethan Guo', 'EthanGuo', SITE.xHandle],
   url: SITE.url,
   image: `${SITE.url}${SITE.avatar}`,
   description: SITE.metaDescription.en,
   jobTitle: SITE.hero.role.en,
+  knowsAbout: [
+    'AI Agent Harness',
+    'Forward Deployed Engineering (FDE)',
+    'Fail-Closed Guardrails',
+    'Manufacturing & Trade AI Workflows',
+    'Local-First Software',
+    'Apple Silicon MLX',
+  ],
   homeLocation: {
     '@type': 'Place',
     name: 'Ningbo, China',
@@ -46,6 +60,28 @@ const personSchema = JSON.stringify({
   email: `mailto:${SITE.email}`,
   sameAs: [SITE.githubUrl, SITE.xUrl],
 });
+
+const articleSchema = isNotePage
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: titleZh.replace(/ — Ziheng Guo · Ethan$/, ''),
+      alternativeHeadline: titleEn.replace(/ — Ziheng Guo · Ethan$/, ''),
+      description: descriptionZh,
+      url: canonicalUrl,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': canonicalUrl,
+      },
+      image: ogImageUrl,
+      inLanguage: ['zh-CN', 'en'],
+      ...(articleDate ? { datePublished: articleDate } : {}),
+      ...(articleKeywords.length > 0 ? { keywords: articleKeywords } : {}),
+      author: {
+        '@id': personId,
+      },
+    })
+  : null;
 ---
 
 <!doctype html>
@@ -85,6 +121,9 @@ const personSchema = JSON.stringify({
     <meta name="twitter:image" content={ogImageUrl} />
 
     <script type="application/ld+json" is:inline set:html={personSchema} />
+    {articleSchema && (
+      <script type="application/ld+json" is:inline set:html={articleSchema} />
+    )}
 
     <!-- Zero-FOUC Language Bootstrap -->
     <script

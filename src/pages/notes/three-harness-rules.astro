@@ -11,6 +11,14 @@ import { FEATURED_ESSAY } from '../../data/notes';
   descriptionEn={FEATURED_ESSAY.summary.en}
   canonicalPath={FEATURED_ESSAY.href}
   isNotePage={true}
+  articleDate={FEATURED_ESSAY.date}
+  articleKeywords={[
+    'AI Agent Harness',
+    'Forward Deployed Engineering',
+    'Fail-Closed Guardrails',
+    'Manufacturing & Trade',
+    'Local-First',
+  ]}
 >
   <article class="article-page">
     <div class="article-container">
@@ -56,11 +64,6 @@ import { FEATURED_ESSAY } from '../../data/notes';
           />
           <span class="name">Ziheng Guo · Ethan</span>
           <span class="handle">@{SITE.handle} · Ningbo</span>
-          <a href="/slides/ningbo-2026/" class="btn-secondary deck-btn">
-            <span class="lang-zh">8 页演示稿</span>
-            <span class="lang-en">8-Slide Deck</span>
-            <span aria-hidden="true">↗</span>
-          </a>
         </div>
       </header>
 
@@ -269,8 +272,8 @@ import { FEATURED_ESSAY } from '../../data/notes';
       <!-- Referenced Open Source & Next Steps -->
       <aside class="article-aside">
         <div class="label">
-          <span class="lang-zh">文中提及的开源项目与联系入口</span>
-          <span class="lang-en">Referenced Open Source &amp; Contact</span>
+          <span class="lang-zh">文中提及的开源项目与延伸交流</span>
+          <span class="lang-en">Referenced Open Source &amp; Next Steps</span>
         </div>
 
         <div class="actions">
@@ -290,10 +293,42 @@ import { FEATURED_ESSAY } from '../../data/notes';
           >
             <span class="font-mono-code">lifeos-starter ↗</span>
           </a>
-          <a href={`mailto:${SITE.email}`} class="btn-primary">
-            <span class="lang-zh">邮件交流：{SITE.email}</span>
-            <span class="lang-en">Email: {SITE.email}</span>
+          <a
+            href={SITE.xUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+          >
+            <span class="font-mono-code">X {SITE.xHandle} ↗</span>
           </a>
+          <button type="button" data-copy-email class="btn-primary">
+            <span class="lang-zh">复制邮箱 · {SITE.email}</span>
+            <span class="lang-en">Copy Email · {SITE.email}</span>
+          </button>
+        </div>
+
+        <div class="contact-collab">
+          <ul>
+            {SITE.aboutSection.collabItems.map((item) => (
+              <li>
+                <span>
+                  <span class="lang-zh">{item.zh}</span>
+                  <span class="lang-en">{item.en}</span>
+                </span>
+              </li>
+            ))}
+            <li>
+              <span>
+                <span class="lang-zh">{SITE.aboutSection.teamNote.zh}</span>
+                <span class="lang-en">{SITE.aboutSection.teamNote.en}</span>
+                <a
+                  href={SITE.aboutSection.teamUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >noxdi.ai ↗</a>
+              </span>
+            </li>
+          </ul>
         </div>
       </aside>
     </div>

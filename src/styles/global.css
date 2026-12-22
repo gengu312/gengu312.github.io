@@ -394,6 +394,7 @@ html[data-lang="en"] .lang-switch-btn[data-set-lang="en"] {
   font-size: 13.5px;
   font-weight: 600;
   letter-spacing: 0.01em;
+  cursor: pointer;
   transition: background-color 0.25s ease, transform 0.3s var(--ease-out);
 }
 
@@ -1370,10 +1371,6 @@ html[data-lang="en"] .lang-switch-btn[data-set-lang="en"] {
   color: var(--ink-muted);
 }
 
-.article-author .deck-btn {
-  margin-left: auto;
-}
-
 .prose-body {
   margin-top: 34px;
   font-size: 16px;
@@ -1612,6 +1609,16 @@ html[data-lang="en"] .lang-switch-btn[data-set-lang="en"] {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+.article-aside .contact-collab {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.article-aside .contact-collab ul {
+  margin-top: 0;
 }
 
 /* =====================================================================
