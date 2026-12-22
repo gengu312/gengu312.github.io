@@ -31,11 +31,11 @@ export interface CuratedWork {
 }
 
 export const SITE = {
-  url: 'https://gengu312.github.io',
-  handle: 'gengu312',
+  url: 'https://ethanguo.dev',
+  handle: 'ethanguo312',
   avatar: '/avatar.jpg',
   email: 'gzh31266@gmail.com',
-  githubUrl: 'https://github.com/gengu312',
+  githubUrl: 'https://github.com/ethanguo312',
   xUrl: 'https://x.com/EthanGuo312',
   xHandle: '@EthanGuo312',
   brand: {
@@ -205,7 +205,7 @@ export const SITE = {
         links: [
           {
             label: { zh: 'GitHub 仓库', en: 'GitHub Repo' },
-            href: 'https://github.com/gengu312/l2-verifier',
+            href: 'https://github.com/ethanguo312/l2-verifier',
             external: true,
           },
         ],
@@ -231,7 +231,7 @@ export const SITE = {
         links: [
           {
             label: { zh: 'GitHub 仓库', en: 'GitHub Repo' },
-            href: 'https://github.com/gengu312/lifeos-starter',
+            href: 'https://github.com/ethanguo312/lifeos-starter',
             external: true,
           },
         ],
@@ -257,12 +257,12 @@ export const SITE = {
         links: [
           {
             label: { zh: 'stashzero', en: 'stashzero' },
-            href: 'https://github.com/gengu312/stashzero',
+            href: 'https://github.com/ethanguo312/stashzero',
             external: true,
           },
           {
             label: { zh: 'workflow-replay-skills', en: 'workflow-replay-skills' },
-            href: 'https://github.com/gengu312/workflow-replay-skills',
+            href: 'https://github.com/ethanguo312/workflow-replay-skills',
             external: true,
           },
         ],
@@ -288,7 +288,7 @@ export const SITE = {
         links: [
           {
             label: { zh: 'GitHub 仓库', en: 'GitHub Repo' },
-            href: 'https://github.com/gengu312/deepseek-live-caption',
+            href: 'https://github.com/ethanguo312/deepseek-live-caption',
             external: true,
           },
         ],

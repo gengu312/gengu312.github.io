@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://gengu312.github.io',
+  site: 'https://ethanguo.dev',
   compressHTML: true,
   integrations: [sitemap()],
   vite: {

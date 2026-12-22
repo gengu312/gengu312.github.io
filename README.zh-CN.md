@@ -1,11 +1,11 @@
-# gengu312.github.io
+# ethanguo312.github.io
 
 [English](./README.md) · [简体中文](./README.zh-CN.md)
 
-**Ziheng Guo · Ethan**（`@gengu312`）的个人主页与工程笔记站点。
+**Ziheng Guo · Ethan**（`@ethanguo312`）的个人主页与工程笔记站点。
 
-- **线上访问**：https://gengu312.github.io
-- **首发工程笔记**：https://gengu312.github.io/notes/three-harness-rules/
+- **线上访问**：https://ethanguo.dev
+- **首发工程笔记**：https://ethanguo.dev/notes/three-harness-rules/
 
 ## 结构与特性
 

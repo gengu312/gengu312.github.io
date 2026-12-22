@@ -1,11 +1,11 @@
-# gengu312.github.io
+# ethanguo312.github.io
 
 [English](./README.md) · [简体中文](./README.zh-CN.md)
 
-Personal site and engineering notes of **Ziheng Guo · Ethan** (`@gengu312`).
+Personal site and engineering notes of **Ziheng Guo · Ethan** (`@ethanguo312`).
 
-- **Live Site**: https://gengu312.github.io
-- **Featured Note**: https://gengu312.github.io/notes/three-harness-rules/
+- **Live Site**: https://ethanguo.dev
+- **Featured Note**: https://ethanguo.dev/notes/three-harness-rules/
 
 ## Architecture & Highlights
 

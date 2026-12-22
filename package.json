@@ -1,9 +1,9 @@
 {
-  "name": "gengu312-portfolio",
+  "name": "ethanguo312-portfolio",
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal site & engineering notes of Ziheng Guo · Ethan (@gengu312)",
+  "description": "Personal site & engineering notes of Ziheng Guo · Ethan (@ethanguo312)",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
