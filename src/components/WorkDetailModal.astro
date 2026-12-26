@@ -1,0 +1,193 @@
+---
+import type { CuratedWork } from '../data/site';
+
+interface Props {
+  works: CuratedWork[];
+}
+
+const { works } = Astro.props;
+const total = works.length;
+---
+
+<dialog
+  id="work-dialog"
+  class="work-dialog"
+  closedby="any"
+  aria-labelledby="work-dialog-title"
+>
+  <h1 id="work-dialog-title" class="sr-only">Project Details</h1>
+
+  <header class="work-dialog-head">
+    <span class="work-dialog-pos" id="work-dialog-pos" role="status" aria-live="polite">
+      01 / 0{total}
+    </span>
+
+    <div class="work-dialog-nav">
+      <button type="button" id="work-dialog-prev" class="work-dialog-nav-btn">
+        <span aria-hidden="true">←</span>
+        <span class="lang-zh">上一项</span>
+        <span class="lang-en">Prev</span>
+      </button>
+      <button type="button" id="work-dialog-next" class="work-dialog-nav-btn">
+        <span class="lang-zh">下一项</span>
+        <span class="lang-en">Next</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <form method="dialog" class="shrink-0">
+      <button
+        type="submit"
+        class="work-dialog-close"
+        autofocus
+        aria-label="Close project details"
+      >
+        ×
+      </button>
+    </form>
+  </header>
+
+  <div class="work-dialog-body">
+    {works.map((work, idx) => (
+      <section
+        class="work-detail-panel"
+        data-work-panel={work.id}
+        data-work-index={String(idx)}
+        hidden
+      >
+        <div class="work-top">
+          <span class:list={['work-kind', work.featuredWide && 'warm']}>
+            <span class="lang-zh">{work.kind.zh}</span>
+            <span class="lang-en">{work.kind.en}</span>
+          </span>
+          <span class="work-index">{work.index}</span>
+        </div>
+
+        <h2 class="work-dialog-heading">
+          <span class="lang-zh">{work.title.zh}</span>
+          <span class="lang-en">{work.title.en}</span>
+        </h2>
+
+        <p class="work-dialog-sub">
+          <span class="lang-zh">{work.subtitle.zh}</span>
+          <span class="lang-en">{work.subtitle.en}</span>
+        </p>
+
+        <p class="work-dialog-desc">
+          <span class="lang-zh">{work.description.zh}</span>
+          <span class="lang-en">{work.description.en}</span>
+        </p>
+
+        <div class="work-dialog-section">
+          <div class="work-dialog-label">
+            <span class="lang-zh">关键工程设计</span>
+            <span class="lang-en">Key Engineering Details</span>
+          </div>
+          <ul class="work-highlights no-border">
+            {work.highlights.map((hl) => (
+              <li>
+                <span>
+                  <span class="lang-zh">{hl.zh}</span>
+                  <span class="lang-en">{hl.en}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="work-dialog-foot">
+          <div class="work-tags">
+            {work.tags.map((tag) => (
+              <span class="tag-pill">{tag}</span>
+            ))}
+          </div>
+
+          <div class="work-dialog-actions">
+            {work.links.map((link, linkIdx) => (
+              <a
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+                data-preserve-lang={!link.external ? '' : undefined}
+                class={linkIdx === 0 ? 'btn-primary' : 'btn-secondary'}
+              >
+                <span class="lang-zh">{link.label.zh}</span>
+                <span class="lang-en">{link.label.en}</span>
+                <span aria-hidden="true">{link.external ? ' ↗' : ' →'}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+</dialog>
+
+<script is:inline>
+  (function () {
+    var modal = document.getElementById('work-dialog');
+    if (!modal) return;
+    if (window.__wireDialog) window.__wireDialog(modal);
+
+    var panels = Array.prototype.slice.call(modal.querySelectorAll('[data-work-panel]'));
+    var posEl = document.getElementById('work-dialog-pos');
+    var prevBtn = document.getElementById('work-dialog-prev');
+    var nextBtn = document.getElementById('work-dialog-next');
+    var currentIdx = 0;
+
+    function pad2(n) {
+      return n < 10 ? '0' + n : String(n);
+    }
+
+    function showIndex(idx) {
+      if (!panels.length) return;
+      currentIdx = ((idx % panels.length) + panels.length) % panels.length;
+      panels.forEach(function (panel, i) {
+        panel.hidden = i !== currentIdx;
+      });
+      if (posEl) {
+        posEl.textContent = pad2(currentIdx + 1) + ' / ' + pad2(panels.length);
+      }
+      var body = modal.querySelector('.work-dialog-body');
+      if (body) body.scrollTop = 0;
+    }
+
+    function openWork(workId) {
+      var idx = panels.findIndex(function (p) {
+        return p.getAttribute('data-work-panel') === workId;
+      });
+      showIndex(idx === -1 ? 0 : idx);
+      if (!modal.open) {
+        modal.showModal();
+      }
+    }
+
+    document.querySelectorAll('[data-open-work]').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        var id = trigger.getAttribute('data-open-work');
+        if (id) openWork(id);
+      });
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        showIndex(currentIdx - 1);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        showIndex(currentIdx + 1);
+      });
+    }
+
+    modal.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        showIndex(currentIdx - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        showIndex(currentIdx + 1);
+      }
+    });
+  })();
+</script>

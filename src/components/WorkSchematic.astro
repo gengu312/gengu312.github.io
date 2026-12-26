@@ -1,179 +1,452 @@
 ---
+interface StageCopy {
+  id: string;
+  label: string;
+  zh: string;
+  en: string;
+  tone?: 'ice' | 'amber';
+}
+
 interface Props {
   variant: string;
 }
 
 const { variant } = Astro.props;
+
+const STAGES: Record<string, StageCopy[]> = {
+  'l2-verifier': [
+    {
+      id: 'l1',
+      label: '01 · L1 GATE',
+      zh: '先跑零 Token 确定性门禁（类型 / Lint / 单测），不通过直接拦截',
+      en: 'Zero-token deterministic checks (types / lint / tests) run first',
+      tone: 'ice',
+    },
+    {
+      id: 'l2',
+      label: '02 · L2 VERIFIER',
+      zh: '干净上下文独立 Verifier 做浏览器 Fuzz 或异构只读 Diff 审查，杜绝自我说服',
+      en: 'Clean-context verifier runs browser fuzzing or read-only diff review',
+      tone: 'ice',
+    },
+    {
+      id: 'fuse',
+      label: '03 · 2R FUSE',
+      zh: '仅 P0/P1 阻断；同一问题连续 2 轮未修复立即熔断并升级交人拍板',
+      en: 'Blocks only on P0/P1; halts after 2 failed rounds for human review',
+      tone: 'amber',
+    },
+  ],
+  'lifeos-starter': [
+    {
+      id: 'files',
+      label: '01 · ~/lifeos/',
+      zh: '目标、笔记与项目全以纯本地 Markdown 落盘，零数据库与 SaaS 锁定',
+      en: 'Goals, wiki, and projects live as plain local Markdown with zero lock-in',
+      tone: 'ice',
+    },
+    {
+      id: 'portable',
+      label: '02 · PORTABLE CONTEXT',
+      zh: '30 分钟 Bootstrap Skill 冷启动，任何模型或工具直接读写同一份长期记忆',
+      en: '30-min bootstrap skill lets any model or tool read/write shared memory',
+      tone: 'ice',
+    },
+  ],
+  stashzero: [
+    {
+      id: 'sources',
+      label: '01 · 10 SOURCES',
+      zh: '确定性 CLI 统一导出 10 类平台收藏与批注，不靠大模型猜链接',
+      en: 'Deterministic CLI exports bookmarks and memos from 10 platforms',
+      tone: 'ice',
+    },
+    {
+      id: 'gate',
+      label: '02 · VERIFY GATE',
+      zh: '保留人工备忘与核验清单，未通过硬校验门禁前绝不执行远端清理',
+      en: 'Preserves human memos and blocks remote cleanup until gate passes',
+      tone: 'ice',
+    },
+    {
+      id: 'sink',
+      label: '03 · LOCAL SINK',
+      zh: '通过校验后结构化写入 Obsidian / Markdown / Notion 本地知识库',
+      en: 'Writes verified structured notes into Obsidian, Markdown, or Notion',
+      tone: 'amber',
+    },
+  ],
+  'deepseek-live-caption': [
+    {
+      id: 'tap',
+      label: '01 · COREAUDIO',
+      zh: 'macOS Process Tap 直接采集系统音频，无需安装虚拟声卡驱动',
+      en: 'Captures macOS system audio directly via Process Tap—no virtual driver',
+      tone: 'ice',
+    },
+    {
+      id: 'mlx',
+      label: '02 · MLX LOCAL',
+      zh: 'Apple Silicon 本地运行 Cohere / Qwen3-ASR，低延迟零音频外传',
+      en: 'Runs Cohere / Qwen3-ASR locally on Apple Silicon with low latency',
+      tone: 'ice',
+    },
+    {
+      id: 'hud',
+      label: '03 · STEALTH HUD',
+      zh: '原生 Swift 双语浮窗自动避开共享屏幕录制，同时沉淀 .md 逐字稿',
+      en: 'Native Swift bilingual overlay hides from screen-share & logs .md',
+      tone: 'amber',
+    },
+  ],
+  'frontline-agent-blueprint': [
+    {
+      id: 'l1',
+      label: 'LAYER 01 · FUZZY',
+      zh: 'LLM 只负责理解非结构化询盘、单据与意图，抽取为带置信度的结构化字段',
+      en: 'LLM parses messy inquiries & documents into typed schemas only',
+      tone: 'ice',
+    },
+    {
+      id: 'l2',
+      label: 'LAYER 02 · 0-TOKEN',
+      zh: '阶梯报价、汇率换算与单据规则全部交给确定性代码，杜绝模型算错数',
+      en: 'Pricing math, FX conversion, and document rules run in deterministic code',
+      tone: 'ice',
+    },
+    {
+      id: 'l3',
+      label: 'LAYER 03 · FAIL-CLOSED',
+      zh: '外部写回必须先出结构化 Diff 预览并经人工审批令牌，再做幂等提交',
+      en: 'External writes require Diff preview + approval token before idempotent commit',
+      tone: 'amber',
+    },
+  ],
+};
+
+const stages = STAGES[variant] ?? [];
+const isBlueprint = variant === 'frontline-agent-blueprint';
 ---
 
-<div class="schematic-canvas px-5 py-4" aria-hidden="true">
-  {variant === 'l2-verifier' && (
-    <svg viewBox="0 0 420 88" class="h-[82px] w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- L1 Gate -->
-      <rect x="4" y="18" width="110" height="52" rx="6" fill="rgba(14,17,21,0.92)" stroke="rgba(255,255,255,0.17)" class="schematic-node schematic-node-active" />
-      <circle cx="18" cy="33" r="3" fill="#9db8c3" />
-      <text x="27" y="36" fill="#f4f5f6" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">L1 GATE</text>
-      <text x="15" y="54" fill="#8a939d" font-family="JetBrains Mono, monospace" font-size="8.2">Types · Lint · Unit</text>
+<div
+  class:list={['schematic-canvas', isBlueprint && 'schematic-blueprint']}
+  data-schematic={variant}
+  data-sim-mode={isBlueprint ? 'pass' : undefined}
+>
+  <div class="schematic-svg-wrap">
+    {variant === 'l2-verifier' && (
+      <svg viewBox="0 0 420 88" class="schematic-svg" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="L1 Gate to L2 Verifier to 2-Round Fuse pipeline">
+        <g class="schematic-stage is-active" data-stage-idx="0" tabindex="0" role="button" aria-pressed="true">
+          <rect x="4" y="18" width="110" height="52" rx="6" class="schematic-node" />
+          <circle cx="18" cy="33" r="3" class="schematic-dot-ice" />
+          <text x="27" y="36" class="schematic-title">L1 GATE</text>
+          <text x="15" y="54" class="schematic-sub">Types · Lint · Unit</text>
+        </g>
 
-      <!-- Arrow 1 -->
-      <line x1="114" y1="44" x2="146" y2="44" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" />
-      <path d="M142 40L147 44L142 48" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="114" y1="44" x2="146" y2="44" class="schematic-arrow" />
+        <path d="M142 40L147 44L142 48" class="schematic-arrow" stroke-linecap="round" stroke-linejoin="round" />
 
-      <!-- L2 Independent -->
-      <rect x="150" y="18" width="128" height="52" rx="6" fill="rgba(14,17,21,0.92)" stroke="rgba(255,255,255,0.17)" class="schematic-node schematic-node-active" />
-      <circle cx="164" cy="33" r="3" fill="#9db8c3" />
-      <text x="173" y="36" fill="#f4f5f6" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">L2 VERIFIER</text>
-      <text x="161" y="54" fill="#8a939d" font-family="JetBrains Mono, monospace" font-size="8.2">Clean Context · Fuzz</text>
+        <g class="schematic-stage" data-stage-idx="1" tabindex="0" role="button" aria-pressed="false">
+          <rect x="150" y="18" width="128" height="52" rx="6" class="schematic-node" />
+          <circle cx="164" cy="33" r="3" class="schematic-dot-ice" />
+          <text x="173" y="36" class="schematic-title">L2 VERIFIER</text>
+          <text x="161" y="54" class="schematic-sub">Clean Context · Fuzz</text>
+        </g>
 
-      <!-- Arrow 2 -->
-      <line x1="278" y1="44" x2="306" y2="44" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" />
-      <path d="M302 40L307 44L302 48" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="278" y1="44" x2="306" y2="44" class="schematic-arrow" />
+        <path d="M302 40L307 44L302 48" class="schematic-arrow" stroke-linecap="round" stroke-linejoin="round" />
 
-      <!-- 2-Round Fuse -->
-      <rect x="310" y="18" width="106" height="52" rx="6" fill="rgba(14,17,21,0.92)" stroke="rgba(255,255,255,0.17)" class="schematic-node schematic-node-active" />
-      <circle cx="324" cy="33" r="3" fill="#c6b7a6" />
-      <text x="333" y="36" fill="#c6b7a6" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">2R FUSE</text>
-      <text x="321" y="54" fill="#8a939d" font-family="JetBrains Mono, monospace" font-size="8.2">P0/P1 · Escalate</text>
-    </svg>
-  )}
-
-  {variant === 'lifeos-starter' && (
-    <svg viewBox="0 0 420 88" class="h-[82px] w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Local Markdown Tree -->
-      <rect x="4" y="10" width="218" height="68" rx="6" fill="rgba(14,17,21,0.92)" stroke="rgba(255,255,255,0.17)" class="schematic-node schematic-node-active" />
-      <text x="16" y="27" fill="#f4f5f6" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="600">~/lifeos/  (Plain Markdown)</text>
-      <line x1="16" y1="34" x2="210" y2="34" stroke="rgba(255,255,255,0.09)" />
-      <text x="16" y="49" fill="#c3c9cf" font-family="JetBrains Mono, monospace" font-size="8.4">├── telos.md · wiki/ · projects/</text>
-      <text x="16" y="65" fill="#8a939d" font-family="JetBrains Mono, monospace" font-size="8.4">└── daily/ · bootstrap-skill.md</text>
-
-      <!-- Bridge -->
-      <line x1="222" y1="44" x2="262" y2="44" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" stroke-dasharray="3 3" />
-      <path d="M258 40L263 44L258 48" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-
-      <!-- Portable Agent Context -->
-      <rect x="266" y="16" width="150" height="56" rx="6" fill="rgba(14,17,21,0.92)" stroke="rgba(255,255,255,0.17)" class="schematic-node schematic-node-active" />
-      <circle cx="280" cy="34" r="3" fill="#9db8c3" />
-      <text x="289" y="37" fill="#f4f5f6" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="600">ZERO LOCK-IN</text>
-      <text x="278" y="55" fill="#8a939d" font-family="JetBrains Mono, monospace" font-size="8.2">Human + Any Agent Read</text>
-    </svg>
-  )}
-
-  {variant === 'stashzero' && (
-    <svg viewBox="0 0 420 88" class="h-[82px] w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Sources -->
-      <rect x="4" y="16" width="106" height="56" rx="6" fill="rgba(14,17,21,0.92)" stroke="rgba(255,255,255,0.17)" class="schematic-node schematic-node-active" />
-      <text x="15" y="36" fill="#f4f5f6" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="600">10 SOURCES</text>
-      <text x="15" y="54" fill="#8a939d" font-family="JetBrains Mono, monospace" font-size="8.2">Export · Triage</text>
-
-      <!-- Arrow -->
-      <line x1="110" y1="44" x2="142" y2="44" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" />
-      <path d="M138 40L143 44L138 48" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-
-      <!-- Deterministic Gate -->
-      <rect x="146" y="16" width="132" height="56" rx="6" fill="rgba(14,17,21,0.92)" stroke="rgba(255,255,255,0.17)" class="schematic-node schematic-node-active" />
-      <circle cx="160" cy="33" r="3" fill="#9db8c3" />
-      <text x="169" y="36" fill="#f4f5f6" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="600">VERIFY GATE</text>
-      <text x="157" y="54" fill="#8a939d" font-family="JetBrains Mono, monospace" font-size="8.2">Memo Keep · CLI Safe</text>
-
-      <!-- Arrow -->
-      <line x1="278" y1="44" x2="306" y2="44" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" />
-      <path d="M302 40L307 44L302 48" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-
-      <!-- Sinks -->
-      <rect x="310" y="16" width="106" height="56" rx="6" fill="rgba(14,17,21,0.92)" stroke="rgba(255,255,255,0.17)" class="schematic-node schematic-node-active" />
-      <text x="321" y="36" fill="#f4f5f6" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="600">LOCAL SINK</text>
-      <text x="321" y="54" fill="#8a939d" font-family="JetBrains Mono, monospace" font-size="8.2">MD · Obsidian</text>
-    </svg>
-  )}
-
-  {variant === 'deepseek-live-caption' && (
-    <svg viewBox="0 0 420 88" class="h-[82px] w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Waveform + CoreAudio -->
-      <rect x="4" y="16" width="116" height="56" rx="6" fill="rgba(14,17,21,0.92)" stroke="rgba(255,255,255,0.17)" class="schematic-node schematic-node-active" />
-      <g fill="#9db8c3">
-        <rect x="16" y="42" width="2.5" height="10" rx="1" opacity="0.4" />
-        <rect x="21" y="36" width="2.5" height="22" rx="1" opacity="0.75" />
-        <rect x="26" y="40" width="2.5" height="14" rx="1" opacity="0.55" />
-        <rect x="31" y="34" width="2.5" height="26" rx="1" />
-        <rect x="36" y="39" width="2.5" height="16" rx="1" opacity="0.65" />
-      </g>
-      <text x="48" y="41" fill="#f4f5f6" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="600">COREAUDIO</text>
-      <text x="48" y="55" fill="#8a939d" font-family="JetBrains Mono, monospace" font-size="8">Process Tap</text>
-
-      <line x1="120" y1="44" x2="146" y2="44" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" />
-      <path d="M142 40L147 44L142 48" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-
-      <!-- MLX Local ASR -->
-      <rect x="150" y="16" width="122" height="56" rx="6" fill="rgba(14,17,21,0.92)" stroke="rgba(255,255,255,0.17)" class="schematic-node schematic-node-active" />
-      <circle cx="164" cy="33" r="3" fill="#9db8c3" />
-      <text x="173" y="36" fill="#f4f5f6" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="600">MLX LOCAL</text>
-      <text x="161" y="54" fill="#8a939d" font-family="JetBrains Mono, monospace" font-size="8.2">Cohere / Qwen3</text>
-
-      <line x1="272" y1="44" x2="298" y2="44" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" />
-      <path d="M294 40L299 44L294 48" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-
-      <!-- Stealth HUD -->
-      <rect x="302" y="16" width="114" height="56" rx="6" fill="rgba(219,230,234,0.07)" stroke="rgba(219,230,234,0.28)" />
-      <text x="314" y="36" fill="#F4F4F4" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="600">ZH / EN HUD</text>
-      <text x="314" y="54" fill="#b6bec6" font-family="JetBrains Mono, monospace" font-size="8">Stealth · .md Log</text>
-    </svg>
-  )}
-
-  {variant === 'frontline-agent-blueprint' && (
-    <>
-      <svg viewBox="0 0 880 108" class="hidden h-[96px] w-full md:block" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Stage 1 -->
-        <rect x="4" y="14" width="218" height="62" rx="6" fill="rgba(14,17,21,0.92)" stroke="rgba(255,255,255,0.17)" class="schematic-node schematic-node-active" />
-        <text x="18" y="35" fill="#8a939d" font-family="JetBrains Mono, monospace" font-size="8.5">LAYER 01 · FUZZY WORLD</text>
-        <text x="18" y="54" fill="#f4f5f6" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">LLM Intent &amp; Extraction</text>
-
-        <line x1="222" y1="45" x2="262" y2="45" stroke="rgba(255,255,255,0.34)" stroke-width="1.3" />
-        <path d="M258 41L263 45L258 49" stroke="rgba(255,255,255,0.34)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
-
-        <!-- Stage 2 -->
-        <rect x="266" y="14" width="240" height="62" rx="6" fill="rgba(14,17,21,0.92)" stroke="rgba(255,255,255,0.17)" class="schematic-node schematic-node-active" />
-        <circle cx="282" cy="31" r="3.2" fill="#9db8c3" />
-        <text x="292" y="35" fill="#9db8c3" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">LAYER 02 · 0-TOKEN DETERMINISTIC</text>
-        <text x="280" y="54" fill="#f4f5f6" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">Pricing · FX · Document Rules</text>
-
-        <line x1="506" y1="45" x2="546" y2="45" stroke="rgba(255,255,255,0.34)" stroke-width="1.3" />
-        <path d="M542 41L547 45L542 49" stroke="rgba(255,255,255,0.34)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
-
-        <!-- Stage 3 -->
-        <rect x="550" y="14" width="326" height="62" rx="6" fill="rgba(14,17,21,0.92)" stroke="rgba(255,255,255,0.17)" class="schematic-node schematic-node-active" />
-        <circle cx="566" cy="31" r="3.2" fill="#c6b7a6" />
-        <text x="576" y="35" fill="#c6b7a6" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">LAYER 03 · FAIL-CLOSED TWO-PHASE GATE</text>
-        <text x="564" y="54" fill="#f4f5f6" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">Diff Preview → Approval → Idempotent Write</text>
-
-        <!-- Bottom invariant line -->
-        <line x1="18" y1="93" x2="862" y2="93" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4" />
-        <rect x="308" y="83" width="264" height="19" rx="4" fill="rgba(14,17,21,0.92)" />
-        <text x="440" y="96" text-anchor="middle" fill="#8a939d" font-family="JetBrains Mono, monospace" font-size="8.5">
-          MISSING FIELD / AMBIGUITY → DEFAULT LOCK + AUDIT LOG
-        </text>
+        <g class="schematic-stage" data-stage-idx="2" tabindex="0" role="button" aria-pressed="false">
+          <rect x="310" y="18" width="106" height="52" rx="6" class="schematic-node schematic-node-warm" />
+          <circle cx="324" cy="33" r="3" class="schematic-dot-amber" />
+          <text x="333" y="36" class="schematic-title schematic-title-warm">2R FUSE</text>
+          <text x="321" y="54" class="schematic-sub">P0/P1 · Escalate</text>
+        </g>
       </svg>
+    )}
 
-      <svg viewBox="0 0 360 176" class="block h-auto w-full md:hidden" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="4" y="4" width="352" height="44" rx="6" fill="rgba(14,17,21,0.92)" stroke="rgba(255,255,255,0.17)" />
-        <text x="16" y="21" fill="#8a939d" font-family="JetBrains Mono, monospace" font-size="8">01 · FUZZY INTENT LAYER</text>
-        <text x="16" y="38" fill="#f4f5f6" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">LLM Intent Parsing &amp; Extraction</text>
+    {variant === 'lifeos-starter' && (
+      <svg viewBox="0 0 420 88" class="schematic-svg" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plain Markdown LifeOS to Portable Agent Context">
+        <g class="schematic-stage is-active" data-stage-idx="0" tabindex="0" role="button" aria-pressed="true">
+          <rect x="4" y="10" width="218" height="68" rx="6" class="schematic-node" />
+          <text x="16" y="27" class="schematic-title">~/lifeos/ (Plain Markdown)</text>
+          <line x1="16" y1="34" x2="210" y2="34" class="schematic-divider" />
+          <text x="16" y="49" class="schematic-sub-strong">├── telos.md · wiki/ · projects/</text>
+          <text x="16" y="65" class="schematic-sub">└── daily/ · bootstrap-skill.md</text>
+        </g>
 
-        <line x1="180" y1="48" x2="180" y2="63" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" />
-        <path d="M176 59L180 64L184 59" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="222" y1="44" x2="262" y2="44" class="schematic-arrow" stroke-dasharray="3 3" />
+        <path d="M258 40L263 44L258 48" class="schematic-arrow" stroke-linecap="round" stroke-linejoin="round" />
 
-        <rect x="4" y="66" width="352" height="44" rx="6" fill="rgba(14,17,21,0.92)" stroke="rgba(255,255,255,0.17)" />
-        <circle cx="18" cy="80" r="3" fill="#9db8c3" />
-        <text x="27" y="83" fill="#9db8c3" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600">02 · 0-TOKEN DETERMINISTIC CORE</text>
-        <text x="16" y="100" fill="#f4f5f6" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">Pricing · FX · Document Invariants</text>
-
-        <line x1="180" y1="110" x2="180" y2="125" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" />
-        <path d="M176 121L180 126L184 121" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-
-        <rect x="4" y="128" width="352" height="44" rx="6" fill="rgba(14,17,21,0.92)" stroke="rgba(255,255,255,0.17)" />
-        <circle cx="18" cy="142" r="3" fill="#c6b7a6" />
-        <text x="27" y="145" fill="#c6b7a6" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600">03 · FAIL-CLOSED TWO-PHASE GATE</text>
-        <text x="16" y="162" fill="#f4f5f6" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">Preview → Approval → Safe Write</text>
+        <g class="schematic-stage" data-stage-idx="1" tabindex="0" role="button" aria-pressed="false">
+          <rect x="266" y="16" width="150" height="56" rx="6" class="schematic-node" />
+          <circle cx="280" cy="34" r="3" class="schematic-dot-ice" />
+          <text x="289" y="37" class="schematic-title">ZERO LOCK-IN</text>
+          <text x="278" y="55" class="schematic-sub">Human + Any Agent Read</text>
+        </g>
       </svg>
-    </>
+    )}
+
+    {variant === 'stashzero' && (
+      <svg viewBox="0 0 420 88" class="schematic-svg" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="10 Sources to Verify Gate to Local Sink">
+        <g class="schematic-stage is-active" data-stage-idx="0" tabindex="0" role="button" aria-pressed="true">
+          <rect x="4" y="16" width="106" height="56" rx="6" class="schematic-node" />
+          <text x="15" y="36" class="schematic-title">10 SOURCES</text>
+          <text x="15" y="54" class="schematic-sub">Export · Triage</text>
+        </g>
+
+        <line x1="110" y1="44" x2="142" y2="44" class="schematic-arrow" />
+        <path d="M138 40L143 44L138 48" class="schematic-arrow" stroke-linecap="round" stroke-linejoin="round" />
+
+        <g class="schematic-stage" data-stage-idx="1" tabindex="0" role="button" aria-pressed="false">
+          <rect x="146" y="16" width="132" height="56" rx="6" class="schematic-node" />
+          <circle cx="160" cy="33" r="3" class="schematic-dot-ice" />
+          <text x="169" y="36" class="schematic-title">VERIFY GATE</text>
+          <text x="157" y="54" class="schematic-sub">Memo Keep · CLI Safe</text>
+        </g>
+
+        <line x1="278" y1="44" x2="306" y2="44" class="schematic-arrow" />
+        <path d="M302 40L307 44L302 48" class="schematic-arrow" stroke-linecap="round" stroke-linejoin="round" />
+
+        <g class="schematic-stage" data-stage-idx="2" tabindex="0" role="button" aria-pressed="false">
+          <rect x="310" y="16" width="106" height="56" rx="6" class="schematic-node schematic-node-warm" />
+          <text x="321" y="36" class="schematic-title">LOCAL SINK</text>
+          <text x="321" y="54" class="schematic-sub">MD · Obsidian</text>
+        </g>
+      </svg>
+    )}
+
+    {variant === 'deepseek-live-caption' && (
+      <svg viewBox="0 0 420 88" class="schematic-svg" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CoreAudio Process Tap to Local MLX ASR to Stealth HUD">
+        <g class="schematic-stage is-active" data-stage-idx="0" tabindex="0" role="button" aria-pressed="true">
+          <rect x="4" y="16" width="116" height="56" rx="6" class="schematic-node" />
+          <g class="schematic-wave">
+            <rect x="16" y="42" width="2.5" height="10" rx="1" opacity="0.4" />
+            <rect x="21" y="36" width="2.5" height="22" rx="1" opacity="0.75" />
+            <rect x="26" y="40" width="2.5" height="14" rx="1" opacity="0.55" />
+            <rect x="31" y="34" width="2.5" height="26" rx="1" />
+            <rect x="36" y="39" width="2.5" height="16" rx="1" opacity="0.65" />
+          </g>
+          <text x="48" y="41" class="schematic-title-sm">COREAUDIO</text>
+          <text x="48" y="55" class="schematic-sub-sm">Process Tap</text>
+        </g>
+
+        <line x1="120" y1="44" x2="146" y2="44" class="schematic-arrow" />
+        <path d="M142 40L147 44L142 48" class="schematic-arrow" stroke-linecap="round" stroke-linejoin="round" />
+
+        <g class="schematic-stage" data-stage-idx="1" tabindex="0" role="button" aria-pressed="false">
+          <rect x="150" y="16" width="122" height="56" rx="6" class="schematic-node" />
+          <circle cx="164" cy="33" r="3" class="schematic-dot-ice" />
+          <text x="173" y="36" class="schematic-title">MLX LOCAL</text>
+          <text x="161" y="54" class="schematic-sub">Cohere / Qwen3</text>
+        </g>
+
+        <line x1="272" y1="44" x2="298" y2="44" class="schematic-arrow" />
+        <path d="M294 40L299 44L294 48" class="schematic-arrow" stroke-linecap="round" stroke-linejoin="round" />
+
+        <g class="schematic-stage" data-stage-idx="2" tabindex="0" role="button" aria-pressed="false">
+          <rect x="302" y="16" width="114" height="56" rx="6" class="schematic-node schematic-node-tint" />
+          <text x="314" y="36" class="schematic-title-sm">ZH / EN HUD</text>
+          <text x="314" y="54" class="schematic-sub-sm">Stealth · .md Log</text>
+        </g>
+      </svg>
+    )}
+
+    {variant === 'frontline-agent-blueprint' && (
+      <>
+        <svg viewBox="0 0 880 104" class="schematic-svg schematic-svg-wide hidden md:block" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-layer guardrail architecture with Fail-Closed write gate">
+          <g class="schematic-stage is-active" data-stage-idx="0" tabindex="0" role="button" aria-pressed="true">
+            <rect x="4" y="12" width="218" height="62" rx="6" class="schematic-node" />
+            <text x="18" y="33" class="schematic-kicker">LAYER 01 · FUZZY WORLD</text>
+            <text x="18" y="52" class="schematic-title-lg">LLM Intent &amp; Extraction</text>
+          </g>
+
+          <line x1="222" y1="43" x2="262" y2="43" class="schematic-arrow" />
+          <path d="M258 39L263 43L258 47" class="schematic-arrow" stroke-linecap="round" stroke-linejoin="round" />
+
+          <g class="schematic-stage schematic-bp-l2" data-stage-idx="1" tabindex="0" role="button" aria-pressed="false">
+            <rect x="266" y="12" width="240" height="62" rx="6" class="schematic-node" />
+            <circle cx="282" cy="29" r="3.2" class="schematic-dot-ice schematic-sim-dot" />
+            <text x="292" y="33" class="schematic-kicker schematic-kicker-ice">LAYER 02 · 0-TOKEN DETERMINISTIC</text>
+            <text x="280" y="52" class="schematic-title-lg">
+              <tspan class="bp-pass-text">Pricing · FX · Document Rules</tspan>
+              <tspan class="bp-halt-text">MISSING MOQ / FX → STOP</tspan>
+            </text>
+          </g>
+
+          <line x1="506" y1="43" x2="546" y2="43" class="schematic-arrow schematic-bp-arrow-2" />
+          <path d="M542 39L547 43L542 47" class="schematic-arrow schematic-bp-arrow-2" stroke-linecap="round" stroke-linejoin="round" />
+
+          <g class="schematic-stage schematic-bp-l3" data-stage-idx="2" tabindex="0" role="button" aria-pressed="false">
+            <rect x="550" y="12" width="326" height="62" rx="6" class="schematic-node schematic-node-warm" />
+            <circle cx="566" cy="29" r="3.2" class="schematic-dot-amber" />
+            <text x="576" y="33" class="schematic-kicker schematic-kicker-warm">LAYER 03 · FAIL-CLOSED TWO-PHASE GATE</text>
+            <text x="564" y="52" class="schematic-title-lg">
+              <tspan class="bp-pass-text">Diff Preview → Approval → Idempotent Write</tspan>
+              <tspan class="bp-halt-text">WRITE BLOCKED · 0 ERP SIDE EFFECTS</tspan>
+            </text>
+          </g>
+
+          <line x1="18" y1="90" x2="862" y2="90" class="schematic-divider" stroke-dasharray="4 4" />
+          <text x="18" y="102" class="schematic-sub-sm">
+            <tspan class="bp-pass-text">STATE: COMPLETE SCHEMA → PREVIEW TOKEN ISSUED → READY FOR HUMAN APPROVAL</tspan>
+            <tspan class="bp-halt-text">STATE: FAIL-CLOSED TRIGGERED → MISSING REQUIRED FIELDS → ESCALATED TO OPERATOR</tspan>
+          </text>
+        </svg>
+
+        <div class="schematic-mobile-stack md:hidden">
+          {stages.map((st, i) => (
+            <button
+              type="button"
+              class:list={['schematic-mobile-node', i === 0 && 'is-active', st.tone === 'amber' && 'is-warm']}
+              data-stage-idx={String(i)}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              <span class="schematic-mobile-label">{st.label}</span>
+            </button>
+          ))}
+        </div>
+      </>
+    )}
+  </div>
+
+  {stages.length > 0 && (
+    <div class="schematic-bar">
+      <div class="schematic-readout" aria-live="polite">
+        <span class="schematic-badge" data-readout-label>{stages[0].label}</span>
+        <span class="schematic-text">
+          <span class="lang-zh" data-readout-zh>{stages[0].zh}</span>
+          <span class="lang-en" data-readout-en>{stages[0].en}</span>
+        </span>
+      </div>
+
+      <div class="schematic-controls">
+        {isBlueprint && (
+          <button
+            type="button"
+            class="schematic-sim-btn"
+            data-sim-toggle
+            aria-pressed="false"
+          >
+            <span class="sim-dot" aria-hidden="true"></span>
+            <span class="lang-zh" data-sim-label-zh>模拟缺字段拦截</span>
+            <span class="lang-en" data-sim-label-en>Simulate Missing Field</span>
+          </button>
+        )}
+
+        <div class="schematic-dots" role="group" aria-label="Inspect stages">
+          {stages.map((st, idx) => (
+            <button
+              type="button"
+              class:list={['schematic-step-btn', idx === 0 && 'is-active']}
+              data-stage-btn={String(idx)}
+              data-label={st.label}
+              data-zh={st.zh}
+              data-en={st.en}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              title={st.label}
+            >
+              0{idx + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
   )}
 </div>
+
+<script is:inline>
+  (function () {
+    if (window.__schematicsInitialized) return;
+    window.__schematicsInitialized = true;
+
+    document.querySelectorAll('[data-schematic]').forEach(function (root) {
+      var stepBtns = Array.prototype.slice.call(root.querySelectorAll('[data-stage-btn]'));
+      var stageEls = Array.prototype.slice.call(root.querySelectorAll('[data-stage-idx]'));
+      var labelEl = root.querySelector('[data-readout-label]');
+      var zhEl = root.querySelector('[data-readout-zh]');
+      var enEl = root.querySelector('[data-readout-en]');
+      var simBtn = root.querySelector('[data-sim-toggle]');
+
+      function selectStage(idx) {
+        var metaBtn = stepBtns[idx];
+        if (!metaBtn) return;
+
+        // If blueprint was in fail-closed sim and user inspects a stage, keep mode visual clear
+        stepBtns.forEach(function (btn, i) {
+          var active = i === idx;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        stageEls.forEach(function (el) {
+          var active = Number(el.getAttribute('data-stage-idx')) === idx;
+          el.classList.toggle('is-active', active);
+          el.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        if (labelEl) labelEl.textContent = metaBtn.getAttribute('data-label') || '';
+        if (zhEl) zhEl.textContent = metaBtn.getAttribute('data-zh') || '';
+        if (enEl) enEl.textContent = metaBtn.getAttribute('data-en') || '';
+      }
+
+      stepBtns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          if (root.getAttribute('data-sim-mode') === 'halt' && simBtn) {
+            setSimMode(false);
+          }
+          selectStage(idx);
+        });
+      });
+
+      stageEls.forEach(function (el) {
+        var idx = Number(el.getAttribute('data-stage-idx'));
+        el.addEventListener('click', function () {
+          if (root.getAttribute('data-sim-mode') === 'halt' && simBtn) {
+            setSimMode(false);
+          }
+          selectStage(idx);
+        });
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            if (root.getAttribute('data-sim-mode') === 'halt' && simBtn) {
+              setSimMode(false);
+            }
+            selectStage(idx);
+          }
+        });
+      });
+
+      function setSimMode(isHalt) {
+        root.setAttribute('data-sim-mode', isHalt ? 'halt' : 'pass');
+        if (!simBtn) return;
+        simBtn.setAttribute('aria-pressed', isHalt ? 'true' : 'false');
+        var simZh = simBtn.querySelector('[data-sim-label-zh]');
+        var simEn = simBtn.querySelector('[data-sim-label-en]');
+        if (isHalt) {
+          if (simZh) simZh.textContent = '恢复正常流程';
+          if (simEn) simEn.textContent = 'Reset to Pass';
+          if (labelEl) labelEl.textContent = 'FAIL-CLOSED · HALTED';
+          if (zhEl) zhEl.textContent = '检测到缺字段（MOQ / 汇率）→ 拒绝生成审批令牌，0 条外部写回，停下等待人工补齐';
+          if (enEl) enEl.textContent = 'Missing MOQ / FX detected → approval token denied, 0 ERP writes, awaiting operator input';
+          stageEls.forEach(function (el) {
+            var idx = Number(el.getAttribute('data-stage-idx'));
+            el.classList.toggle('is-active', idx >= 1);
+          });
+        } else {
+          if (simZh) simZh.textContent = '模拟缺字段拦截';
+          if (simEn) simEn.textContent = 'Simulate Missing Field';
+          selectStage(0);
+        }
+      }
+
+      if (simBtn) {
+        simBtn.addEventListener('click', function () {
+          var nextHalt = root.getAttribute('data-sim-mode') !== 'halt';
+          setSimMode(nextHalt);
+        });
+      }
+    });
+  })();
+</script>

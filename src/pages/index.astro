@@ -1,11 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import WorkSchematic from '../components/WorkSchematic.astro';
+import WorkDetailModal from '../components/WorkDetailModal.astro';
 import { SITE } from '../data/site';
 import { FEATURED_ESSAY } from '../data/notes';
 
 const standardWorks = SITE.workSection.items.filter((item) => !item.featuredWide);
 const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
+const allWorks = SITE.workSection.items;
 ---
 
 <Layout>
@@ -170,21 +172,10 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
                   <span class="lang-zh">{work.subtitle.zh}</span>
                   <span class="lang-en">{work.subtitle.en}</span>
                 </p>
-                <p class="work-desc">
+                <p class="work-desc work-desc-clamped">
                   <span class="lang-zh">{work.description.zh}</span>
                   <span class="lang-en">{work.description.en}</span>
                 </p>
-
-                <ul class="work-highlights">
-                  {work.highlights.map((hl) => (
-                    <li>
-                      <span>
-                        <span class="lang-zh">{hl.zh}</span>
-                        <span class="lang-en">{hl.en}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
               </div>
 
               <div class="work-foot">
@@ -194,6 +185,14 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
                   ))}
                 </div>
                 <div class="work-links">
+                  <button
+                    type="button"
+                    class="work-detail-trigger"
+                    data-open-work={work.id}
+                  >
+                    <span class="lang-zh">工程详情</span>
+                    <span class="lang-en">Details</span>
+                  </button>
                   {work.links.map((link) => (
                     <a
                       href={link.href}
@@ -223,7 +222,7 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
                 <span class="work-kind warm">
                   <span class="lang-zh">{blueprintWork.kind.zh}</span>
                   <span class="lang-en">{blueprintWork.kind.en}</span>
-                  <span class="text-[#6d8497]"> · {blueprintWork.index}</span>
+                  <span class="work-index-sep"> · {blueprintWork.index}</span>
                 </span>
               </div>
 
@@ -260,6 +259,14 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
                   ))}
                 </div>
                 <div class="work-links">
+                  <button
+                    type="button"
+                    class="work-detail-trigger"
+                    data-open-work={blueprintWork.id}
+                  >
+                    <span class="lang-zh">工程详情</span>
+                    <span class="lang-en">Details</span>
+                  </button>
                   {blueprintWork.links.map((link) => (
                     <a href={link.href} data-preserve-lang>
                       <span class="lang-zh">{link.label.zh} →</span>
@@ -474,4 +481,5 @@ const blueprintWork = SITE.workSection.items.find((item) => item.featuredWide);
       </div>
     </div>
   </section>
+  <WorkDetailModal works={allWorks} />
 </Layout>

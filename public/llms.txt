@@ -3,6 +3,7 @@
 > AI Agent Engineer & Forward Deployed Engineering (FDE) practitioner based in Ningbo, China. Focuses on frontline AI Agent deployments in manufacturing and foreign trade, deterministic harnesses, fail-closed write/approval boundaries, and local-first open-source tools.
 
 - Canonical URL: https://ethanguo.dev/
+- Structured Profile JSON: https://ethanguo.dev/profile.json
 - GitHub: https://github.com/ethanguo312
 - X: https://x.com/EthanGuo312
 - Email: gzh31266@gmail.com

@@ -10,7 +10,7 @@ interface CommandEntry {
   zhSub: string;
   enSub: string;
   keywords: string;
-  actionType: 'href' | 'external' | 'toggle-lang' | 'copy-email';
+  actionType: 'href' | 'external' | 'toggle-lang' | 'toggle-theme' | 'copy-email';
   target?: string;
   shortcut?: string;
 }
@@ -70,6 +70,17 @@ const COMMANDS: CommandEntry[] = [
     keywords: 'language lang zh en chinese english 语言 中文 英文 切换',
     actionType: 'toggle-lang',
     shortcut: '中/EN',
+  },
+  {
+    id: 'act-theme',
+    group: 'action',
+    zhLabel: '切换浅色纸感 / 深色墨黑主题',
+    enLabel: 'Toggle Warm Light / Dark Ink Theme',
+    zhSub: '支持跟随系统或手动固定主题偏好',
+    enSub: 'Switch scheme or revert to OS preference',
+    keywords: 'theme dark light paper ink mode color scheme 主题 浅色 深色 暗色 纸感 切换',
+    actionType: 'toggle-theme',
+    shortcut: 'Theme',
   },
   {
     id: 'act-email',
@@ -148,6 +159,17 @@ const COMMANDS: CommandEntry[] = [
     actionType: 'external',
     target: SITE.xUrl,
   },
+  {
+    id: 'ext-llms',
+    group: 'repo',
+    zhLabel: 'llms.txt · Agent 可读简历',
+    enLabel: 'llms.txt · Agent-Readable Profile',
+    zhSub: '纯文本机器可读入口（同时提供 /profile.json）',
+    enSub: 'Plain-text machine entry (paired with /profile.json)',
+    keywords: 'llms txt json profile agent machine readable geo 简历 机器可读',
+    actionType: 'external',
+    target: '/llms.txt',
+  },
 ];
 
 const GROUP_LABELS = {
@@ -176,7 +198,7 @@ const GROUP_LABELS = {
       stroke-linecap="round"
       stroke-linejoin="round"
       aria-hidden="true"
-      class="shrink-0 text-[#6d8497]"
+      class="shrink-0 cmd-icon"
     >
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-3.5-3.5" />
@@ -196,7 +218,7 @@ const GROUP_LABELS = {
     <form method="dialog" class="shrink-0">
       <button
         type="submit"
-        class="kbd-cap cursor-pointer hover:text-[#eef4f8]"
+        class="kbd-cap cmd-close-btn"
         aria-label="Close command menu"
       >
         ESC
@@ -268,6 +290,6 @@ const GROUP_LABELS = {
         <span class="lang-en">Run</span>
       </span>
     </div>
-    <span class="font-mono-code text-[10px] text-[#6d8497]">@{SITE.handle}</span>
+    <span class="font-mono-code text-[10px] cmd-handle">@{SITE.handle}</span>
   </div>
 </dialog>

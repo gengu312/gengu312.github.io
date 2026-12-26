@@ -92,9 +92,23 @@ const articleSchema = isNotePage
     <title>{titleZh}</title>
     <meta name="description" content={descriptionZh} />
     <meta name="author" content="Ziheng Guo · Ethan" />
-    <meta name="theme-color" content="#050d17" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('gengu-color-scheme');
+          var scheme = saved === 'light' || saved === 'dark' ? saved : 'light dark';
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.setAttribute('content', scheme);
+        } catch (_) {}
+      })();
+    </script>
+    <meta name="theme-color" content="#0c0e11" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f4ed" media="(prefers-color-scheme: light)" />
 
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="describedby" type="text/plain" href="/llms.txt" title="Agent-readable profile" />
+    <link rel="alternate" type="application/json" href="/profile.json" title="Structured profile JSON" />
     <link rel="alternate" hreflang="zh-CN" href={`${canonicalUrl}?lang=zh`} />
     <link rel="alternate" hreflang="en" href={`${canonicalUrl}?lang=en`} />
     <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
@@ -206,6 +220,169 @@ const articleSchema = isNotePage
         var body = document.body;
         var toastEl = document.getElementById('site-toast');
         var toastTimer = null;
+        var SCHEME_KEY = 'gengu-color-scheme';
+        var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function syncThemeColorMeta(scheme) {
+          var existing = document.querySelector('meta[name="theme-color"][data-theme-override]');
+          if (scheme === 'light' || scheme === 'dark') {
+            var color = scheme === 'light' ? '#f7f4ed' : '#0c0e11';
+            if (!existing) {
+              existing = document.createElement('meta');
+              existing.setAttribute('name', 'theme-color');
+              existing.setAttribute('data-theme-override', '');
+              document.head.appendChild(existing);
+            }
+            existing.setAttribute('content', color);
+          } else if (existing) {
+            existing.remove();
+          }
+        }
+
+        function getStoredScheme() {
+          try {
+            var v = localStorage.getItem(SCHEME_KEY);
+            return v === 'light' || v === 'dark' ? v : null;
+          } catch (_) {
+            return null;
+          }
+        }
+
+        function applyColorSchemeMeta(scheme) {
+          var content = scheme === 'light' || scheme === 'dark' ? scheme : 'light dark';
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.setAttribute('content', content);
+          syncThemeColorMeta(scheme);
+        }
+
+        function toggleColorScheme() {
+          var osScheme = darkQuery.matches ? 'dark' : 'light';
+          var currentRendered = getStoredScheme() || osScheme;
+          var target = currentRendered === 'dark' ? 'light' : 'dark';
+          var nextStored = target === osScheme ? null : target;
+          try {
+            if (nextStored) {
+              localStorage.setItem(SCHEME_KEY, nextStored);
+            } else {
+              localStorage.removeItem(SCHEME_KEY);
+            }
+          } catch (_) {}
+          applyColorSchemeMeta(nextStored);
+          if (target === 'light') {
+            showToast('已切换为暖纸浅色主题', 'Switched to warm light theme');
+          } else {
+            showToast('已切换为墨黑深色主题', 'Switched to dark ink theme');
+          }
+        }
+
+        // Sync initial pinned theme-color meta + cross-tab storage sync
+        syncThemeColorMeta(getStoredScheme());
+        window.addEventListener('storage', function (e) {
+          if (e.key === SCHEME_KEY) {
+            var v = e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : null;
+            applyColorSchemeMeta(v);
+          }
+        });
+
+        document.querySelectorAll('[data-toggle-theme]').forEach(function (btn) {
+          btn.addEventListener('click', toggleColorScheme);
+        });
+
+        // Pause ambient animations when tab is hidden
+        function syncPageVisibility() {
+          root.classList.toggle('page-paused', document.hidden);
+        }
+        syncPageVisibility();
+        document.addEventListener('visibilitychange', syncPageVisibility);
+
+        // Top-layer dialog exit animation fallback (Modern Web Guidance)
+        var supportsDisplayTransition;
+        function canTransitionDisplay() {
+          if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+          if (!window.CSS || !window.CSS.supports || !window.CSS.supports('transition-behavior', 'allow-discrete') || !document.body) {
+            return false;
+          }
+          var probe = document.createElement('div');
+          probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+          document.body.appendChild(probe);
+          getComputedStyle(probe).display;
+          probe.style.display = 'none';
+          supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+          probe.remove();
+          return supportsDisplayTransition;
+        }
+
+        function supportsTopLayerExit() {
+          return !!(window.CSS && window.CSS.supports && window.CSS.supports('overlay', 'auto') && canTransitionDisplay());
+        }
+
+        function closeTopLayer(el) {
+          if (!el || !el.open) return;
+          if (el.hasAttribute('data-closing')) return;
+          if (supportsTopLayerExit() || document.hidden) {
+            el.close();
+            return;
+          }
+          el.setAttribute('data-closing', '');
+          var anims = el.getAnimations ? el.getAnimations({ subtree: true }) : [];
+          if (!anims.length) {
+            el.removeAttribute('data-closing');
+            el.close();
+            return;
+          }
+          Promise.race([
+            Promise.allSettled(anims.map(function (a) { return a.finished; })),
+            new Promise(function (r) { setTimeout(r, 400); }),
+          ]).then(function () {
+            if (!el.hasAttribute('data-closing')) return;
+            el.removeAttribute('data-closing');
+            if (el.open) el.close();
+          });
+        }
+
+        function wireDialog(el) {
+          if (!el || el.dataset.wiredDialog === '1') return;
+          el.dataset.wiredDialog = '1';
+
+          el.addEventListener('cancel', function (e) {
+            if (!supportsTopLayerExit()) {
+              e.preventDefault();
+              closeTopLayer(el);
+            }
+          });
+
+          el.addEventListener('close', function () {
+            el.removeAttribute('data-closing');
+            el.returnValue = '';
+          });
+
+          // Ensure form[method="dialog"] close buttons also animate on fallback browsers
+          el.addEventListener('submit', function (e) {
+            var form = e.target;
+            if (form && form.getAttribute && form.getAttribute('method') === 'dialog' && !supportsTopLayerExit()) {
+              e.preventDefault();
+              closeTopLayer(el);
+            }
+          });
+
+          // Light-dismiss fallback for browsers without closedby="any"
+          if (!('closedBy' in HTMLDialogElement.prototype) && el.getAttribute('closedby') === 'any') {
+            var outside = function (e) {
+              var r = el.getBoundingClientRect();
+              return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+            };
+            var pressedOutside = false;
+            el.addEventListener('pointerdown', function (e) {
+              pressedOutside = outside(e);
+            });
+            el.addEventListener('pointerup', function (e) {
+              if (pressedOutside && outside(e)) closeTopLayer(el);
+            });
+          }
+        }
+
+        window.__closeTopLayer = closeTopLayer;
+        window.__wireDialog = wireDialog;
 
         function getLang() {
           return root.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
@@ -387,12 +564,17 @@ const articleSchema = isNotePage
           if (!item || !dialog) return;
           var action = item.getAttribute('data-cmd-action');
           var target = item.getAttribute('data-cmd-target') || '';
-          dialog.close();
+          closeTopLayer(dialog);
 
           if (action === 'toggle-lang') {
             var nextLang = getLang() === 'en' ? 'zh' : 'en';
             applyLang(nextLang, true);
             showToast('已切换为简体中文', 'Switched to English');
+            return;
+          }
+
+          if (action === 'toggle-theme') {
+            toggleColorScheme();
             return;
           }
 
@@ -444,6 +626,8 @@ const articleSchema = isNotePage
         });
 
         if (dialog) {
+          wireDialog(dialog);
+
           dialog.addEventListener('keydown', function (e) {
             if (e.key === 'ArrowDown') {
               e.preventDefault();
@@ -459,28 +643,13 @@ const articleSchema = isNotePage
               }
             }
           });
-
-          // Modern Web Guidance light-dismiss fallback for browsers without closedby
-          if (!('closedBy' in HTMLDialogElement.prototype)) {
-            var outside = function (e) {
-              var r = dialog.getBoundingClientRect();
-              return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-            };
-            var pressedOutside = false;
-            dialog.addEventListener('pointerdown', function (e) {
-              pressedOutside = outside(e);
-            });
-            dialog.addEventListener('pointerup', function (e) {
-              if (pressedOutside && outside(e)) dialog.close();
-            });
-          }
         }
 
         document.addEventListener('keydown', function (e) {
           if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
             e.preventDefault();
             if (dialog && dialog.open) {
-              dialog.close();
+              closeTopLayer(dialog);
             } else {
               openPalette();
             }
